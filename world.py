@@ -1,13 +1,16 @@
-import random
-from utils import get_valid_option, save_to_json, dice_roll, get_save_data, typewriter
+from utils import load_from_json, get_valid_option, save_to_json, dice_roll, slow_print, clear_terminal
+from player import log_action, get_save_data
 from economy import aquire
 from combat import combat
 
 
-# = WORLD FUNCTIONS
-# Adventure where character can spot monster
-def adventure(save_data, game_data):
-    # Assign player data
+def adventure() -> None:
+    """
+    Go on an adventure, chance to discover events.
+    """
+
+    save_data = load_from_json("save_data.json")
+
     player_data = get_save_data(save_data)
     player_attributes = player_data.get("PlayerAttributes")
     player_condition = player_data.get("PlayerCondition")
@@ -15,45 +18,51 @@ def adventure(save_data, game_data):
 
     player_name = player_data.get("PlayerProfile").get("Name")
 
-    # Stamina cost for adventuring
     stamina_cost = 10
 
-    # Prevent adventuring if player is dead
     if player_condition["Health"] <= 0:
-        typewriter(
+        slow_print(
             f"{player_name} doesn't have enough health to adventure, "
             f"{player_name} should rest!"
         )
         return
 
-    # Prevent stamina going below 0
     if (player_condition["Stamina"] - stamina_cost) < 0:
-        typewriter(
+        slow_print(
             f"{player_name} doesn't have enough stamina to adventure, "
             f"{player_name} should rest!"
         )
         return
 
-    # Remove stamina from player_condition
     player_condition["Stamina"] -= stamina_cost
 
-    typewriter(f"{player_name} has used {stamina_cost} stamina points to adventure.")
+    event_found = player_attributes.get("Intelligence") > dice_roll(20)
 
-    # Encounter if player intelligence passes sight check
-    if player_attributes.get("Intelligence") > dice_roll(20):
+    if event_found:
+        clear_terminal()
+
+    slow_print(f"{player_name} has used {stamina_cost} stamina points to adventure.")
+    log_action(f"{player_name} adventured.")
+
+    if event_found:
+        # Combat, other events that can happen here
         combat()
     else:
-        typewriter(f"{player_name} encountered nothing.")
+        slow_print(f"{player_name} encountered nothing.")
 
-    # Increase days_passed
     player_progress["DaysPassed"] += 0.5
 
-    # Update save_data json file
     save_to_json(save_data, "save_data.json")
 
 
-# Mine to aquire gemstones
-def mine(save_data, game_data):
+def mine() -> None:
+    """
+    Mine for ores.
+    """
+
+    save_data = load_from_json("save_data.json")
+    game_data = load_from_json("game_data.json")
+
     player_data = get_save_data(save_data)
     player_attributes = player_data.get("PlayerAttributes")
     player_condition = player_data.get("PlayerCondition")
@@ -62,12 +71,10 @@ def mine(save_data, game_data):
 
     loot_data = game_data.get("LootData").get("Mine")
 
-    # Stamina cost for mining
     stamina_cost = 10
 
-    # Prevent stamina going below 0
     if (player_condition["Stamina"] - stamina_cost) < 0:
-        typewriter(
+        slow_print(
             f"{player_name} doesn't have enough stamina to mine, "
             f"{player_name} should rest!"
         )
@@ -75,34 +82,36 @@ def mine(save_data, game_data):
 
     player_condition["Stamina"] -= stamina_cost
 
-    typewriter(
+    slow_print(
         f"{player_name} has used {stamina_cost} stamina points to mine, "
         f"and now has {player_condition.get("Stamina")} stamina left."
     )
 
-    # Higher chance on materials if strength is high
     mine_factor = player_attributes.get("Strength") / 10
 
-    # Mining materials which can be found
-    for key in loot_data.keys():
+    for item_name in loot_data.keys():
         aquire(
-            save_data,
-            game_data,
-            key,
-            loot_data[key].get("Spawn Chance") / mine_factor,
-            loot_data[key].get("Max Spawn Amount"),
-            game_data.get("ItemData").get(key).get("Price")
+            item_name,
+            loot_data[item_name].get("Spawn Chance") / mine_factor,
+            loot_data[item_name].get("Max Spawn Amount"),
+            game_data.get("ItemData").get(item_name).get("Price")
         )
 
-    # Increase days_passed
+    log_action(f"{player_name} mined.")
+
     player_data.get("PlayerProgress")["DaysPassed"] += 0.5
 
-    # Update save_data json file
     save_to_json(save_data, "save_data.json")
 
 
-# Forage to find loot
-def gather(save_data, game_data):
+def gather() -> None:
+    """
+    Gather for treasure.
+    """
+
+    save_data = load_from_json("save_data.json")
+    game_data = load_from_json("game_data.json")
+
     player_data = get_save_data(save_data)
     player_attributes = player_data.get("PlayerAttributes")
     player_condition = player_data.get("PlayerCondition")
@@ -111,12 +120,10 @@ def gather(save_data, game_data):
 
     loot_data = game_data.get("LootData").get("Forest")
 
-    # Stamina cost for gathering
     stamina_cost = 10
 
-    # Prevent stamina going below 0
     if (player_condition["Stamina"] - stamina_cost) < 0:
-        typewriter(
+        slow_print(
             f"{player_name} doesn't have enough stamina to adventure, "
             f"{player_name} should rest!"
         )
@@ -124,82 +131,75 @@ def gather(save_data, game_data):
 
     player_condition["Stamina"] -= stamina_cost
 
-    typewriter(
+    slow_print(
         f"{player_name} has used {stamina_cost} stamina points to gather, "
         f"and now has {player_condition.get("Stamina")} stamina left."
     )
 
-    # Higher chance on materials if dexterity is high
     gather_factor = player_attributes.get("Dexterity") / 10
 
-    # Forest materials which can be found
-    for key in loot_data.keys():
+    for item_name in loot_data.keys():
         aquire(
-            save_data,
-            game_data,
-            key,
-            loot_data[key].get("Spawn Chance") / gather_factor,
-            loot_data[key].get("Max Spawn Amount"),
-            game_data.get("ItemData").get(key).get("Price")
+            item_name=item_name,
+            spawn_percentage=loot_data[item_name].get("Spawn Chance") / gather_factor,
+            max_spawn_amount=loot_data[item_name].get("Max Spawn Amount"),
+            item_price=game_data.get("ItemData").get(item_name).get("Price")
         )
 
-    # Increase days_passed
+    log_action(f"{player_name} gathered.")
+
     player_data.get("PlayerProgress")["DaysPassed"] += 0.5
 
-    # Update save_data json file
     save_to_json(save_data, "save_data.json")
 
 
-# Rest to regain stamina and health
-def rest(save_data):
-    # Define player statistics
+def rest() -> None:
+    """
+    Rest to restore stamina and HP.
+    """
+
+    save_data = load_from_json("save_data.json")
+
     player_data = get_save_data(save_data)
     player_condition = player_data.get("PlayerCondition")
 
     player_name = player_data.get("PlayerProfile").get("Name")
 
-    # Define health and stamina
     current_health = player_condition.get("Health")
     max_health = player_condition.get("MaxHealth")
 
     current_stamina = player_condition.get("Stamina")
     max_stamina = player_condition.get("MaxStamina")
 
-    # Ask player for short or long rest
     action = get_valid_option(
         ("long", "short"),
-        f"How long would {player_name} like to rest?\n> "
+        f"How long would {player_name} like to rest?"
     )
 
-    # Calculate regenerated health and stamina based on rest time
     regenerated_health = (max_health * 1) if action == "long" else (max_health * 0.25)
     regenerated_stamina = (max_stamina * 1) if action == "long" else (max_stamina * 0.5)
 
-    # Limit regenerated_health so current_health will not exceed max_health
     if (current_health + regenerated_health) > max_health:
         regenerated_health = max_health - current_health
 
-    # Limit regenerated_stamina so current_stamina will not exceed max_stamina
     if (current_stamina + regenerated_stamina) > max_stamina:
         regenerated_stamina = max_stamina - current_stamina
 
-    # Add regenerated health and stamina onto current
     current_health += regenerated_health
     current_stamina += regenerated_stamina
 
-    typewriter(
+    slow_print(
         f"{player_name} regenerated {regenerated_health} health.\n"
         f"{player_name} now has {current_health} HP.\n"
         f"{player_name} regained {regenerated_stamina} stamina.\n"
         f"{player_name} now has {current_stamina} stamina."
     )
 
-    # Save player health and stamina
+    log_action(f"{player_name} rested.")
+
     player_condition["Health"] = current_health
     player_condition["Stamina"] = current_stamina
 
-    # Increase days_passed based on rest length
     player_data.get("PlayerProgress")["DaysPassed"] += 1 if action == "long" else 0.5
 
-    # Update save_data json file
     save_to_json(save_data, "save_data.json")

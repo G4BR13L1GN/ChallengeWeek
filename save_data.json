@@ -3,55 +3,44 @@
         "SelectedSave": "P01",
         "P01": {
             "PlayerProfile": {
-                "Name": "Steven the barbarian",
-                "Class": "barbarian"
+                "Name": "Steven the paladin",
+                "Class": "paladin"
             },
             "PlayerAttributes": {
-                "Strength": 18,
-                "Dexterity": 12,
-                "Intelligence": 6
+                "Strength": 16,
+                "Dexterity": 10,
+                "Intelligence": 14
             },
             "PlayerCondition": {
-                "Health": 140,
-                "MaxHealth": 140,
-                "Stamina": 0,
-                "MaxStamina": 120
+                "Health": 130,
+                "MaxHealth": 130,
+                "Stamina": 60,
+                "MaxStamina": 110
             },
             "PlayerProgress": {
                 "Experience": 0,
                 "Level": 1,
                 "MapZone": 0,
                 "MapDimension": "Overworld",
-                "DaysPassed": 6.0
+                "DaysPassed": 4.0
             },
             "PlayerInventory": {
                 "coins": {
                     "Amount": 0,
                     "Price": 1
-                },
-                "coal": {
-                    "Amount": 4,
-                    "Price": 10
-                },
-                "iron": {
-                    "Amount": 4,
-                    "Price": 10
-                },
-                "berries": {
-                    "Amount": 3,
-                    "Price": 10
-                },
-                "fruit": {
-                    "Amount": 3,
-                    "Price": 10
                 }
             },
             "PlayerEquipment": {},
             "PlayerSkills": [
                 "melee",
+                "spell",
                 "block",
+                "heal",
                 "buff"
-            ]
+            ],
+            "PlayerOptions": {
+                "TypeWriterEffect": false
+            }
         },
         "P02": {
             "PlayerProfile": {
@@ -83,7 +72,10 @@
                 }
             },
             "PlayerEquipment": {},
-            "PlayerSkills": []
+            "PlayerSkills": [],
+            "PlayerOptions": {
+                "TypeWriterEffect": false
+            }
         },
         "P03": {
             "PlayerProfile": {
@@ -115,7 +107,10 @@
                 }
             },
             "PlayerEquipment": {},
-            "PlayerSkills": []
+            "PlayerSkills": [],
+            "PlayerOptions": {
+                "TypeWriterEffect": false
+            }
         }
     }
 }

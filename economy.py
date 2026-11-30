@@ -1,11 +1,15 @@
 import random
-from utils import get_valid_option, save_to_json, get_save_data, typewriter
+from utils import save_to_json, load_from_json, get_valid_option, save_to_json, slow_print
+from player import get_save_data, log_action
 
 
-def add_item(save_data, game_data, item_name, amount, price, message=True):
+def add_item(item_name: str, amount: int, price: float, message: bool = True):
     """
     Add item to players inventory.
     """
+
+    save_data = load_from_json("save_data.json")
+    game_data = load_from_json("game_data.json")
 
     player_data = get_save_data(save_data)
     player_inventory = player_data.get("PlayerInventory")
@@ -14,7 +18,7 @@ def add_item(save_data, game_data, item_name, amount, price, message=True):
     item_data = game_data.get("ItemData")
 
     if message:
-        typewriter(
+        slow_print(
             f"{player_data.get("PlayerProfile").get("Name")} "
             f"got {amount} {item_name}{"s" if item_name != "coins" and amount > 1 else ""}!"
         )
@@ -23,6 +27,8 @@ def add_item(save_data, game_data, item_name, amount, price, message=True):
         "Amount": player_inventory.get(item_name, {}).get("Amount", 0) + amount,
         "Price": price
     }
+
+    log_action(f"{item_name.title()} added to inventory.")
 
     if item_data.get(item_name).get("Type") in ["Weapon", "Armour"]:
         player_equipment[item_name] = {
@@ -39,26 +45,24 @@ def add_item(save_data, game_data, item_name, amount, price, message=True):
     save_to_json(save_data, "save_data.json")
 
 
-def aquire(save_data, game_data, item_name, spawn_percentage=20, max_spawn_amount=5, spawn_all=False, item_price=10):
+def aquire(item_name: str, spawn_percentage: int = 20, max_spawn_amount: int = 5, item_price: int = 10) -> None:
     """
     Aquire item from gathering action (mine or gather).
     """
 
     if random.uniform(0, 100 / spawn_percentage) <= 1:
-        if spawn_all:
-            spawn_amount = max_spawn_amount
-        else:
-            spawn_amount = random.randint(1, max_spawn_amount)
+        spawn_amount = random.randint(1, max_spawn_amount)
 
-        add_item(save_data, game_data, item_name, spawn_amount, item_price)
-
-    save_to_json(save_data, "save_data.json")
+        add_item(item_name, spawn_amount, item_price)
 
 
-def buy(save_data, game_data):
+def buy() -> None:
     """
     Buy item from shop.
     """
+
+    save_data = load_from_json("save_data.json")
+    game_data = load_from_json("game_data.json")
 
     player_data = get_save_data(save_data)
     player_inventory = player_data.get("PlayerInventory")
@@ -68,49 +72,55 @@ def buy(save_data, game_data):
     shop_data = game_data.get("ShopData")
     item_data = game_data.get("ItemData")
 
-    item = get_valid_option(
-        shop_items := shop_data,
-        f"What item would {player_name} like to browse?\n> "
+    item_name = get_valid_option(
+        shop_data,
+        f"What item would {player_name} like to browse?"
     )
 
-    item_price = item_data.get(item).get("Price")
+    item_price = item_data.get(item_name).get("Price")
 
-    typewriter(f"\nEach {item} costs {item_price} coins.")
+    slow_print(f"Each {item_name} costs {item_price} coins.")
 
     max_buy_amount = min(99, (player_inventory.get("coins").get("Amount") // item_price))
 
     if max_buy_amount < 1:
-        typewriter(f"{player_name} doesn't have enough coin.")
+        slow_print(f"{player_name} doesn't have enough coin.")
         return
 
     buy_amount = get_valid_option(
         range(1, max_buy_amount + 1),
-        f"How much of {item} would you like to buy?\n> ",
+        f"How much of {item_name} would you like to buy?",
+        custom_max=max_buy_amount
     )
 
     buy_confirmation = get_valid_option(
-        ("y", "n"),
-        f"Would {player_name} like to buy the {item}{"s" if buy_amount > 1 else ""}?\n> "
+        ("Y", "N"),
+        f"Would {player_name} like to buy the {item_name}{"s" if buy_amount > 1 else ""}?"
     )
 
-    if buy_confirmation == "y":
-        add_item(save_data, game_data, item, buy_amount, item_price, False)
+    if buy_confirmation == "Y":
+        add_item(item_name, buy_amount, item_price, False)
         player_inventory["coins"]["Amount"] -= item_price * buy_amount
 
-        typewriter(f"{player_name} bought {buy_amount} "
-                   f"{item}{"s" if buy_amount > 1 else ""} "
-                   f"for {buy_amount * item_price} coins!")
+        slow_print(
+            f"{player_name} bought {buy_amount} "
+            f"{item_name}{"s" if buy_amount > 1 else ""} "
+            f"for {buy_amount * item_price} coins!"
+        )
 
-    elif buy_confirmation == "n":
+    elif buy_confirmation == "N":
         return
 
     save_to_json(save_data, "save_data.json")
 
 
-def sell(save_data, game_data):
+def sell() -> None:
     """
     Sell item to shop.
     """
+
+    save_data = load_from_json("save_data.json")
+    game_data = load_from_json("game_data.json")
 
     player_data = get_save_data(save_data)
     player_inventory = player_data.get("PlayerInventory")
@@ -119,39 +129,40 @@ def sell(save_data, game_data):
 
     if len(player_inventory.keys()) > 1:
         item = get_valid_option(
-            inventory_items := list(player_inventory.keys())[1:],
-            f"What item would {player_name} like to sell?\n> "
+            list(player_inventory.keys())[1:],
+            f"What item would {player_name} like to sell?"
         )
     else:
-        typewriter(f"{player_name} has nothing to sell!")
+        slow_print(f"{player_name} has nothing to sell!")
         return
 
     item_price = player_inventory.get(item).get("Price") * 0.8
 
-    typewriter(
+    slow_print(
         f"Each {item} sells for "
-        f"{item_price} coins.\n"
+        f"{item_price} coins."
     )
 
     max_sell_amount = player_inventory.get(item).get("Amount")
 
     sell_amount = get_valid_option(
         range(1, max_sell_amount + 1),
-        f"How much of {item} would you like to sell?\n> "
+        f"How much of {item} would you like to sell?",
+        custom_max=max_sell_amount
     )
 
     sell_confirmation = get_valid_option(
-        ("y", "n"),
-        f"Would {player_name} like to sell the {item}{"s" if sell_amount > 1 else ""}?\n> "
+        ("Y", "N"),
+        f"Would {player_name} like to sell the {item}{"s" if sell_amount > 1 else ""}?"
     )
 
-    if sell_confirmation == "y":
+    if sell_confirmation == "Y":
         if player_inventory.get(item).get("Amount") > 0:
-            add_item(save_data, game_data, "coins", item_price * sell_amount, item_price, False)
+            add_item("coins", item_price * sell_amount, item_price, False)
             player_inventory[item]["Amount"] -= sell_amount
 
-            typewriter(
-                f"\n{player_name} sold {sell_amount} "
+            slow_print(
+                f"{player_name} sold {sell_amount} "
                 f"{item}{"s" if sell_amount > 1 else ""} "
                 f"for {item_price * sell_amount} coins!"
             )
@@ -159,44 +170,45 @@ def sell(save_data, game_data):
             if player_inventory[item].get("Amount") <= 0:
                 player_inventory.pop(item)
         else:
-            typewriter(f"{player_name} doesn't have enough {item}.")
+            slow_print(f"{player_name} doesn't have enough {item}.")
 
-    elif sell_confirmation == "n":
+    elif sell_confirmation == "N":
         return
 
     save_to_json(save_data, "save_data.json")
 
 
-def shop(save_data, game_data):
+def shop():
     """
     Choose shop action (buy, sell, leave).
     """
 
-    player_data = get_save_data(save_data)
+    player_data = get_save_data()
 
     action = get_valid_option(
         ("buy", "sell", "leave"),
         f"What would {player_data.get("PlayerProfile").get("Name")} "
-        f"like to do in the shop?\n> "
+        f"like to do in the shop?"
     )
 
     match action:
         case "buy":
-            buy(save_data, game_data)
+            buy()
         case "sell":
-            sell(save_data, game_data)
+            sell()
         case "leave":
             return
 
     player_data.get("PlayerProgress")["DaysPassed"] += 0.5
 
-    save_to_json(save_data, "save_data.json")
 
-
-def crafting(save_data, game_data):
+def crafting() -> None:
     """
     Craft item.
     """
+
+    save_data = load_from_json("save_data.json")
+    game_data = load_from_json("game_data.json")
 
     player_data = get_save_data(save_data)
     player_name = player_data.get("PlayerProfile").get("Name")
@@ -208,15 +220,15 @@ def crafting(save_data, game_data):
 
     item_to_craft = item_data.get(get_valid_option(
         craftable_items,
-        f"What item would {player_name} like to craft?\n> "
+        f"What item would {player_name} like to craft?"
     ))
 
     item_name = list(item_to_craft.values())[0].lower()
 
     recipe = item_to_craft.get("Recipe")
 
-    typewriter(
-        f"\nTo craft the {item_name} you will need:\n"
+    slow_print(
+        f"To craft the {item_name} you will need:\n"
         f"{"\n".join([f"{value}x {key}" for key, value in recipe.items()])}"
     )
 
@@ -226,37 +238,38 @@ def crafting(save_data, game_data):
         if key in player_inventory.keys():
             material_amount = player_inventory.get(key).get("Amount")
             if material_amount < value:
-                typewriter(f"{player_name} does not have enough {key}!")
+                slow_print(f"{player_name} does not have enough {key}!")
                 return
 
             materials_list.append(material_amount // value)
         else:
-            typewriter(f"{player_name} does not have any {key}!")
+            slow_print(f"{player_name} does not have any {key}!")
             return
 
     max_craft_amount = min(materials_list)
 
     craft_amount = get_valid_option(
         range(1, max_craft_amount + 1),
-        f"\nHow much of {item_name} would you like to craft?\n> "
+        f"How much of {item_name} would you like to craft?",
+        custom_max=max_craft_amount
     )
 
     craft_confirmation = get_valid_option(
-        ("y", "n"),
-        f"Would {player_name} like to craft the {item_name}{"s" if craft_amount > 1 else ""}?\n> "
+        ("Y", "N"),
+        f"Would {player_name} like to craft the {item_name}{"s" if craft_amount > 1 else ""}?"
     )
 
-    if craft_confirmation == "y":
+    if craft_confirmation == "Y":
         for key, value in recipe.items():
             player_inventory[key]["Amount"] -= value * craft_amount
 
             if player_inventory[key].get("Amount") <= 0:
                 player_inventory.pop(key)
 
-        add_item(save_data, game_data, item_name, craft_amount, item_data.get(item_name).get("Price"), False)
-        typewriter(f"\n{item_name} crafted!")
+        add_item(item_name, craft_amount, item_data.get(item_name).get("Price"), False)
+        slow_print(f"{item_name} crafted!")
 
-    elif craft_confirmation == "n":
+    elif craft_confirmation == "N":
         return
 
     save_to_json(save_data, "save_data.json")

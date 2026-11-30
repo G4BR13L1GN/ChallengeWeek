@@ -1,13 +1,75 @@
-from utils import get_valid_option, save_to_json, get_save_data, typewriter
+from utils import save_to_json, load_from_json, get_valid_option, slow_print
 
 
-def reset_data(save_data):
+def get_save_data(save_data: dict | None = None) -> dict:
+    """
+    Return player data of the selected save.
+
+    Pass loaded save_data so edits to results are saved with it.
+    """
+
+    if save_data == None:
+        save_data = load_from_json("save_data.json")
+
+    players_data = save_data.get("PlayerData")
+
+    selected_id = players_data.get("SelectedSave", "P00")
+
+    missing = object()
+
+    player_data = players_data.get(selected_id, missing)
+
+    if player_data == missing:
+        slow_print("PLAYER NOT FOUND, QUITTING")
+        quit()
+
+    return player_data
+
+
+def restart_characters() -> None:
+    """
+    Restart characters, 1 or more.
+    """
+
+    save_data = load_from_json("save_data.json")
+    game_data = load_from_json("game_data.json")
+
+    player_data = save_data.get("PlayerData")
+
+    if get_valid_option(("Y", "N"), "Do you really want to restart?") == "N":
+        return
+
+    if get_valid_option(("Y", "N"), "Are you sure?") == "N":
+        return
+
+    restart_all = get_valid_option(
+        ("current", "all"),
+        "Do you want to restart current character or all?"
+    )
+
+    if restart_all == "current":
+        reset_data(save_data)
+        character_setup()
+        return
+
+    for char_id in range(1, 4):
+        char_name = player_data.get(f"P0{char_id}").get("PlayerProfile").get("Name").lower()
+
+        switch_character(char_name)
+        reset_data(save_data)
+
+    switch_character("")
+    character_setup()
+
+
+def reset_data(save_data: dict) -> None:
     """
     Reset all player data.
+
+    Takes save_data as an input so since it gets called from restart_confirmation.
     """
 
     player_data = get_save_data(save_data)
-
     player_progress = player_data.get("PlayerProgress")
 
     for part in (player_profile := player_data.get("PlayerProfile")).keys():
@@ -25,9 +87,10 @@ def reset_data(save_data):
     player_data.get("PlayerEquipment").clear()
 
     player_progress = player_data.get("PlayerProgress")
-    for part in ("Experience", "MapZone", "DaysPassed"):
+    for part in ("Experience", "DaysPassed"):
         player_progress[part] = 0
 
+    player_progress["MapZone"] = 1
     player_progress["Level"] = 1
 
     player_progress["MapDimension"] = "Overworld"
@@ -38,44 +101,22 @@ def reset_data(save_data):
         "Price": 1
     }
 
+    player_options = player_data.get("PlayerOptions")
+    player_options["InstantPrint"] = False
+
+    with open("character_log", "w", encoding="utf-8") as file:
+        file.write("")
+
     save_to_json(save_data, "save_data.json")
 
 
-def restart(save_data, game_data):
+def character_setup() -> None:
     """
-    Restart characters, 1 or more.
+    Set up new character.
     """
 
-    player_data = save_data.get("PlayerData")
-
-    restart_all = get_valid_option(
-        ("current", "all"),
-        "Do you want to restart current character or all?\n> "
-    )
-
-    if (
-        get_valid_option(("y", "n"), "Do you really want to restart?\n> ") == "y" and
-        get_valid_option(("y", "n"), "Are you sure?\n> ") == "y"
-    ):
-        if restart_all == "current":
-            reset_data(save_data)
-            character_setup(save_data, game_data)
-        else:
-            for char_id in range(1, 4):
-                char_name = player_data.get(f"P0{char_id}").get("PlayerProfile").get("Name").lower()
-
-                switch_character(save_data, char_name)
-
-                reset_data(save_data)
-
-            switch_character(save_data, "")
-            character_setup(save_data, game_data)
-
-
-def character_setup(save_data, game_data):
-    """
-    Set up character.
-    """
+    save_data = load_from_json("save_data.json")
+    game_data = load_from_json("game_data.json")
 
     player_data = get_save_data(save_data)
 
@@ -89,17 +130,20 @@ def character_setup(save_data, game_data):
     player_name = ""
 
     while True:
-        player_name = str(input("\nWhat is your characters name?\n> "))
+        player_name = str(input("What is your characters name?\n> "))
+
+        print()
 
         if len(player_name) < 2:
-            typewriter("Name must be atleast 2 characters long.")
+            slow_print("Name must be atleast 2 characters long.")
+            print()
             continue
 
         break
 
     player_class = get_valid_option(
-        (classes := class_data.keys()),
-        f"\nWhat is your characters class?\n> "
+        (class_data.keys()),
+        f"What is your characters class?"
     )
 
     player_profile["Class"] = player_class
@@ -117,8 +161,10 @@ def character_setup(save_data, game_data):
 
     player_skills.extend(class_data[player_class]["Skills"])
 
-    typewriter(
-        f"\nWelcome {player_name} the {player_class}!\n"
+    log_action(f"Set up character: {player_name}")
+
+    slow_print(
+        f"Welcome {player_name} the {player_class}!\n"
         f"Your stats are:\n"
         f"Attributes: {", ".join([f"{key}: {value}" for key,
                                  value in player_attributes.items()])}\n"
@@ -130,16 +176,22 @@ def character_setup(save_data, game_data):
     save_to_json(save_data, "save_data.json")
 
 
-def switch_character(save_data, char_name="NONE CHOSEN"):
+def switch_character(char_name: str = "NONE CHOSEN") -> None:
     """
-    Switch character to different one.
+    Switch to different character.
     """
 
+    save_data = load_from_json("save_data.json")
+
+    # Get character saves (P01, P02, P03)
     character_dicts = list(save_data.get("PlayerData").items())[1:]
 
-    names_list = list(map(lambda name: name.lower(), list(
-        [list(char[1].values())[0]["Name"] for char in character_dicts])))
+    names_list = []
+    for character in character_dicts:
+        character_name = character[0][0]  # First 0 is "PlayerProfile", second 0 is "Name"
+        names_list.append(character_name)
 
+    # Set name to empty ID if character name less than 2 characters (invalid name, thus empty character)
     for name in names_list:
         if len(name) < 2:
             name_index = names_list.index(name)
@@ -148,48 +200,63 @@ def switch_character(save_data, char_name="NONE CHOSEN"):
     id_names = list(zip(("p01", "p02", "p03"), names_list))
 
     selected_name = char_name.lower() if char_name != "NONE CHOSEN" else get_valid_option(
-        tuple([part[1].replace(" (character save empty)", "") for part in id_names]),
-        f"What character would you like to switch to?\n> "
+        tuple([name.replace(" (character save empty)", "") for id, name in id_names]),
+        f"What character would you like to switch to?"
     )
 
+    # Set SelectedCharacter to character with selected_name, otherwise "P01"
     save_data["PlayerData"]["SelectedSave"] = next(
         (id for id, name in id_names if name == selected_name),
-        next((id for id, name in id_names if id in name), "P01")).title()
+        next((id for id, name in id_names if id in name), "P01")
+    ).title()
 
     save_to_json(save_data, "save_data.json")
 
 
-def status(save_data):
+def log_action(message: str) -> None:
+    """
+    Log action into character_log text file.
+    """
+
+    with open("character_log.txt", "a", encoding="utf-8") as file:
+        file.write(f"{message}\n")
+
+
+def status() -> None:
     """
     Get player status.
     """
+
+    save_data = load_from_json("save_data.json")
 
     player_data = get_save_data(save_data)
     player_condition = player_data.get("PlayerCondition")
     player_progress = player_data.get("PlayerProgress")
     player_name = player_data.get("PlayerProfile").get("Name")
 
-    typewriter(
+    slow_print(
         f"It is currently day {round(player_progress.get("DaysPassed"), 0)}.")
 
-    typewriter(
+    slow_print(
         f"{player_name} currently has {player_condition.get("Health")} HP "
         f"and {player_condition.get("Stamina")} stamina."
     )
 
-    typewriter(
+    slow_print(
         f"{player_name} currently has {player_progress.get("Experience")} XP points, "
         f"and is located in map zone {player_progress.get("MapZone")} "
         f"in the \"{player_progress.get("MapDimension")}.\""
     )
 
 
-def check_for_level_up(save_data):
+def check_for_level_up() -> None:
     """
     Check for level up, level up if able to.
     """
 
+    save_data = load_from_json("save_data.json")
     player_data = get_save_data(save_data)
+
     player_progress = player_data.get("PlayerProgress")
     player_stats = player_data.get("PlayerAttributes")
     player_condition = player_data.get("PlayerCondition")
@@ -207,7 +274,9 @@ def check_for_level_up(save_data):
             player_stats["Dexterity"] += 1
             player_stats["Intelligence"] += 1
 
-            typewriter(f"Congratulations! You have leveled up to level {player_progress["Level"]}!")
+            slow_print(f"Congratulations! You have leveled up to level {player_progress["Level"]}!")
+
+            log_action(f"{player_data.get("PlayerProfile").get("Name")} leveled up.")
         else:
             break
 

@@ -1,19 +1,18 @@
 from economy import add_item
+from player import log_action, get_save_data
+from utils import load_from_json, save_to_json, slow_print, get_valid_option, dice_roll, clear_terminal
 from enemy import Enemy
 import random
-import utils
 
 
-def combat():
+def combat() -> None:
     """
     Fight multiple enemies based on zone player is in.
     """
 
-    utils.clear_terminal()
-
-    save_data = utils.load_from_json("save_data.json")
-    game_data = utils.load_from_json("game_data.json")
-    player_data = utils.get_save_data(save_data)
+    save_data = load_from_json("save_data.json")
+    game_data = load_from_json("game_data.json")
+    player_data = get_save_data(save_data)
 
     player_attributes = player_data.get("PlayerAttributes")
     player_equipment = player_data.get("PlayerEquipment")
@@ -42,16 +41,16 @@ def combat():
         enemy_to_add = Enemy(enemy_name, enemy_data)
         enemies.append(enemy_to_add)
 
-    utils.typewriter(f"{player_name} encountered:\n{"\n".join(list([f"- {enemy.name}" for enemy in enemies]))}")
+    slow_print(f"{player_name} encountered:\n{"\n".join(list([f"- {enemy.name}" for enemy in enemies]))}")
 
     buff_turns = 0
 
-    while player_health > 0 and any(enemy.health > 0 for enemy in enemies):
-        print(f"\n{"-" * len(player_name)}-------------")
+    print()
 
-        action = utils.get_valid_option(
+    while player_health > 0 and any(enemy.health > 0 for enemy in enemies):
+        action = get_valid_option(
             ("attack", "defence", "support"),
-            f"What would {player_name} like to do?\n> "
+            f"What would {player_name} like to do?"
         )
 
         attack_multiplier, defence_multiplier = 1, 1
@@ -73,9 +72,9 @@ def combat():
 
         match action:
             case "attack":
-                enemy_to_attack = utils.get_valid_option(
+                enemy_to_attack = get_valid_option(
                     [enemy.name for enemy in enemies],
-                    f"Which enemy would {player_name} like to attack?\n> "
+                    f"Which enemy would {player_name} like to attack?"
                 )
 
                 enemy = next(enemy for enemy in enemies if enemy.name == enemy_to_attack)
@@ -83,9 +82,9 @@ def combat():
                 types = ("melee", "ranged", "spell")
                 available_types = [skill for skill in types if skill in player_skills]
 
-                attack_type = utils.get_valid_option(
+                attack_type = get_valid_option(
                     available_types,
-                    f"How would {player_name} like to attack?\n> "
+                    f"How would {player_name} like to attack?"
                 )
 
                 player_damage = 0
@@ -93,24 +92,24 @@ def combat():
                 match attack_type:
                     case "melee":
                         player_damage = round(
-                            ((player_attributes.get("Strength") * (utils.dice_roll(20) / 10)) * attack_multiplier),
+                            ((player_attributes.get("Strength") * (dice_roll(20) / 10)) * attack_multiplier),
                             0
                         )
                     case "ranged":
                         player_damage = round(
-                            ((player_attributes.get("Dexterity") * (utils.dice_roll(20) / 10)) * attack_multiplier),
+                            ((player_attributes.get("Dexterity") * (dice_roll(20) / 10)) * attack_multiplier),
                             0
                         )
                     case "spell":
                         player_damage = round(
-                            ((player_attributes.get("Intelligence") * (utils.dice_roll(20) / 10)) * attack_multiplier),
+                            ((player_attributes.get("Intelligence") * (dice_roll(20) / 10)) * attack_multiplier),
                             0
                         )
 
                 enemy.health -= player_damage
                 enemy.health = max(enemy.health, 0)
 
-                utils.typewriter(
+                slow_print(
                     f"{player_name} did {player_damage} damage!\n"
                     f"The {enemy.name} has {enemy.health} HP left."
                 )
@@ -119,12 +118,12 @@ def combat():
                 types = ("block", "dodge", "ward")
                 available_types = [skill for skill in types if skill in player_skills]
 
-                defend_type = utils.get_valid_option(
+                defend_type = get_valid_option(
                     available_types,
-                    f"How would {player_name} like to defend?\n> "
+                    f"How would {player_name} like to defend?"
                 )
 
-                dice_roll_result = utils.dice_roll(20)
+                dice_roll_result = dice_roll(20)
 
                 match defend_type:
                     case "block":
@@ -142,7 +141,7 @@ def combat():
                             player_attributes.get("Intelligence") * (dice_roll_result / 10)
                         ) > 10 else 1
 
-                utils.typewriter(
+                slow_print(
                     f"{player_name} performed a succesful block, damage negation * 2 for this turn!"
                     if dice_roll_result > 10
                     else f"{player_name} failed the defence action, no damage negation bonus this turn!"
@@ -152,36 +151,36 @@ def combat():
                 types = ("buff", "heal")  # add warcry, focus, concentrate instead of general buff
                 available_types = [skill for skill in types if skill in player_skills]
 
-                support_type = utils.get_valid_option(
+                support_type = get_valid_option(
                     available_types,
-                    f"How would {player_name} like to defend?\n> "
+                    f"How would {player_name} like to defend?"
                 )
 
                 match support_type:
                     case "buff":
                         buff_turns = 3
-                        utils.typewriter(
+                        slow_print(
                             f"{player_name} applied buff, weapon damage and damage negation * 1.2!"
                         )
 
                     case "heal":
-                        regenerated_health = 10 + utils.dice_roll(20)
+                        regenerated_health = 10 + dice_roll(20)
 
                         if (player_health + regenerated_health) > player_max_health:
                             regenerated_health = player_max_health - player_health
 
                         player_health += regenerated_health
 
-                        utils.typewriter(
+                        slow_print(
                             f"{player_name} healed {regenerated_health} HP!\n"
                             f"{player_name} has {player_health} HP left."
                         )
 
         for enemy in enemies:
             if player_health <= 0:
-                utils.typewriter(f"{player_name} has died!")
+                slow_print(f"{player_name} has died!")
 
-                utils.save_to_json(save_data, "save_data.json")
+                save_to_json(save_data, "save_data.json")
 
                 return
 
@@ -190,21 +189,23 @@ def combat():
 
                 print()
 
-                utils.typewriter(
+                slow_print(
                     f"{player_name} defeated the {enemy.name} "
                     f"and gained {experience_gained} XP!"
                 )
 
-                add_item(save_data, game_data, "coins", experience_gained, 1)
+                add_item("coins", experience_gained, 1)
 
                 enemies.remove(enemy)
 
                 player_progress = player_data.get("PlayerProgress")
                 player_progress["Experience"] += experience_gained
 
+                log_action(f"{player_name} defeated {enemy.name}.")
+
             else:
                 enemy_damage_dealt = round(
-                    ((enemy.damage / defence_multiplier) * (utils.dice_roll(20) / 10)),
+                    ((enemy.damage / defence_multiplier) * (dice_roll(20) / 10)),
                     0
                 )
 
@@ -212,14 +213,16 @@ def combat():
 
                 print()
 
-                utils.typewriter(
+                slow_print(
                     f"The {enemy.name} did {enemy_damage_dealt} damage!\n"
                     f"{player_name} has {player_health} HP left."
                 )
 
+        clear_terminal(False)
+
     player_condition["Health"] = player_health
 
-    utils.typewriter(f"{player_name} has advanced to next map zone!")
+    slow_print(f"{player_name} has advanced to next map zone!")
     player_progress["MapZone"] += 1
 
     player_progress["DaysPassed"] += 0.5
@@ -227,4 +230,8 @@ def combat():
     zones = ("Overworld", "Caverns", "Sift")
     player_progress["MapDimension"] = zones[min((player_progress.get("MapZone") - 1) // 6, len(zones) - 1)]
 
-    utils.save_to_json(save_data, "save_data.json")
+    log_action(
+        f"{player_name} advanced to map zone {player_progress.get("MapZone")}, in the {player_progress.get("MapDimenion")} dimension."
+    )
+
+    save_to_json(save_data, "save_data.json")
