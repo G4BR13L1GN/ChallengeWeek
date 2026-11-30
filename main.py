@@ -1,7 +1,7 @@
 import player
 from economy import shop, crafting
 from world import adventure, mine, gather, rest
-from utils import validate, quit_game, load_from_json, get_save_data
+from utils import validate, quit_game, load_from_json, get_save_data, game_tutorial
 
 
 # Things to add:
@@ -52,7 +52,8 @@ def main():
             "shop": lambda: shop(save_data, game_data),
             "crafting": lambda: crafting(save_data, game_data),
             "restart": lambda: player.restart(save_data, game_data),
-            "switch character": lambda: player.switch_character(save_data)
+            "switch character": lambda: player.switch_character(save_data),
+            "tutorial": lambda: game_tutorial()
         }
 
         # Validate actions with options being possible actions
@@ -62,7 +63,7 @@ def main():
             f"like to do?\n"
             f"adventure, mine, gather\n"
             f"rest, status, shop, crafting\n"
-            f"quit, switch character, restart\n> "
+            f"quit, switch character, restart, tutorial\n> "
         )
 
         # Empty line after player action

@@ -64,7 +64,8 @@ def get_save_data(save_data, set_id="P00"):
     players_data = save_data.get("PlayerData")
 
     # Get id from function argument, else "SelectedSave", and 1 if not found
-    selected_id = players_data.get("SelectedSave", "P00") if set_id == "P00" else set_id
+    selected_id = players_data.get(
+        "SelectedSave", "P00") if set_id == "P00" else set_id
 
     # Assign player_data and class_data
     player_data = players_data.get(selected_id, {"Message": "Emtpy :("})
@@ -98,7 +99,22 @@ def typewriter(text, delay=0.03):
     print()
 
 
+def game_tutorial():
+    typewriter("Welcome to the greatest game of all time\n"
+               "There are multiple classes: Barbarian, Cleric, Bard and etc\n"
+               "After picking ur class and character name u can use the following options: Adventure, Crafting, Mine, Gather, Shop, Rest, Switch and Restart\n"
+               "With Adventure you can encounter enemies in zones 1-5 of the maps and on zone 6 you encounter the maps final boss there are 3 maps and then u enter combat\n"
+               "each map has 6 zones\n"
+               "Mine gives u resources like gold diamonds and etc which u can sell for coins in the shop and u can also craft stuff with it\n"
+               "Gather is basically the same as mine but instead u get stuff u would get from looting like trees instead of hitting rocks\n"
+               "Shop lets u buy stuff like new armor potions for healing and swords\n"
+               "The rest option gives u back energy which u need to do all actions and also heals u back ur health theres long rest and short resting\n"
+               "Switch lets u create multiple save files and switch between them whenever u want\n"
+               "Restart deletes a save file.\n")
+
 # Save and quit the game
+
+
 def quit_game(save_data):
     # Update save_data json file
     save_to_json(save_data, "save_data.json")
