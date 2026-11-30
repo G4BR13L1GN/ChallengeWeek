@@ -1,5 +1,5 @@
 import random
-from utils import validate, save_to_json, get_save_data
+from utils import validate, save_to_json, get_save_data, typewriter
 
 
 # = ECONOMY FUNCTIONS
@@ -14,7 +14,7 @@ def add_item(save_data, game_data, item_name, amount, price, message=True):
 
     # Only print message that item was added to inventory if message argument is True
     if message:
-        print(
+        typewriter(
             f"{player_data.get("PlayerProfile").get("Name")} "
 
             # if item_name != "coins" so it doesn't print "coinss" if you get 2+ coins
@@ -84,7 +84,7 @@ def buy(save_data, game_data):
     # Print price of item
     item_price = item_data.get(item).get("Price")
 
-    print(f"\nEach {item} costs {item_price} coins.")
+    typewriter(f"\nEach {item} costs {item_price} coins.")
 
     # Set max buy amount to lesser of what player can afford and 99
     max_buy_amount = min(99, (player_inventory.get("coins").get("Amount") // item_price))
@@ -93,7 +93,7 @@ def buy(save_data, game_data):
 
     # Check if player has for atleast 1 item
     if max_buy_amount < 1:
-        print(f"{player_name} doesn't have enough coin.")
+        typewriter(f"{player_name} doesn't have enough coin.")
         return
 
     # Ask how many player wants to buy, max amount is either 99 or how much player can buy
@@ -118,7 +118,7 @@ def buy(save_data, game_data):
         player_inventory["coins"]["Amount"] -= item_price * buy_amount
 
         # Print what player bought
-        print(f"{player_name} bought {buy_amount} "
+        typewriter(f"{player_name} bought {buy_amount} "
               f"{item}{"s" if buy_amount > 1 else ""} "
               f"for {buy_amount * item_price} coins!")
 
@@ -147,13 +147,13 @@ def sell(save_data, game_data):
             f"{player_name} currently has:\n{", ".join(inventory_items)}\n> "
         )
     else:
-        print(f"{player_name} has nothing to sell!")
+        typewriter(f"{player_name} has nothing to sell!")
         return
 
     # Print price of item, reduced sell price
     item_price = player_inventory.get(item).get("Price") * 0.8
 
-    print(
+    typewriter(
         f"Each {item} sells for "
         f"{item_price} coins.\n"
     )
@@ -182,7 +182,7 @@ def sell(save_data, game_data):
             add_item(save_data, game_data, "coins", item_price * sell_amount, item_price, False)
             player_inventory[item]["Amount"] -= sell_amount
 
-            print(
+            typewriter(
                 f"\n{player_name} sold {sell_amount} "
                 f"{item}{"s" if sell_amount > 1 else ""} "
                 f"for {item_price * sell_amount} coins!"
@@ -192,7 +192,7 @@ def sell(save_data, game_data):
             if player_inventory[item].get("Amount") <= 0:
                 player_inventory.pop(item)
         else:
-            print(f"{player_name} doesn't have enough {item}.")
+            typewriter(f"{player_name} doesn't have enough {item}.")
 
     elif sell_confirmation == "n":
         return
@@ -253,7 +253,7 @@ def crafting(save_data, game_data):
     recipe = item_to_craft.get("Recipe")
 
     # Print required materials
-    print(
+    typewriter(
         f"\nTo craft the {item_name} you will need:\n"
         f"{"\n".join([f"{value}x {key}" for key, value in recipe.items()])}"
     )
@@ -268,14 +268,14 @@ def crafting(save_data, game_data):
             # Check if player has enough of said item
             material_amount = player_inventory.get(key).get("Amount")
             if material_amount < value:
-                print(f"{player_name} does not have enough {key}!")
+                typewriter(f"{player_name} does not have enough {key}!")
                 return
 
             # Add to materials list floor of how many can craft
             materials_list.append(material_amount // value)
         # Return if required material not in inventory
         else:
-            print(f"{player_name} does not have any {key}!")
+            typewriter(f"{player_name} does not have any {key}!")
             return
 
     # Ask how many player wants to craft, max is lowest of materials_list
@@ -306,7 +306,7 @@ def crafting(save_data, game_data):
 
         # Add crafted item to inventory
         add_item(save_data, game_data, item_name, craft_amount, item_data.get(item_name).get("Price"), False)
-        print(f"\n{item_name} crafted!")
+        typewriter(f"\n{item_name} crafted!")
 
     elif craft_confirmation == "n":
         return

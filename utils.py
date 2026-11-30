@@ -42,12 +42,12 @@ def validate(options: tuple, message, data_type=str):
         try:
             user_input = data_type(user_input)
         except (ValueError, TypeError):
-            print("Invalid input, wrong data type\n")
+            typewriter("Invalid input, wrong data type\n")
             continue
 
         # user input not in available options
         if user_input not in options:
-            print("Invalid input, not in available options\n")
+            typewriter("Invalid input, not in available options\n")
 
     # Return valid user input
     return user_input
@@ -70,7 +70,7 @@ def get_save_data(save_data, set_id="P00"):
     player_data = players_data.get(selected_id, {"Message": "Emtpy :("})
 
     if player_data == {"Message": "Emtpy :("}:
-        print("PLAYER NOT FOUND, QUITTING")
+        typewriter("PLAYER NOT FOUND, QUITTING")
         quit()
 
     return player_data
