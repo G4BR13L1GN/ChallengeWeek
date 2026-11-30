@@ -3,6 +3,7 @@ import json
 import os
 import msvcrt
 import time
+from InquirerPy import inquirer
 
 
 def save_to_json(data, path) -> None:
@@ -29,51 +30,35 @@ def load_from_json(path) -> list:
     return data
 
 
-# Ask input until user input in valid options
-def validate(options: tuple, message, data_type=str):
-    user_input = ""
+def get_valid_option(options: tuple, message: str):
+    """
+    Return valid option using InquirerPy
+    """
 
-    # Loop until valid
-    while user_input not in options:
-        # Strip and lower player input
-        user_input = input(message).strip().lower()
+    print()
 
-        # Try to convert value, give error if not able to
-        try:
-            user_input = data_type(user_input)
-        except (ValueError, TypeError):
-            typewriter("Invalid input, wrong data type\n")
-            continue
+    answer = inquirer.select(
+        message=message,
+        choices=options
+    ).execute()
 
-        # user input not in available options
-        if user_input not in options:
-            typewriter("Invalid input, not in available options\n")
+    print()
 
-    # Return valid user input
-    return user_input
+    return answer
 
 
-# Roll dice from 1 to max roll, 20 if no amount is given
-def dice_roll(max_roll=20):
-    return random.randint(1, max_roll)
+def clear_terminal():
+    """
+    Clear terminal.
 
+    os.name for Windows is "nt", for macOS and Linux it is "posix"
+    Windows uses "cls" to clear terminal, macOS and Linux use "clear"
+    """
 
-# Return player data based on selected save
-def get_save_data(save_data, set_id="P00"):
-    # Assign player data
-    players_data = save_data.get("PlayerData")
-
-    # Get id from function argument, else "SelectedSave", and 1 if not found
-    selected_id = players_data.get("SelectedSave", "P00") if set_id == "P00" else set_id
-
-    # Assign player_data and class_data
-    player_data = players_data.get(selected_id, {"Message": "Emtpy :("})
-
-    if player_data == {"Message": "Emtpy :("}:
-        typewriter("PLAYER NOT FOUND, QUITTING")
-        quit()
-
-    return player_data
+    if os.name == "nt":
+        os.system("cls")
+    else:
+        os.system("clear")
 
 
 def typewriter(text, delay=0.03):
@@ -82,7 +67,6 @@ def typewriter(text, delay=0.03):
     """
 
     for index in range(len(text)):
-
         # Check if any key was pressed
         if msvcrt.kbhit():
             # Check which key it was
@@ -97,14 +81,38 @@ def typewriter(text, delay=0.03):
         # Delay before next letter
         time.sleep(delay)
 
-    # New line at end
     print()
 
 
-# Save and quit the game
-def quit_game(save_data):
-    # Update save_data json file
-    save_to_json(save_data, "save_data.json")
+def dice_roll(max_roll=20):
+    """
+    Roll dice from 1 to max roll, 20 if no amount is given.
+    """
 
-    # Quit game
+    return random.randint(1, max_roll)
+
+
+def get_save_data(save_data, set_id="P00"):
+    """
+    Return player data based on selected save.
+    """
+
+    players_data = save_data.get("PlayerData")
+
+    selected_id = players_data.get("SelectedSave", "P00") if set_id == "P00" else set_id
+
+    player_data = players_data.get(selected_id, {"Message": "Emtpy :("})
+
+    if player_data == {"Message": "Emtpy :("}:
+        typewriter("PLAYER NOT FOUND, QUITTING")
+        quit()
+
+    return player_data
+
+
+def quit_game():
+    """
+    Quit game.
+    """
+
     quit()

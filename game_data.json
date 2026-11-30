@@ -399,7 +399,7 @@
             ]
         }
     },
-    "MonsterData": {
+    "EnemyData": {
         "Overworld": {
             "Monsters": {
                 "goblin": {

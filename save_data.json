@@ -7,27 +7,43 @@
                 "Class": "barbarian"
             },
             "PlayerAttributes": {
-                "Strength": 180001,
-                "Dexterity": 120001,
-                "Intelligence": 6001
+                "Strength": 18,
+                "Dexterity": 12,
+                "Intelligence": 6
             },
             "PlayerCondition": {
-                "Health": 150,
-                "MaxHealth": 150,
-                "Stamina": 110,
+                "Health": 140,
+                "MaxHealth": 140,
+                "Stamina": 0,
                 "MaxStamina": 120
             },
             "PlayerProgress": {
-                "Experience": 160,
-                "Level": 2,
-                "MapZone": 6,
+                "Experience": 0,
+                "Level": 1,
+                "MapZone": 0,
                 "MapDimension": "Overworld",
-                "DaysPassed": 9.5
+                "DaysPassed": 6.0
             },
             "PlayerInventory": {
                 "coins": {
-                    "Amount": 360,
+                    "Amount": 0,
                     "Price": 1
+                },
+                "coal": {
+                    "Amount": 4,
+                    "Price": 10
+                },
+                "iron": {
+                    "Amount": 4,
+                    "Price": 10
+                },
+                "berries": {
+                    "Amount": 3,
+                    "Price": 10
+                },
+                "fruit": {
+                    "Amount": 3,
+                    "Price": 10
                 }
             },
             "PlayerEquipment": {},

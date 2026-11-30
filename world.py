@@ -1,5 +1,5 @@
 import random
-from utils import validate, save_to_json, dice_roll, get_save_data, typewriter
+from utils import get_valid_option, save_to_json, dice_roll, get_save_data, typewriter
 from economy import aquire
 from combat import combat
 
@@ -41,34 +41,7 @@ def adventure(save_data, game_data):
 
     # Encounter if player intelligence passes sight check
     if player_attributes.get("Intelligence") > dice_roll(20):
-        monster_data = game_data.get("MonsterData")
-
-        # Encounter as many monsters as players level is
-        max_monsters = int(player_progress.get("Level") / 2)
-        monster_amount = range(1, max_monsters)
-
-        enemy_to_fight = "Monsters" if player_progress.get("MapZone") < 6 else "Bosses"
-
-        # Chose monster_amount random monster names
-        monsters = [random.choice(list(monster_data[player_progress.get("MapDimension")]
-                                  [enemy_to_fight].keys())) for _ in range(monster_amount)]
-
-        # Print what player found, grammatically correct
-        typewriter(
-            f"{player_name} encountered "
-            f"{", ".join([f"a {monster_name}" for monster_name in monsters[:-1]]) +
-               f" and " if len(monsters) > 1 else ""}"
-            f"a {monsters[-1]}!"
-        )
-
-        # Start combat with multiple monsters
-        combat(
-            save_data,
-            game_data,
-            enemy_to_fight,
-            player_progress.get("MapDimension"),
-            monsters
-        )
+        combat()
     else:
         typewriter(f"{player_name} encountered nothing.")
 
@@ -193,9 +166,9 @@ def rest(save_data):
     max_stamina = player_condition.get("MaxStamina")
 
     # Ask player for short or long rest
-    action = validate(
+    action = get_valid_option(
         ("long", "short"),
-        f"How long would {player_name} like to rest?\nlong, short\n> "
+        f"How long would {player_name} like to rest?\n> "
     )
 
     # Calculate regenerated health and stamina based on rest time
@@ -215,7 +188,7 @@ def rest(save_data):
     current_stamina += regenerated_stamina
 
     typewriter(
-        f"\n{player_name} regenerated {regenerated_health} health.\n"
+        f"{player_name} regenerated {regenerated_health} health.\n"
         f"{player_name} now has {current_health} HP.\n"
         f"{player_name} regained {regenerated_stamina} stamina.\n"
         f"{player_name} now has {current_stamina} stamina."

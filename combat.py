@@ -1,50 +1,61 @@
-import random
-from utils import validate, save_to_json, dice_roll, get_save_data, typewriter
 from economy import add_item
 from enemy import Enemy
+import random
+import utils
 
 
-# = COMBAT FUNCTIONS
-def combat(save_data, game_data, enemy_class, map_dimension, enemy_names):
-    # Define enemy statistics based off of arguments
-    enemies = []
+def combat():
+    """
+    Fight multiple enemies based on zone player is in.
+    """
 
-    # Make enemy using class for each enemy name in enemy_names
-    for enemy in enemy_names:
-        monster_data = game_data.get("MonsterData")[map_dimension][enemy_class][enemy]
-        new_monster = Enemy(enemy, monster_data)
-        enemies.append(new_monster)
+    utils.clear_terminal()
 
-    # Define player statistics
-    player_data = get_save_data(save_data)
-    player_condition = player_data.get("PlayerCondition")
+    save_data = utils.load_from_json("save_data.json")
+    game_data = utils.load_from_json("game_data.json")
+    player_data = utils.get_save_data(save_data)
+
     player_attributes = player_data.get("PlayerAttributes")
     player_equipment = player_data.get("PlayerEquipment")
     player_skills = player_data.get("PlayerSkills")
-
-    current_health = player_condition.get("Health")
-    max_health = player_condition.get("MaxHealth")
-
+    player_progress = player_data.get("PlayerProgress")
+    player_condition = player_data.get("PlayerCondition")
+    player_dimension = player_progress.get("MapDimension")
     player_name = player_data.get("PlayerProfile").get("Name")
 
-    # Set buff counter
+    player_health = player_condition.get("Health")
+    player_max_health = player_condition.get("MaxHealth")
+
+    enemy_data = game_data.get("EnemyData")
+    enemy_class = "Monsters" if player_progress.get("MapZone") < 6 else "Bosses"
+
+    max_enemies = max(1, int(player_progress.get("Level")) // 2)
+    enemy_amount = random.randint(1, max_enemies)
+
+    enemy_pool = list(enemy_data[player_dimension][enemy_class].items())
+
+    enemies = []
+
+    for _ in range(1, enemy_amount + 1):
+        enemy_name, enemy_data = random.choice(enemy_pool)
+
+        enemy_to_add = Enemy(enemy_name, enemy_data)
+        enemies.append(enemy_to_add)
+
+    utils.typewriter(f"{player_name} encountered:\n{"\n".join(list([f"- {enemy.name}" for enemy in enemies]))}")
+
     buff_turns = 0
 
-    # Loop combat until either player or all enemies dead
-    while current_health > 0 and any(enemy.health > 0 for enemy in enemies):
-        # Repeat loop if action is not in player_skills
-        action = validate(
+    while player_health > 0 and any(enemy.health > 0 for enemy in enemies):
+        print(f"\n{"-" * len(player_name)}-------------")
+
+        action = utils.get_valid_option(
             ("attack", "defence", "support"),
-            f"\nWhat would {player_name} like to do?\nattack, defence, support\n> "
+            f"What would {player_name} like to do?\n> "
         )
 
-        # Empty line after checking attack
-        print()
-
-        # Assign attack and defence multiplier
         attack_multiplier, defence_multiplier = 1, 1
 
-        # Change attack and defence multiplier based on highest armour rating
         for key in player_equipment.keys():
             equipment = player_equipment.get(key)
 
@@ -55,98 +66,83 @@ def combat(save_data, game_data, enemy_class, map_dimension, enemy_names):
                 if equipment.get("DamageNegation") > defence_multiplier:
                     defence_multiplier = equipment.get("DamageNegation")
 
-        # Apply / remove buff
         attack_multiplier *= 1.2 if buff_turns > 0 else 1
         defence_multiplier *= 1.2 if buff_turns > 0 else 1
 
-        # Remove buff counter
         buff_turns -= 1 if buff_turns > 0 else 0
 
-        # Different functions based on action
         match action:
             case "attack":
-                # Ask which enemy player would like to attack
-                enemy_to_attack = validate(
+                enemy_to_attack = utils.get_valid_option(
                     [enemy.name for enemy in enemies],
-                    f"Which enemy would {player_name} like to attack?\n"
-                    f"{", ".join([enemy.name for enemy in enemies])}\n> "
+                    f"Which enemy would {player_name} like to attack?\n> "
                 )
 
-                # Get first iteration of enemy where name is same as enemy_to_attack
-                # (If there are 2 bandits, this will choose first one)
-                enemy = next(e for e in enemies if e.name == enemy_to_attack)
+                enemy = next(enemy for enemy in enemies if enemy.name == enemy_to_attack)
 
-                # Player can choose attack type if in player_skills
                 types = ("melee", "ranged", "spell")
                 available_types = [skill for skill in types if skill in player_skills]
 
-                attack_type = validate(
+                attack_type = utils.get_valid_option(
                     available_types,
-                    f"\nHow would {player_name} like to attack?\n{", ".join(available_types)}\n> "
+                    f"How would {player_name} like to attack?\n> "
                 )
 
                 player_damage = 0
 
                 match attack_type:
-                    # Deal damage based on attributes, from 0.1 to 2.0x damage
                     case "melee":
                         player_damage = round(
-                            ((player_attributes.get("Strength") * (dice_roll(20) / 10)) * attack_multiplier),
+                            ((player_attributes.get("Strength") * (utils.dice_roll(20) / 10)) * attack_multiplier),
                             0
                         )
                     case "ranged":
                         player_damage = round(
-                            ((player_attributes.get("Dexterity") * (dice_roll(20) / 10)) * attack_multiplier),
+                            ((player_attributes.get("Dexterity") * (utils.dice_roll(20) / 10)) * attack_multiplier),
                             0
                         )
                     case "spell":
                         player_damage = round(
-                            ((player_attributes.get("Intelligence") * (dice_roll(20) / 10)) * attack_multiplier),
+                            ((player_attributes.get("Intelligence") * (utils.dice_roll(20) / 10)) * attack_multiplier),
                             0
                         )
 
                 enemy.health -= player_damage
+                enemy.health = max(enemy.health, 0)
 
-                # Limit enemy.health to 0, not -4 for example
-                if enemy.health < 0:
-                    enemy.health = 0
-
-                typewriter(
-                    f"\n{player_name} did {player_damage} damage!"
-                    f"\nThe {enemy.name} has {enemy.health} HP left."
+                utils.typewriter(
+                    f"{player_name} did {player_damage} damage!\n"
+                    f"The {enemy.name} has {enemy.health} HP left."
                 )
 
             case "defence":
                 types = ("block", "dodge", "ward")
                 available_types = [skill for skill in types if skill in player_skills]
 
-                defend_type = validate(
+                defend_type = utils.get_valid_option(
                     available_types,
-                    f"How would {player_name} like to defend?\n{", ".join(available_types)}\n> "
+                    f"How would {player_name} like to defend?\n> "
                 )
 
-                dice_roll_result = dice_roll(20)
+                dice_roll_result = utils.dice_roll(20)
 
                 match defend_type:
                     case "block":
-                        # Double defence_multiplier if strength * roll > 10
                         defence_multiplier *= 2 if (
                             player_attributes.get("Strength") * (dice_roll_result / 10)
                         ) > 10 else 1
 
                     case "dodge":
-                        # Double defence_multiplier if dexterity * roll > 10
                         defence_multiplier *= 2 if (
                             player_attributes.get("Dexterity") * (dice_roll_result / 10)
                         ) > 10 else 1
 
                     case "ward":
-                        # Double defence_multiplier if intelligence * roll > 10
                         defence_multiplier *= 2 if (
                             player_attributes.get("Intelligence") * (dice_roll_result / 10)
                         ) > 10 else 1
 
-                typewriter(
+                utils.typewriter(
                     f"{player_name} performed a succesful block, damage negation * 2 for this turn!"
                     if dice_roll_result > 10
                     else f"{player_name} failed the defence action, no damage negation bonus this turn!"
@@ -156,98 +152,79 @@ def combat(save_data, game_data, enemy_class, map_dimension, enemy_names):
                 types = ("buff", "heal")  # add warcry, focus, concentrate instead of general buff
                 available_types = [skill for skill in types if skill in player_skills]
 
-                support_type = validate(
+                support_type = utils.get_valid_option(
                     available_types,
-                    f"How would {player_name} like to defend?\n{", ".join(available_types)}\n> "
+                    f"How would {player_name} like to defend?\n> "
                 )
 
                 match support_type:
                     case "buff":
                         buff_turns = 3
-                        typewriter(
+                        utils.typewriter(
                             f"{player_name} applied buff, weapon damage and damage negation * 1.2!"
                         )
 
                     case "heal":
-                        # Heal 10 to 30 HP
-                        regenerated_health = 10 + dice_roll(20)
+                        regenerated_health = 10 + utils.dice_roll(20)
 
-                        # Limit regenerated_health so current_health will not exceed max_health
-                        if (current_health + regenerated_health) > max_health:
-                            regenerated_health = max_health - current_health
+                        if (player_health + regenerated_health) > player_max_health:
+                            regenerated_health = player_max_health - player_health
 
-                        # Apply healing
-                        current_health += regenerated_health
+                        player_health += regenerated_health
 
-                        typewriter(
+                        utils.typewriter(
                             f"{player_name} healed {regenerated_health} HP!\n"
-                            f"{player_name} has {current_health} HP left."
+                            f"{player_name} has {player_health} HP left."
                         )
 
-        # Empty line after player action
-        print()
-
-        # Action for each enemy in enemies
         for enemy in enemies:
-            # Return if player died
-            if current_health <= 0:
-                typewriter(f"{player_name} has died!")
+            if player_health <= 0:
+                utils.typewriter(f"{player_name} has died!")
 
-                # Update save_data json file
-                save_to_json(save_data, "save_data.json")
+                utils.save_to_json(save_data, "save_data.json")
 
                 return
 
-            # Enemy continues fight if still alive
-            if enemy.health > 0:
-                # Calculate damage dealt by enemy
-                damage_dealt = round(
-                    ((enemy.damage / defence_multiplier) * (dice_roll(20) / 10)),
-                    0
-                )
-
-                current_health -= damage_dealt
-
-                typewriter(
-                    f"The {enemy.name} did {damage_dealt} damage!\n"
-                    f"{player_name} has {current_health} HP left."
-                )
-
-            # Enemy dies and player gets rewarded
-            else:
-                # Reward player with experience and coins with maximum of enemy XP
+            if enemy.health <= 0:
                 experience_gained = enemy.data.get("Experience", 0)
 
-                typewriter(
+                print()
+
+                utils.typewriter(
                     f"{player_name} defeated the {enemy.name} "
                     f"and gained {experience_gained} XP!"
                 )
 
-                # Reward player with coins
                 add_item(save_data, game_data, "coins", experience_gained, 1)
 
-                # Remove monster from enemies_list so it doesn't come up again
                 enemies.remove(enemy)
-
-                # Empty line
-                print()
 
                 player_progress = player_data.get("PlayerProgress")
                 player_progress["Experience"] += experience_gained
-                break
 
-    # Save player health after battle
-    player_condition["Health"] = current_health
+            else:
+                enemy_damage_dealt = round(
+                    ((enemy.damage / defence_multiplier) * (utils.dice_roll(20) / 10)),
+                    0
+                )
 
-    # Increase player zone
-    typewriter(f"{player_name} has advanced to next map zone!")
+                player_health -= enemy_damage_dealt
+
+                print()
+
+                utils.typewriter(
+                    f"The {enemy.name} did {enemy_damage_dealt} damage!\n"
+                    f"{player_name} has {player_health} HP left."
+                )
+
+    player_condition["Health"] = player_health
+
+    utils.typewriter(f"{player_name} has advanced to next map zone!")
     player_progress["MapZone"] += 1
 
-    # Increase days_passed
     player_progress["DaysPassed"] += 0.5
 
     zones = ("Overworld", "Caverns", "Sift")
-    player_progress["MapDimension"] = zones[(player_progress.get("MapZone") - 1) // 6]
+    player_progress["MapDimension"] = zones[min((player_progress.get("MapZone") - 1) // 6, len(zones) - 1)]
 
-    # Update save_data json file
-    save_to_json(save_data, "save_data.json")
+    utils.save_to_json(save_data, "save_data.json")
