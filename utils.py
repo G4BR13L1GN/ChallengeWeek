@@ -77,7 +77,10 @@ def get_save_data(save_data, set_id="P00"):
 
 
 def typewriter(text, delay=0.03):
-    """Print text one letter at a time. Enter skips to the full text."""
+    """
+    Print text one letter at a time, enter skips to the full text.
+    """
+
     for index in range(len(text)):
 
         # Check if any key was pressed
