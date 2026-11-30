@@ -1,20 +1,10 @@
 import random
 from utils import validate, save_to_json, load_from_json, dice_roll, get_save_data
 from economy import add_item
+from enemy import Enemy
 
 
 # = COMBAT FUNCTIONS
-class Enemy:
-    def __init__(self, name, data):
-        self.data = data
-        self.name = name
-        self.health = data.get("Health")
-        self.damage = data.get("Damage")
-
-    def __repr__(self):
-        return f"Enemy: ('{self.name}', {self.health}, {self.damage})"
-
-
 def combat(save_data, game_data, enemy_class, map_dimension, enemy_names):
     # Define enemy statistics based off of arguments
     enemies = []

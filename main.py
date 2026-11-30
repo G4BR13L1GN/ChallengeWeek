@@ -5,17 +5,17 @@ from utils import validate, quit_game, load_from_json, get_save_data
 
 
 # Things to add:
-# 1. Improve choice system:
+# 1. Game tutorial
 
-#   Choice 1
-# > Choice 2
-#   Choice 3
+# 2. Character log
 
-# 2. Text revealing on screen letter per letter
+# 3. Boss fights
 
-# 3. Game tutorial (maybe questions and answers)
+# 4. Class abilities
 
-# 4. Character log (with write mode to new file, maybe TXT)
+# 5. Random events
+
+# 6. special effects for enemies
 
 
 # Main Function
