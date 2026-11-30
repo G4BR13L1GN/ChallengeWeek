@@ -1,4 +1,4 @@
-from utils import validate, save_to_json, get_save_data
+from utils import validate, save_to_json, get_save_data, typewriter
 
 
 # = PLAYER FUNCTIONS
@@ -100,7 +100,7 @@ def character_setup(save_data, game_data):
         player_name = str(input("\nWhat is your characters name?\n> "))
 
         if len(player_name) < 2:
-            print("Name must be atleast 2 characters long.")
+            typewriter("Name must be atleast 2 characters long.")
             continue
 
         break
@@ -132,7 +132,7 @@ def character_setup(save_data, game_data):
     player_skills.extend(class_data[player_class]["Skills"])
 
     # Welcome player and display stats
-    print(
+    typewriter(
         f"\nWelcome {player_name} the {player_class}!\n"
         f"Your stats are:\n"
         f"Attributes: {", ".join([f"{key}: {value}" for key,
@@ -190,15 +190,15 @@ def status(save_data):
     player_progress = player_data.get("PlayerProgress")
     player_name = player_data.get("PlayerProfile").get("Name")
 
-    print(
+    typewriter(
         f"It is currently day {round(player_progress.get("DaysPassed"), 0)}.")
 
-    print(
+    typewriter(
         f"{player_name} currently has {player_condition.get("Health")} HP "
         f"and {player_condition.get("Stamina")} stamina."
     )
 
-    print(
+    typewriter(
         f"{player_name} currently has {player_progress.get("Experience")} XP points, "
         f"and is located in map zone {player_progress.get("MapZone")} "
         f"in the \"{player_progress.get("MapDimension")}.\""
@@ -232,7 +232,7 @@ def check_for_level_up(save_data):
             player_stats["Intelligence"] += 1
 
             # Congratulate player
-            print(f"Congratulations! You have leveled up to level {player_progress["Level"]}!")
+            typewriter(f"Congratulations! You have leveled up to level {player_progress["Level"]}!")
         else:
             # Break loop, player is not able to level up anymore
             break

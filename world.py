@@ -1,5 +1,5 @@
 import random
-from utils import validate, save_to_json, dice_roll, get_save_data
+from utils import validate, save_to_json, dice_roll, get_save_data, typewriter
 from economy import aquire
 from combat import combat
 
@@ -20,7 +20,7 @@ def adventure(save_data, game_data):
 
     # Prevent adventuring if player is dead
     if player_condition["Health"] <= 0:
-        print(
+        typewriter(
             f"{player_name} doesn't have enough health to adventure, "
             f"{player_name} should rest!"
         )
@@ -28,7 +28,7 @@ def adventure(save_data, game_data):
 
     # Prevent stamina going below 0
     if (player_condition["Stamina"] - stamina_cost) < 0:
-        print(
+        typewriter(
             f"{player_name} doesn't have enough stamina to adventure, "
             f"{player_name} should rest!"
         )
@@ -37,7 +37,7 @@ def adventure(save_data, game_data):
     # Remove stamina from player_condition
     player_condition["Stamina"] -= stamina_cost
 
-    print(f"{player_name} has used {stamina_cost} stamina points to adventure.")
+    typewriter(f"{player_name} has used {stamina_cost} stamina points to adventure.")
 
     # Encounter if player intelligence passes sight check
     if player_attributes.get("Intelligence") > dice_roll(20):
@@ -54,7 +54,7 @@ def adventure(save_data, game_data):
                                   [enemy_to_fight].keys())) for _ in range(monster_amount)]
 
         # Print what player found, grammatically correct
-        print(
+        typewriter(
             f"{player_name} encountered "
             f"{", ".join([f"a {monster_name}" for monster_name in monsters[:-1]]) +
                f" and " if len(monsters) > 1 else ""}"
@@ -70,7 +70,7 @@ def adventure(save_data, game_data):
             monsters
         )
     else:
-        print(f"{player_name} encountered nothing.")
+        typewriter(f"{player_name} encountered nothing.")
 
     # Increase days_passed
     player_progress["DaysPassed"] += 0.5
@@ -94,7 +94,7 @@ def mine(save_data, game_data):
 
     # Prevent stamina going below 0
     if (player_condition["Stamina"] - stamina_cost) < 0:
-        print(
+        typewriter(
             f"{player_name} doesn't have enough stamina to mine, "
             f"{player_name} should rest!"
         )
@@ -102,7 +102,7 @@ def mine(save_data, game_data):
 
     player_condition["Stamina"] -= stamina_cost
 
-    print(
+    typewriter(
         f"{player_name} has used {stamina_cost} stamina points to mine, "
         f"and now has {player_condition.get("Stamina")} stamina left."
     )
@@ -143,7 +143,7 @@ def gather(save_data, game_data):
 
     # Prevent stamina going below 0
     if (player_condition["Stamina"] - stamina_cost) < 0:
-        print(
+        typewriter(
             f"{player_name} doesn't have enough stamina to adventure, "
             f"{player_name} should rest!"
         )
@@ -151,7 +151,7 @@ def gather(save_data, game_data):
 
     player_condition["Stamina"] -= stamina_cost
 
-    print(
+    typewriter(
         f"{player_name} has used {stamina_cost} stamina points to gather, "
         f"and now has {player_condition.get("Stamina")} stamina left."
     )
@@ -214,7 +214,7 @@ def rest(save_data):
     current_health += regenerated_health
     current_stamina += regenerated_stamina
 
-    print(
+    typewriter(
         f"\n{player_name} regenerated {regenerated_health} health.\n"
         f"{player_name} now has {current_health} HP.\n"
         f"{player_name} regained {regenerated_stamina} stamina.\n"

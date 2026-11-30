@@ -1,5 +1,5 @@
 import random
-from utils import validate, save_to_json, dice_roll, get_save_data
+from utils import validate, save_to_json, dice_roll, get_save_data, typewriter
 from economy import add_item
 from enemy import Enemy
 
@@ -111,7 +111,7 @@ def combat(save_data, game_data, enemy_class, map_dimension, enemy_names):
                 if enemy.health < 0:
                     enemy.health = 0
 
-                print(
+                typewriter(
                     f"\n{player_name} did {player_damage} damage!"
                     f"\nThe {enemy.name} has {enemy.health} HP left."
                 )
@@ -146,7 +146,7 @@ def combat(save_data, game_data, enemy_class, map_dimension, enemy_names):
                             player_attributes.get("Intelligence") * (dice_roll_result / 10)
                         ) > 10 else 1
 
-                print(
+                typewriter(
                     f"{player_name} performed a succesful block, damage negation * 2 for this turn!"
                     if dice_roll_result > 10
                     else f"{player_name} failed the defence action, no damage negation bonus this turn!"
@@ -164,7 +164,7 @@ def combat(save_data, game_data, enemy_class, map_dimension, enemy_names):
                 match support_type:
                     case "buff":
                         buff_turns = 3
-                        print(
+                        typewriter(
                             f"{player_name} applied buff, weapon damage and damage negation * 1.2!"
                         )
 
@@ -179,7 +179,7 @@ def combat(save_data, game_data, enemy_class, map_dimension, enemy_names):
                         # Apply healing
                         current_health += regenerated_health
 
-                        print(
+                        typewriter(
                             f"{player_name} healed {regenerated_health} HP!\n"
                             f"{player_name} has {current_health} HP left."
                         )
@@ -191,7 +191,7 @@ def combat(save_data, game_data, enemy_class, map_dimension, enemy_names):
         for enemy in enemies:
             # Return if player died
             if current_health <= 0:
-                print(f"{player_name} has died!")
+                typewriter(f"{player_name} has died!")
 
                 # Update save_data json file
                 save_to_json(save_data, "save_data.json")
@@ -208,7 +208,7 @@ def combat(save_data, game_data, enemy_class, map_dimension, enemy_names):
 
                 current_health -= damage_dealt
 
-                print(
+                typewriter(
                     f"The {enemy.name} did {damage_dealt} damage!\n"
                     f"{player_name} has {current_health} HP left."
                 )
@@ -218,7 +218,7 @@ def combat(save_data, game_data, enemy_class, map_dimension, enemy_names):
                 # Reward player with experience and coins with maximum of enemy XP
                 experience_gained = enemy.data.get("Experience", 0)
 
-                print(
+                typewriter(
                     f"{player_name} defeated the {enemy.name} "
                     f"and gained {experience_gained} XP!"
                 )
@@ -240,7 +240,7 @@ def combat(save_data, game_data, enemy_class, map_dimension, enemy_names):
     player_condition["Health"] = current_health
 
     # Increase player zone
-    print(f"{player_name} has advanced to next map zone!")
+    typewriter(f"{player_name} has advanced to next map zone!")
     player_progress["MapZone"] += 1
 
     # Increase days_passed
