@@ -9,8 +9,6 @@ from utils import validate, quit_game, load_from_json, get_save_data
 
 # 2. Character log
 
-# 3. Boss fights
-
 # 4. Class abilities
 
 # 5. Random events
@@ -22,7 +20,8 @@ from utils import validate, quit_game, load_from_json, get_save_data
 def main():
     while True:
         # Reassign save_data after each action to get new updated version
-        save_data, game_data = load_from_json("save_data", "game_data")
+        save_data = load_from_json("save_data.json")
+        game_data = load_from_json("game_data.json")
 
         # Check if player class not empty (character not set up yet)
         player_data = get_save_data(save_data)

@@ -40,7 +40,7 @@ def reset_data(save_data):
     }
 
     # Save cleared player inventory
-    save_to_json(save_data)
+    save_to_json(save_data, "save_data.json")
 
 
 # Ask for confirmation to reset
@@ -143,7 +143,7 @@ def character_setup(save_data, game_data):
     )
 
     # Update save_data json file
-    save_to_json(save_data)
+    save_to_json(save_data, "save_data.json")
 
 
 # Switch character saves
@@ -179,7 +179,7 @@ def switch_character(save_data, char_name="NONE CHOSEN"):
         next((id for id, name in id_names if id in name), "P01")).title()
 
     # Update save_data json file
-    save_to_json(save_data)
+    save_to_json(save_data, "save_data.json")
 
 
 # Get status of player (heath, stamina, day count)
@@ -238,4 +238,4 @@ def check_for_level_up(save_data):
             break
 
     # Update save_data json file
-    save_to_json(save_data)
+    save_to_json(save_data, "save_data.json")

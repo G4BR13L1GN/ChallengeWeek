@@ -43,7 +43,7 @@ def add_item(save_data, game_data, item_name, amount, price, message=True):
             player_equipment[item_name]["DamageNegation"] = item_data.get(item_name).get("DamageNegation")
 
     # Update save_data json file
-    save_to_json(save_data)
+    save_to_json(save_data, "save_data.json")
 
 
 # Aquire item with save_data to add item onto, name of item, spawn chance, max spawn amount, and price
@@ -59,7 +59,7 @@ def aquire(save_data, game_data, item_name, spawn_percentage=20, max_spawn_amoun
         add_item(save_data, game_data, item_name, spawn_amount, item_price)
 
     # Update save_data json file
-    save_to_json(save_data)
+    save_to_json(save_data, "save_data.json")
 
 
 # Buy item from shop
@@ -127,7 +127,7 @@ def buy(save_data, game_data):
         return
 
     # Update save_data json file
-    save_to_json(save_data)
+    save_to_json(save_data, "save_data.json")
 
 
 # Sell item to shop
@@ -198,7 +198,7 @@ def sell(save_data, game_data):
         return
 
     # Update save_data json file
-    save_to_json(save_data)
+    save_to_json(save_data, "save_data.json")
 
 
 # Shop to buy or sell item
@@ -226,7 +226,7 @@ def shop(save_data, game_data):
     player_data.get("PlayerProgress")["DaysPassed"] += 0.5
 
     # Update save_data json file
-    save_to_json(save_data)
+    save_to_json(save_data, "save_data.json")
 
 
 def crafting(save_data, game_data):
@@ -312,4 +312,4 @@ def crafting(save_data, game_data):
         return
 
     # Update save_data json file
-    save_to_json(save_data)
+    save_to_json(save_data, "save_data.json")

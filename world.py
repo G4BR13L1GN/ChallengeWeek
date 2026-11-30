@@ -44,11 +44,14 @@ def adventure(save_data, game_data):
         monster_data = game_data.get("MonsterData")
 
         # Encounter as many monsters as players level is
-        monster_amount = player_progress.get("Level")
+        max_monsters = int(player_progress.get("Level") / 2)
+        monster_amount = range(1, max_monsters)
+
+        enemy_to_fight = "Monsters" if player_progress.get("MapZone") < 6 else "Bosses"
 
         # Chose monster_amount random monster names
         monsters = [random.choice(list(monster_data[player_progress.get("MapDimension")]
-                                  ["Monsters"].keys())) for _ in range(monster_amount)]
+                                  [enemy_to_fight].keys())) for _ in range(monster_amount)]
 
         # Print what player found, grammatically correct
         print(
@@ -62,7 +65,7 @@ def adventure(save_data, game_data):
         combat(
             save_data,
             game_data,
-            "Monsters",
+            enemy_to_fight,
             player_progress.get("MapDimension"),
             monsters
         )
@@ -73,7 +76,7 @@ def adventure(save_data, game_data):
     player_progress["DaysPassed"] += 0.5
 
     # Update save_data json file
-    save_to_json(save_data)
+    save_to_json(save_data, "save_data.json")
 
 
 # Mine to aquire gemstones
@@ -122,7 +125,7 @@ def mine(save_data, game_data):
     player_data.get("PlayerProgress")["DaysPassed"] += 0.5
 
     # Update save_data json file
-    save_to_json(save_data)
+    save_to_json(save_data, "save_data.json")
 
 
 # Forage to find loot
@@ -171,7 +174,7 @@ def gather(save_data, game_data):
     player_data.get("PlayerProgress")["DaysPassed"] += 0.5
 
     # Update save_data json file
-    save_to_json(save_data)
+    save_to_json(save_data, "save_data.json")
 
 
 # Rest to regain stamina and health
@@ -226,4 +229,4 @@ def rest(save_data):
     player_data.get("PlayerProgress")["DaysPassed"] += 1 if action == "long" else 0.5
 
     # Update save_data json file
-    save_to_json(save_data)
+    save_to_json(save_data, "save_data.json")

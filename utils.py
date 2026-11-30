@@ -1,25 +1,32 @@
 import random
 import json
+import os
+import msvcrt
+import time
 
 
-# = UTILITY FUNCTIONS
-# Save data to json
-def save_to_json(save_data):
-    # Open json file and dump game_data into the file
-    with open("save_data.json", "w", encoding="utf-8") as f:
-        json.dump(save_data, f, indent=4, ensure_ascii=False)
+def save_to_json(data, path) -> None:
+    """
+    Open file and save data.
+    """
+
+    path = os.path.join(os.path.dirname(__file__), path)
+
+    with open(path, "w", encoding="utf-8") as file:
+        json.dump(data, file, indent=4, ensure_ascii=False)
 
 
-def load_from_json(*files):
-    data_list = []
+def load_from_json(path) -> list:
+    """
+    Load file and return data.
+    """
 
-    for file in files:
-        with open(f"{file}.json", "r", encoding="utf-8") as f:
-            loaded_data = json.load(f)
+    path = os.path.join(os.path.dirname(__file__), path)
 
-            data_list.append(loaded_data)
+    with open(path, "r", encoding="utf-8") as file:
+        data = json.load(file)
 
-    return data_list
+    return data
 
 
 # Ask input until user input in valid options
@@ -69,10 +76,32 @@ def get_save_data(save_data, set_id="P00"):
     return player_data
 
 
+def typewriter(text, delay=0.03):
+    """Print text one letter at a time. Enter skips to the full text."""
+    for index in range(len(text)):
+
+        # Check if any key was pressed
+        if msvcrt.kbhit():
+            # Check which key it was
+            key = msvcrt.getwch()
+            # Check if key was enter key
+            if key == "\r":
+                print(text[index:], end="")  # print everything that is left
+                break
+
+        # Print one letter
+        print(text[index], end="", flush=True)
+        # Delay before next letter
+        time.sleep(delay)
+
+    # New line at end
+    print()
+
+
 # Save and quit the game
 def quit_game(save_data):
     # Update save_data json file
-    save_to_json(save_data)
+    save_to_json(save_data, "save_data.json")
 
     # Quit game
     quit()

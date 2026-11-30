@@ -1,5 +1,5 @@
 import random
-from utils import validate, save_to_json, load_from_json, dice_roll, get_save_data
+from utils import validate, save_to_json, dice_roll, get_save_data
 from economy import add_item
 from enemy import Enemy
 
@@ -194,7 +194,7 @@ def combat(save_data, game_data, enemy_class, map_dimension, enemy_names):
                 print(f"{player_name} has died!")
 
                 # Update save_data json file
-                save_to_json(save_data)
+                save_to_json(save_data, "save_data.json")
 
                 return
 
@@ -250,4 +250,4 @@ def combat(save_data, game_data, enemy_class, map_dimension, enemy_names):
     player_progress["MapDimension"] = zones[(player_progress.get("MapZone") - 1) // 6]
 
     # Update save_data json file
-    save_to_json(save_data)
+    save_to_json(save_data, "save_data.json")

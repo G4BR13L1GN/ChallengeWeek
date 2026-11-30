@@ -3,35 +3,39 @@
         "SelectedSave": "P01",
         "P01": {
             "PlayerProfile": {
-                "Name": "",
-                "Class": ""
+                "Name": "Steven the barbarian",
+                "Class": "barbarian"
             },
             "PlayerAttributes": {
-                "Strength": 0,
-                "Dexterity": 0,
-                "Intelligence": 0
+                "Strength": 180001,
+                "Dexterity": 120001,
+                "Intelligence": 6001
             },
             "PlayerCondition": {
-                "Health": 0,
-                "MaxHealth": 0,
-                "Stamina": 0,
-                "MaxStamina": 0
+                "Health": 150,
+                "MaxHealth": 150,
+                "Stamina": 110,
+                "MaxStamina": 120
             },
             "PlayerProgress": {
-                "Experience": 0,
-                "Level": 1,
-                "MapZone": 0,
+                "Experience": 160,
+                "Level": 2,
+                "MapZone": 6,
                 "MapDimension": "Overworld",
-                "DaysPassed": 0
+                "DaysPassed": 9.5
             },
             "PlayerInventory": {
                 "coins": {
-                    "Amount": 0,
+                    "Amount": 360,
                     "Price": 1
                 }
             },
             "PlayerEquipment": {},
-            "PlayerSkills": []
+            "PlayerSkills": [
+                "melee",
+                "block",
+                "buff"
+            ]
         },
         "P02": {
             "PlayerProfile": {
