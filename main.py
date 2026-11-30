@@ -1,7 +1,7 @@
 import player
 from economy import shop, crafting
 from world import adventure, mine, gather, rest
-from utils import get_valid_option, quit_game, load_from_json, get_save_data, clear_terminal
+from utils import get_valid_option, quit_game, load_from_json, get_save_data, clear_terminal, game_tutorial
 
 
 def main():
@@ -39,12 +39,16 @@ def main():
             "crafting": lambda: crafting(save_data, game_data),
             "restart": lambda: player.restart(save_data, game_data),
             "switch character": lambda: player.switch_character(save_data),
-            "quit": lambda: quit_game(save_data)
+            "quit": lambda: quit_game(save_data),
+            "tutorial": lambda: game_tutorial()
         }
 
         action = get_valid_option(
             (possible_actions.keys()),
-            f"What would {get_save_data(save_data).get("PlayerProfile").get("Name")} like to do?\n> "
+            f"What would {player_data.get('PlayerProfile').get('Name')} like to do?\n"
+            f"adventure, mine, gather\n"
+            f"rest, status, shop, crafting\n"
+            f"quit, switch character, restart, tutorial\n> "
         )
 
         possible_actions[action]()
