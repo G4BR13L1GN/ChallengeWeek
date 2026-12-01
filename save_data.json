@@ -3,26 +3,26 @@
         "SelectedSave": "P01",
         "P01": {
             "PlayerProfile": {
-                "Name": "Steven the cleric",
-                "Class": "cleric"
+                "Name": "",
+                "Class": ""
             },
             "PlayerAttributes": {
-                "Strength": 12,
-                "Dexterity": 10,
-                "Intelligence": 16
+                "Strength": 0,
+                "Dexterity": 0,
+                "Intelligence": 0
             },
             "PlayerCondition": {
-                "Health": 110,
-                "MaxHealth": 110,
-                "Stamina": 80,
-                "MaxStamina": 110
+                "Health": 0,
+                "MaxHealth": 0,
+                "Stamina": 0,
+                "MaxStamina": 0
             },
             "PlayerProgress": {
-                "Experience": 20,
+                "Experience": 0,
                 "Level": 1,
                 "MapZone": 1,
                 "MapDimension": "Overworld",
-                "DaysPassed": 1.5
+                "DaysPassed": 0
             },
             "PlayerInventory": {
                 "coins": {
@@ -31,18 +31,7 @@
                 }
             },
             "PlayerEquipment": {},
-            "PlayerSkills": {
-                "Attacks": [
-                    "melee",
-                    "spell"
-                ],
-                "Defence": [
-                    "ward"
-                ],
-                "Support": [
-                    "focus"
-                ]
-            },
+            "PlayerSkills": {},
             "PlayerOptions": {
                 "TypeWriterEffect": false
             }

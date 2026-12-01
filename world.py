@@ -1,7 +1,8 @@
 from utils import load_from_json, get_valid_option, save_to_json, dice_roll, slow_print, clear_terminal
 from player import log_action, get_save_data
-from economy import aquire
-from combat import combat
+from economy import aquire, add_item
+from combat import combat, death
+import random
 
 
 def adventure() -> None:
@@ -41,15 +42,18 @@ def adventure() -> None:
     if event_found:
         clear_terminal()
 
-    slow_print(f"{player_name} has used {stamina_cost} stamina points to adventure.")
+    slow_print(
+        f"{player_name} has used {stamina_cost} stamina points to adventure.")
     log_action(f"{player_name} adventured.")
 
     player_progress["DaysPassed"] += 0.5
     save_to_json(save_data, "save_data.json")
 
     if event_found:
-        # Combat, other events that can happen here
-        combat()
+        if random.choice(("fight", "event")) == "fight":
+            combat()
+        else:
+            run_event(pick_event(player_progress))
     else:
         slow_print(f"{player_name} encountered nothing.")
         print()
@@ -141,7 +145,8 @@ def gather() -> None:
     for item_name in loot_data.keys():
         aquire(
             item_name=item_name,
-            spawn_percentage=loot_data[item_name].get("Spawn Chance") / gather_factor,
+            spawn_percentage=loot_data[item_name].get(
+                "Spawn Chance") / gather_factor,
             max_spawn_amount=loot_data[item_name].get("Max Spawn Amount"),
             item_price=game_data.get("ItemData").get(item_name).get("Price")
         )
@@ -176,8 +181,10 @@ def rest(set_time: str = "", days_rested: int = -1) -> None:
         f"How long would {player_name} like to rest?"
     )
 
-    regenerated_health = (max_health * 1) if action == "long" else (max_health * 0.25)
-    regenerated_stamina = (max_stamina * 1) if action == "long" else (max_stamina * 0.5)
+    regenerated_health = (
+        max_health * 1) if action == "long" else (max_health * 0.25)
+    regenerated_stamina = (
+        max_stamina * 1) if action == "long" else (max_stamina * 0.5)
 
     if (current_health + regenerated_health) > max_health:
         regenerated_health = max_health - current_health
@@ -206,3 +213,96 @@ def rest(set_time: str = "", days_rested: int = -1) -> None:
     log_action(f"{player_name} rested for {days_rested} days.")
 
     save_to_json(save_data, "save_data.json")
+
+
+def apply_outcome(outcome, event_name, save_data, game_data, player_data):
+    """
+    Do what one event outcome says. Returns True if a fight should start.
+    """
+
+    inventory = player_data.get("PlayerInventory")
+    condition = player_data.get("PlayerCondition")
+    attributes = player_data.get("PlayerAttributes")
+    item_data = game_data.get("ItemData")
+
+    if "text" in outcome:
+        slow_print(outcome["text"])
+
+    # Pick one outcome at random
+    if "random" in outcome:
+        return apply_outcome(random.choice(outcome["random"]), event_name, save_data, game_data, player_data)
+
+    # Dice check against an attribute
+    if "check" in outcome:
+        passed = dice_roll(20) < attributes[outcome["check"]]
+        branch = outcome["win"] if passed else outcome["lose"]
+        return apply_outcome(branch, event_name, save_data, game_data, player_data)
+
+    # Rewards (add_item prints the message and saves)
+    rewards = dict(outcome.get("items", {}))
+
+    if "coins" in outcome:
+        rewards["coins"] = outcome["coins"]
+
+    for item, (low, high) in rewards.items():
+        add_item(item, random.randint(low, high),
+                 item_data[item]["Price"], save_data)
+
+    # Losses
+    if "lose_coins" in outcome:
+        stolen = min(inventory["coins"]["Amount"],
+                     random.randint(*outcome["lose_coins"]))
+        inventory["coins"]["Amount"] -= stolen
+
+    condition["Health"] = max(
+        0, min(condition["MaxHealth"], condition["Health"] + outcome.get("health", 0)))
+    condition["Stamina"] = max(0, min(
+        condition["MaxStamina"], condition["Stamina"] + outcome.get("stamina", 0)))
+
+    if "attribute" in outcome:
+        attribute = random.choice(("Strength", "Dexterity", "Intelligence"))
+        attributes[attribute] = max(
+            1, attributes[attribute] + outcome["attribute"])
+
+    # events are remembered so they never come up again
+    if outcome.get("once"):
+        player_data.get("PlayerProgress").setdefault(
+            "CompletedEvents", []).append(event_name)
+
+    return outcome.get("combat", False)
+
+
+def pick_event(player_progress):
+    """
+    Pick 1 random event from the current map, skipping one-time events already done.
+    """
+    print(list(load_from_json("game_data.json").keys()))
+    game_data = load_from_json("game_data.json")
+    events = game_data.get("EventData").get(
+        player_progress.get("MapDimension"))
+    completed = player_progress.get("CompletedEvents", [])
+
+    pool = [name for name in events if name not in completed]
+
+    return random.choice(pool)
+
+
+def run_event(event_name):
+    save_data = load_from_json("save_data.json")
+    game_data = load_from_json("game_data.json")
+    player_data = get_save_data(save_data)
+
+    map_dimension = player_data.get("PlayerProgress").get("MapDimension")
+    event = game_data.get("EventData").get(map_dimension).get(event_name)
+
+    fight = apply_outcome(event, event_name, save_data, game_data, player_data)
+
+    log_action(
+        f"{player_data.get('PlayerProfile').get('Name')} had the {event_name} event.")
+    save_to_json(save_data, "save_data.json")
+
+    # Save first, because death() and combat() load their own copy of the save
+    if player_data.get("PlayerCondition").get("Health") <= 0:
+        death()
+    elif fight:
+        combat()

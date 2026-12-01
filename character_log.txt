@@ -205,3 +205,81 @@ Steven the cleric adventured.
 Steven the cleric adventured.
 Coins added to inventory.
 Steven the cleric defeated spider.
+Steven the cleric adventured.
+Coins added to inventory.
+Steven the cleric defeated blue bloopy.
+Steven the cleric advanced to map zone 2, in the None dimension.
+Steven the cleric adventured.
+Coins added to inventory.
+Steven the cleric defeated spider.
+Steven the cleric advanced to map zone 3, in the None dimension.
+Steven the cleric adventured.
+Steven the cleric adventured.
+Steven the cleric adventured.
+Steven the cleric adventured.
+Coins added to inventory.
+Steven the cleric defeated small bloopy.
+Steven the cleric advanced to map zone 4, in the None dimension.
+Steven the cleric adventured.
+Steven the cleric rested for 5 days.
+Steven the cleric adventured.
+Steven the cleric adventured.
+Steven the cleric adventured.
+Health Potion added to inventory.
+Steven the cleric had the potion_maker event.
+Steven the cleric adventured.
+Steven the cleric had the fairy_blessing event.
+Steven the cleric adventured.
+Coins added to inventory.
+Steven the cleric defeated troll.
+Steven the cleric advanced to map zone 5, in the None dimension.
+Steven the cleric leveled up.
+Steven the cleric adventured.
+Coins added to inventory.
+Steven the cleric defeated ghost.
+Steven the cleric advanced to map zone 6, in the None dimension.
+Steven the cleric adventured.
+Steven the cleric adventured.
+Coins added to inventory.
+Steven the cleric had the thief event.
+Steven the cleric adventured.
+Coins added to inventory.
+Steven the cleric had the thief event.
+Steven the cleric adventured.
+Steven the cleric rested for 5 days.
+Steven the cleric adventured.
+Steven the cleric rested for 5 days.
+Steven the cleric adventured.
+Steven the cleric rested for 5 days.
+Steven the cleric adventured.
+Steven the cleric had the fairy_blessing event.
+Steven the cleric adventured.
+Steven the cleric had the fairy_blessing event.
+Steven the cleric adventured.
+Coins added to inventory.
+Steven the cleric had the thief event.
+Steven the cleric adventured.
+Steven the cleric adventured.
+Coins added to inventory.
+Steven the cleric had the thief event.
+Steven the cleric adventured.
+Diamond added to inventory.
+Coins added to inventory.
+Steven the cleric had the buried_chest event.
+Steven the cleric adventured.
+Steven the cleric rested for 5 days.
+Steven the cleric adventured.
+Steven the cleric adventured.
+Steven the cleric rested for 5 days.
+Steven the cleric adventured.
+Steven the cleric rested for 5 days.
+Steven the cleric adventured.
+Diamond added to inventory.
+Coins added to inventory.
+Steven the cleric had the buried_chest event.
+Steven the cleric adventured.
+Coins added to inventory.
+Steven the cleric had the thief event.
+Steven the cleric adventured.
+Mysterious Potion added to inventory.
+Steven the cleric had the traveling_merchant event.

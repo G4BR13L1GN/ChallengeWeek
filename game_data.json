@@ -1,4 +1,121 @@
 {
+    "EventData": {
+        "Overworld": {
+            "traveling_merchant": {
+                "text": "A traveling merchant gives the player a sample of his wares.",
+                "items": {"mysterious potion": [1, 1]}
+            },
+            "sword_in_stone": {
+                "text": "A sword is embedded in a stone.",
+                "check": "Strength",
+                "win": {"text": "The player pulls the sword free!", "items": {"linked sword": [1, 1]}, "once": true},
+                "lose": {"text": "It won't budge."}
+            },
+            "buried_chest": {
+                "text": "The player discovers a buried treasure chest.",
+                "coins": [10, 40],
+                "items": {"diamond": [1, 2]}
+            },
+            "potion_maker": {
+                "text": "A potion-maker collecting rare fungi gives the player a potion.",
+                "items": {"health potion": [1, 1]}
+            },
+            "thief": {
+                "text": "A thief tries to steal from the player!",
+                "check": "Dexterity",
+                "win": {"text": "The player catches the thief and takes some coins!", "coins": [5, 15]},
+                "lose": {"text": "The thief got away with some coins!", "lose_coins": [5, 15]}
+            },
+            "fairy_blessing": {
+                "text": "A fairy offers a mysterious blessing.",
+                "random": [
+                    {"text": "Health fully restored!", "health": 999},
+                    {"text": "Stamina fully restored!", "stamina": 999},
+                    {"text": "An attribute permanently increased by 1!", "attribute": 1}
+                ]
+            }
+        },
+        "Caverns": {
+            "valuable_crystals": {
+                "text": "The player finds valuable crystals.",
+                "items": {"diamond": [1, 2]}
+            },
+            "lava_chest": {
+                "text": "The player discovers a chest surrounded by lava.",
+                "check": "Dexterity",
+                "win": {"text": "The player grabs the chest without a scratch!",
+                        "coins": [40, 80], "items": {"gold": [1, 2]}},
+                "lose": {"text": "The lava burns the player for 20 damage!", "health": -20}
+            },
+            "mushroom_creature": {
+                "text": "A friendly mushroom creature offers a strange item.",
+                "random": [
+                    {"items": {"mysterious potion": [1, 1]}},
+                    {"text": "The item was cursed! The player loses 10 HP.", "health": -10},
+                    {"text": "The item crumbles into harmless spores."}
+                ]
+            },
+            "ancient_treasure_room": {
+                "text": "The player discovers an ancient treasure room!",
+                "coins": [50, 150],
+                "items": {"silver": [1, 3], "gold": [1, 2]}
+            },
+            "mysterious_artifact": {
+                "text": "The player finds a mysterious artifact.",
+                "items": {"mysterious blade": [1, 1]}
+            },
+            "legendary_treasure": {
+                "text": "The player discovers a legendary treasure!",
+                "coins": [200, 200],
+                "items": {"reaper scythe": [1, 1]},
+                "once": true
+            }
+        },
+        "Sift": {
+            "white_creature": {
+                "text": "A mysterious white creature watches the player from the forest.",
+                "random": [
+                    {"text": "It leaves a gift behind.", "coins": [30, 60]},
+                    {"text": "It curses the player! 15 HP lost.", "health": -15},
+                    {"text": "It attacks!", "combat": true}
+                ]
+            },
+            "hidden_passage": {
+                "text": "The ground opens into a hidden underground passage.",
+                "random": [
+                    {"text": "The player finds a forgotten stash!", "coins": [40, 90], "items": {"gold": [1, 1]}},
+                    {"text": "Something lurks in the dark!", "combat": true},
+                    {"text": "Dead end. The player loses 5 stamina.", "stamina": -5}
+                ]
+            },
+            "hollow_tree": {
+                "text": "A hollow tree contains a hidden treasure.",
+                "coins": [15, 40],
+                "items": {"silver": [1, 1]}
+            },
+            "ruined_settlement": {
+                "text": "The player discovers a ruined settlement.",
+                "random": [
+                    {"text": "The player scavenges supplies.", "coins": [10, 30], "items": {"iron": [1, 3]}},
+                    {"text": "A lone survivor gives the player a gift.", "items": {"health potion": [1, 1]}},
+                    {"text": "It's an ambush!", "combat": true}
+                ]
+            },
+            "mysterious_crystal": {
+                "text": "A mysterious crystal pulses with light.",
+                "random": [
+                    {"text": "The crystal grants power! An attribute increased by 1.", "attribute": 1},
+                    {"text": "The crystal drains the player! An attribute decreased by 1.", "attribute": -1}
+                ]
+            },
+            "closing_trees": {
+                "text": "The trees begin closing around the player!",
+                "check": "Dexterity",
+                "win": {"text": "The player slips through the gap just in time."},
+                "lose": {"text": "The player fights free, losing 10 stamina and 5 HP.", "stamina": -10, "health": -5}
+            }
+        }
+    },
     "ItemData": {
         "coal": {
             "Name": "Coal",
