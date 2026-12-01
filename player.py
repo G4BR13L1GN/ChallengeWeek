@@ -32,7 +32,6 @@ def restart_characters() -> None:
     """
 
     save_data = load_from_json("save_data.json")
-    game_data = load_from_json("game_data.json")
 
     player_data = save_data.get("PlayerData")
 
@@ -104,7 +103,7 @@ def reset_data(save_data: dict) -> None:
     player_options = player_data.get("PlayerOptions")
     player_options["TypeWriterEffect"] = False
 
-    with open("character_log", "w", encoding="utf-8") as file:
+    with open("character_log.txt", "w", encoding="utf-8") as file:
         file.write("")
 
     save_to_json(save_data, "save_data.json")
