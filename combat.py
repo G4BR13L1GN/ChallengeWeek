@@ -106,8 +106,7 @@ def combat() -> None:
                             0
                         )
 
-                enemy.health -= player_damage
-                enemy.health = max(enemy.health, 0)
+                enemy.health = max(enemy.health - player_damage, 0)
 
                 slow_print(
                     f"{player_name} did {player_damage} damage!\n"
@@ -177,13 +176,6 @@ def combat() -> None:
                         )
 
         for enemy in enemies:
-            if player_health <= 0:
-                slow_print(f"{player_name} has died!")
-
-                save_to_json(save_data, "save_data.json")
-
-                return
-
             if enemy.health <= 0:
                 experience_gained = enemy.data.get("Experience", 0)
 
@@ -209,7 +201,7 @@ def combat() -> None:
                     0
                 )
 
-                player_health -= enemy_damage_dealt
+                player_health = max(player_health - enemy_damage_dealt, 0)
 
                 print()
 
@@ -217,6 +209,12 @@ def combat() -> None:
                     f"The {enemy.name} did {enemy_damage_dealt} damage!\n"
                     f"{player_name} has {player_health} HP left."
                 )
+
+            if player_health <= 0:
+                save_to_json(save_data, "save_data.json")
+                death()
+
+                return
 
         clear_terminal(False)
 
@@ -235,3 +233,50 @@ def combat() -> None:
     )
 
     save_to_json(save_data, "save_data.json")
+
+
+def death() -> None:
+    """
+    Consequences for when dying in combat.
+
+    Player loses 20% of coins, and a random equipment piece if they have any. 5 Days pass.
+    """
+
+    # Imported here so there is no circular import loop :)
+    from world import rest
+
+    coins_lost_percentage = 20
+
+    save_data = load_from_json("save_data.json")
+    player_data = get_save_data(save_data)
+
+    player_inventory = player_data.get("PlayerInventory")
+    player_equipment = player_data.get("PlayerEquipment", {})
+    player_name = player_data.get("PlayerProfile").get("Name")
+
+    coins_lost = min(player_inventory.get("coins").get("Amount") * (coins_lost_percentage / 100), 200)
+
+    player_inventory["coins"]["Amount"] -= coins_lost
+
+    equipment_pieces = list(player_equipment)
+    equipment_to_lose = "NONE"
+
+    if equipment_pieces:
+        equipment_to_lose = random.choice(equipment_pieces)
+
+        for inventory in (player_inventory, player_equipment):
+            inventory.pop(equipment_to_lose, None)
+
+    print()
+    slow_print(f"{player_name} has died!")
+    slow_print(
+        f"{player_name} has lost {coins_lost} coins"
+        f"{"!" if equipment_to_lose == "NONE" else f", and lost a {equipment_to_lose}!"}"
+    )
+
+    slow_print(f"{player_name} was unconscious for five days before finally recovering.")
+    print()
+
+    save_to_json(save_data, "save_data.json")
+
+    rest("long", 5)

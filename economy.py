@@ -3,12 +3,14 @@ from utils import save_to_json, load_from_json, get_valid_option, save_to_json, 
 from player import get_save_data, log_action
 
 
-def add_item(item_name: str, amount: int, price: float, message: bool = True):
+def add_item(item_name: str, amount: int, price: float, save_data: dict | None = None, message: bool = True):
     """
     Add item to players inventory.
     """
 
-    save_data = load_from_json("save_data.json")
+    if not save_data:
+        save_data = load_from_json("save_data.json")
+
     game_data = load_from_json("game_data.json")
 
     player_data = get_save_data(save_data)
@@ -43,6 +45,9 @@ def add_item(item_name: str, amount: int, price: float, message: bool = True):
             player_equipment[item_name]["DamageNegation"] = item_data.get(item_name).get("DamageNegation")
 
     save_to_json(save_data, "save_data.json")
+
+    if save_data:
+        return save_data
 
 
 def aquire(item_name: str, spawn_percentage: int = 20, max_spawn_amount: int = 5, item_price: int = 10) -> None:
@@ -99,7 +104,7 @@ def buy() -> None:
     )
 
     if buy_confirmation == "Y":
-        add_item(item_name, buy_amount, item_price, False)
+        save_data = add_item(item_name, buy_amount, item_price, save_data, False)
         player_inventory["coins"]["Amount"] -= item_price * buy_amount
 
         slow_print(
@@ -120,7 +125,6 @@ def sell() -> None:
     """
 
     save_data = load_from_json("save_data.json")
-    game_data = load_from_json("game_data.json")
 
     player_data = get_save_data(save_data)
     player_inventory = player_data.get("PlayerInventory")
@@ -158,7 +162,7 @@ def sell() -> None:
 
     if sell_confirmation == "Y":
         if player_inventory.get(item).get("Amount") > 0:
-            add_item("coins", item_price * sell_amount, item_price, False)
+            save_data = add_item("coins", item_price * sell_amount, 1, save_data, False)
             player_inventory[item]["Amount"] -= sell_amount
 
             slow_print(
@@ -266,7 +270,7 @@ def crafting() -> None:
             if player_inventory[key].get("Amount") <= 0:
                 player_inventory.pop(key)
 
-        add_item(item_name, craft_amount, item_data.get(item_name).get("Price"), False)
+        save_data = add_item(item_name, craft_amount, item_data.get(item_name).get("Price"), save_data, False)
         slow_print(f"{item_name} crafted!")
 
     elif craft_confirmation == "N":

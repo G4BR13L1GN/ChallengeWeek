@@ -44,15 +44,15 @@ def adventure() -> None:
     slow_print(f"{player_name} has used {stamina_cost} stamina points to adventure.")
     log_action(f"{player_name} adventured.")
 
+    player_progress["DaysPassed"] += 0.5
+    save_to_json(save_data, "save_data.json")
+
     if event_found:
         # Combat, other events that can happen here
         combat()
     else:
         slow_print(f"{player_name} encountered nothing.")
-
-    player_progress["DaysPassed"] += 0.5
-
-    save_to_json(save_data, "save_data.json")
+        print()
 
 
 def mine() -> None:
@@ -153,7 +153,7 @@ def gather() -> None:
     save_to_json(save_data, "save_data.json")
 
 
-def rest() -> None:
+def rest(set_time: str = "", days_rested: int = -1) -> None:
     """
     Rest to restore stamina and HP.
     """
@@ -171,7 +171,7 @@ def rest() -> None:
     current_stamina = player_condition.get("Stamina")
     max_stamina = player_condition.get("MaxStamina")
 
-    action = get_valid_option(
+    action = set_time if set_time else get_valid_option(
         ("long", "short"),
         f"How long would {player_name} like to rest?"
     )
@@ -192,14 +192,17 @@ def rest() -> None:
         f"{player_name} regenerated {regenerated_health} health.\n"
         f"{player_name} now has {current_health} HP.\n"
         f"{player_name} regained {regenerated_stamina} stamina.\n"
-        f"{player_name} now has {current_stamina} stamina."
+        f"{player_name} now has {current_stamina} stamina.\n"
     )
-
-    log_action(f"{player_name} rested.")
 
     player_condition["Health"] = current_health
     player_condition["Stamina"] = current_stamina
 
-    player_data.get("PlayerProgress")["DaysPassed"] += 1 if action == "long" else 0.5
+    if days_rested == -1:
+        days_rested = 1 if action == "long" else 0.5
+
+    player_data.get("PlayerProgress")["DaysPassed"] += days_rested
+
+    log_action(f"{player_name} rested for {days_rested} days.")
 
     save_to_json(save_data, "save_data.json")

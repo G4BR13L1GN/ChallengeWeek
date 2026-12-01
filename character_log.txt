@@ -118,3 +118,59 @@ Steven the paladin adventured.
 Coins added to inventory.
 Steven the paladin defeated orc.
 Steven the paladin advanced to map zone 1, in the None dimension.
+Dagger added to inventory.
+Chestplate added to inventory.
+Reaper Scythe added to inventory.
+Steven the paladin adventured.
+Coins added to inventory.
+Steven the paladin defeated blue bloopy.
+Steven the paladin advanced to map zone 1, in the None dimension.
+Sword added to inventory.
+Enchanted Blade added to inventory.
+Enchanted Blade added to inventory.
+Enchanted Blade added to inventory.
+Coins added to inventory.
+Set up character: Steven
+Steven the cleric adventured.
+Dagger added to inventory.
+Mystic Staff added to inventory.
+Dagger added to inventory.
+Coins added to inventory.
+Dagger added to inventory.
+Dagger added to inventory.
+Void Chestplate added to inventory.
+Steven the cleric adventured.
+Steven the cleric adventured.
+Steven the cleric adventured.
+Steven the cleric adventured.
+Steven the cleric adventured.
+Steven the cleric advanced to map zone 2, in the None dimension.
+Steven the cleric adventured.
+Steven the cleric adventured.
+Steven the cleric adventured.
+Sword added to inventory.
+Enchanted Blade added to inventory.
+Steven the cleric adventured.
+Coins added to inventory.
+Steven the cleric defeated spider.
+Steven the cleric advanced to map zone 2, in the None dimension.
+Steven the cleric adventured.
+Steven the cleric adventured.
+Steven the cleric adventured.
+Steven the cleric adventured.
+Steven the cleric rested for 5 days.
+Steven the cleric adventured.
+Steven the cleric adventured.
+Steven the cleric rested for 5 days.
+Steven the cleric adventured.
+Steven the cleric adventured.
+Steven the cleric adventured.
+Steven the cleric adventured.
+Steven the cleric adventured.
+Steven the cleric rested for 5 days.
+Steven the cleric adventured.
+Steven the cleric rested for 5 days.
+Steven the cleric adventured.
+Steven the cleric rested for 5 days.
+Steven the cleric adventured.
+Steven the cleric rested for 5 days.

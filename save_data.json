@@ -3,30 +3,30 @@
         "SelectedSave": "P01",
         "P01": {
             "PlayerProfile": {
-                "Name": "Steven the paladin",
-                "Class": "paladin"
+                "Name": "Steven the cleric",
+                "Class": "cleric"
             },
             "PlayerAttributes": {
-                "Strength": 16,
+                "Strength": 12,
                 "Dexterity": 10,
-                "Intelligence": 14
+                "Intelligence": 16
             },
             "PlayerCondition": {
-                "Health": 130,
-                "MaxHealth": 130,
-                "Stamina": 60,
+                "Health": 110,
+                "MaxHealth": 110,
+                "Stamina": 110,
                 "MaxStamina": 110
             },
             "PlayerProgress": {
                 "Experience": 0,
                 "Level": 1,
-                "MapZone": 0,
+                "MapZone": 1,
                 "MapDimension": "Overworld",
-                "DaysPassed": 4.0
+                "DaysPassed": 12.0
             },
             "PlayerInventory": {
                 "coins": {
-                    "Amount": 0,
+                    "Amount": 999409.8,
                     "Price": 1
                 }
             },
@@ -34,7 +34,7 @@
             "PlayerSkills": [
                 "melee",
                 "spell",
-                "block",
+                "ward",
                 "heal",
                 "buff"
             ],

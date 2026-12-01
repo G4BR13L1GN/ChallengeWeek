@@ -102,7 +102,7 @@ def reset_data(save_data: dict) -> None:
     }
 
     player_options = player_data.get("PlayerOptions")
-    player_options["InstantPrint"] = False
+    player_options["TypeWriterEffect"] = False
 
     with open("character_log", "w", encoding="utf-8") as file:
         file.write("")
@@ -171,6 +171,7 @@ def character_setup() -> None:
         f"Condition: {", ".join([f"{key}: {value}" for key, value in list(
             player_condition.items())[::2]])}\n"
         f"Skills: {", ".join([skill.capitalize() for skill in player_skills])}"
+        f""
     )
 
     save_to_json(save_data, "save_data.json")
@@ -245,7 +246,7 @@ def status() -> None:
     slow_print(
         f"{player_name} currently has {player_progress.get("Experience")} XP points, "
         f"and is located in map zone {player_progress.get("MapZone")} "
-        f"in the \"{player_progress.get("MapDimension")}.\""
+        f"in the \"{player_progress.get("MapDimension")}.\"\n"
     )
 
 
