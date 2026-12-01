@@ -16,6 +16,7 @@ def combat() -> None:
 
     player_attributes = player_data.get("PlayerAttributes")
     player_equipment = player_data.get("PlayerEquipment")
+    player_inventory = player_data.get("PlayerInventory")
     player_skills = player_data.get("PlayerSkills")
     player_progress = player_data.get("PlayerProgress")
     player_condition = player_data.get("PlayerCondition")
@@ -43,13 +44,14 @@ def combat() -> None:
 
     slow_print(f"{player_name} encountered:\n{"\n".join(list([f"- {enemy.name}" for enemy in enemies]))}")
 
-    buff_turns = 0
+    offence_buff_turns, defence_buff_turns = 0, 0
+    offence_buff_multiplier, defence_buff_multiplier = 1, 1
 
     print()
 
     while player_health > 0 and any(enemy.health > 0 for enemy in enemies):
         action = get_valid_option(
-            ("attack", "defence", "support"),
+            ("attack", "defence", "support", "items"),
             f"What would {player_name} like to do?"
         )
 
@@ -65,10 +67,11 @@ def combat() -> None:
                 if equipment.get("DamageNegation") > defence_multiplier:
                     defence_multiplier = equipment.get("DamageNegation")
 
-        attack_multiplier *= 1.2 if buff_turns > 0 else 1
-        defence_multiplier *= 1.2 if buff_turns > 0 else 1
+        attack_multiplier *= offence_buff_multiplier if offence_buff_turns > 0 else 1
+        defence_multiplier *= defence_buff_multiplier if defence_buff_turns > 0 else 1
 
-        buff_turns -= 1 if buff_turns > 0 else 0
+        for buff_turns in (offence_buff_turns, defence_buff_turns):
+            buff_turns -= 1 if buff_turns > 0 else 0
 
         match action:
             case "attack":
@@ -79,8 +82,7 @@ def combat() -> None:
 
                 enemy = next(enemy for enemy in enemies if enemy.name == enemy_to_attack)
 
-                types = ("melee", "ranged", "spell")
-                available_types = [skill for skill in types if skill in player_skills]
+                available_types = list(player_skills.get("Attacks"))
 
                 attack_type = get_valid_option(
                     available_types,
@@ -114,8 +116,7 @@ def combat() -> None:
                 )
 
             case "defence":
-                types = ("block", "dodge", "ward")
-                available_types = [skill for skill in types if skill in player_skills]
+                available_types = list(player_skills.get("Defence"))
 
                 defend_type = get_valid_option(
                     available_types,
@@ -130,25 +131,36 @@ def combat() -> None:
                             player_attributes.get("Strength") * (dice_roll_result / 10)
                         ) > 10 else 1
 
+                        slow_print(
+                            f"{player_name} successfully parried the attack! Damage negation increased by 2x for this turn!"
+                            if dice_roll_result > 10
+                            else f"{player_name} failed to parry the attack! No damage negation bonus this turn!"
+                        )
+
                     case "dodge":
                         defence_multiplier *= 2 if (
                             player_attributes.get("Dexterity") * (dice_roll_result / 10)
                         ) > 10 else 1
+
+                        slow_print(
+                            f"{player_name} swiftly dodged the attack! Damage negation increased by 2x for this turn!"
+                            if dice_roll_result > 10
+                            else f"{player_name} failed to dodge the attack! No damage negation bonus this turn!"
+                        )
 
                     case "ward":
                         defence_multiplier *= 2 if (
                             player_attributes.get("Intelligence") * (dice_roll_result / 10)
                         ) > 10 else 1
 
-                slow_print(
-                    f"{player_name} performed a succesful block, damage negation * 2 for this turn!"
-                    if dice_roll_result > 10
-                    else f"{player_name} failed the defence action, no damage negation bonus this turn!"
-                )
+                        slow_print(
+                            f"{player_name} conjured a magical barrier! Damage negation increased by 2x for this turn!"
+                            if dice_roll_result > 10
+                            else f"{player_name}'s barrier failed! No damage negation bonus this turn!"
+                        )
 
             case "support":
-                types = ("buff", "heal")  # add warcry, focus, concentrate instead of general buff
-                available_types = [skill for skill in types if skill in player_skills]
+                available_types = list(player_skills.get("Support"))
 
                 support_type = get_valid_option(
                     available_types,
@@ -156,13 +168,54 @@ def combat() -> None:
                 )
 
                 match support_type:
-                    case "buff":
-                        buff_turns = 3
+                    case "warcry":
+                        offence_buff_turns = 4
+                        offence_buff_multiplier = 1.15
+
                         slow_print(
-                            f"{player_name} applied buff, weapon damage and damage negation * 1.2!"
+                            f"{player_name} unleashed a Warcry! Weapon damage increased by 1.15x for 4 turns!"
+                        )
+                    case "focus":
+                        offence_buff_turns = 2
+                        offence_buff_multiplier = 1.3
+
+                        slow_print(
+                            f"{player_name} focused their mind! Spell damage increased by 1.3x for 2 turns!"
+                        )
+                    case "concentrate":
+                        offence_buff_turns = 3
+                        offence_buff_multiplier = 1.2
+
+                        slow_print(
+                            f"{player_name} took aim! Ranged damage increased by 1.2x for 3 turns!"
                         )
 
-                    case "heal":
+            case "items":
+                types = (
+                    "health potion",
+                    "stamina potion",
+                    "strength potion",
+                    "defence potion"
+                )
+
+                available_types = [item for item in types if item in player_inventory]
+
+                if not available_types:
+                    slow_print(f"{player_name} has no usable items!")
+                    print()
+                    continue
+
+                item_type = get_valid_option(
+                    available_types,
+                    f"What item would {player_name} like to use?"
+                )
+
+                player_inventory[item_type]["Amount"] -= 1
+                if player_inventory.get(item_type).get("Amount") <= 0:
+                    player_inventory.pop(item_type)
+
+                match item_type:
+                    case "health potion":
                         regenerated_health = 10 + dice_roll(20)
 
                         if (player_health + regenerated_health) > player_max_health:
@@ -174,6 +227,14 @@ def combat() -> None:
                             f"{player_name} healed {regenerated_health} HP!\n"
                             f"{player_name} has {player_health} HP left."
                         )
+
+                    case "strength potion":
+                        offence_buff_turns = 3
+                        slow_print(
+                            f"{player_name} applied buff, weapon damage and damage negation * 1.2!"
+                        )
+
+        save_to_json(save_data, "save_data.json")
 
         for enemy in enemies:
             if enemy.health <= 0:
@@ -216,6 +277,7 @@ def combat() -> None:
 
                 return
 
+        save_to_json(save_data, "save_data.json")
         clear_terminal(False)
 
     player_condition["Health"] = player_health

@@ -48,6 +48,22 @@
             "Name": "Leather",
             "Price": 3
         },
+        "health potion": {
+            "Name": "Health Potion",
+            "Price": 15
+        },
+        "stamina potion": {
+            "Name": "Stamina Potion",
+            "Price": 15
+        },
+        "strength potion": {
+            "Name": "Strength Potion",
+            "Price": 25
+        },
+        "defence potion": {
+            "Name": "Defence Potion",
+            "Price": 25
+        },
         "dagger": {
             "Name": "Dagger",
             "Price": 8,
@@ -193,6 +209,22 @@
             "diamond": {
                 "Spawn Chance": 5,
                 "Max Spawn Amount": 2
+            },
+            "health potion": {
+                "Spawn Chance": 10,
+                "Max Spawn Amount": 1
+            },
+            "stamina potion": {
+                "Spawn Chance": 10,
+                "Max Spawn Amount": 1
+            },
+            "strength potion": {
+                "Spawn Chance": 5,
+                "Max Spawn Amount": 1
+            },
+            "defence potion": {
+                "Spawn Chance": 5,
+                "Max Spawn Amount": 1
             }
         },
         "Forest": {
@@ -223,10 +255,30 @@
             "leather": {
                 "Spawn Chance": 60,
                 "Max Spawn Amount": 3
+            },
+            "health potion": {
+                "Spawn Chance": 10,
+                "Max Spawn Amount": 1
+            },
+            "stamina potion": {
+                "Spawn Chance": 10,
+                "Max Spawn Amount": 1
+            },
+            "strength potion": {
+                "Spawn Chance": 5,
+                "Max Spawn Amount": 1
+            },
+            "defence potion": {
+                "Spawn Chance": 5,
+                "Max Spawn Amount": 1
             }
         }
     },
     "ShopData": [
+        "health potion",
+        "stamina potion",
+        "strength potion",
+        "defence potion",
         "dagger",
         "sword",
         "enchanted blade",
@@ -247,11 +299,17 @@
             "Strength": 18,
             "Dexterity": 12,
             "Intelligence": 6,
-            "Skills": [
-                "melee",
-                "block",
-                "buff"
-            ]
+            "Skills": {
+                "Attacks": [
+                    "melee"
+                ],
+                "Defence": [
+                    "block"
+                ],
+                "Support": [
+                    "warcry"
+                ]
+            }
         },
         "bard": {
             "Health": 100,
@@ -259,13 +317,18 @@
             "Strength": 8,
             "Dexterity": 14,
             "Intelligence": 16,
-            "Skills": [
-                "ranged",
-                "spell",
-                "dodge",
-                "heal",
-                "buff"
-            ]
+            "Skills": {
+                "Attacks": [
+                    "ranged",
+                    "spell"
+                ],
+                "Defence": [
+                    "dodge"
+                ],
+                "Support": [
+                    "focus"
+                ]
+            }
         },
         "cleric": {
             "Health": 110,
@@ -273,13 +336,18 @@
             "Strength": 12,
             "Dexterity": 10,
             "Intelligence": 16,
-            "Skills": [
-                "melee",
-                "spell",
-                "ward",
-                "heal",
-                "buff"
-            ]
+            "Skills": {
+                "Attacks": [
+                    "melee",
+                    "spell"
+                ],
+                "Defence": [
+                    "ward"
+                ],
+                "Support": [
+                    "focus"
+                ]
+            }
         },
         "druid": {
             "Health": 100,
@@ -287,12 +355,18 @@
             "Strength": 8,
             "Dexterity": 12,
             "Intelligence": 18,
-            "Skills": [
-                "spell",
-                "dodge",
-                "ward",
-                "heal"
-            ]
+            "Skills": {
+                "Attacks": [
+                    "spell"
+                ],
+                "Defence": [
+                    "dodge",
+                    "ward"
+                ],
+                "Support": [
+                    "focus"
+                ]
+            }
         },
         "fighter": {
             "Health": 130,
@@ -300,13 +374,19 @@
             "Strength": 18,
             "Dexterity": 14,
             "Intelligence": 8,
-            "Skills": [
-                "melee",
-                "ranged",
-                "block",
-                "dodge",
-                "buff"
-            ]
+            "Skills": {
+                "Attacks": [
+                    "melee",
+                    "ranged"
+                ],
+                "Defence": [
+                    "block",
+                    "dodge"
+                ],
+                "Support": [
+                    "warcry"
+                ]
+            }
         },
         "monk": {
             "Health": 110,
@@ -314,12 +394,18 @@
             "Strength": 14,
             "Dexterity": 18,
             "Intelligence": 10,
-            "Skills": [
-                "melee",
-                "block",
-                "dodge",
-                "buff"
-            ]
+            "Skills": {
+                "Attacks": [
+                    "melee"
+                ],
+                "Defence": [
+                    "block",
+                    "dodge"
+                ],
+                "Support": [
+                    "concentrate"
+                ]
+            }
         },
         "paladin": {
             "Health": 130,
@@ -327,13 +413,18 @@
             "Strength": 16,
             "Dexterity": 10,
             "Intelligence": 14,
-            "Skills": [
-                "melee",
-                "spell",
-                "block",
-                "heal",
-                "buff"
-            ]
+            "Skills": {
+                "Attacks": [
+                    "melee",
+                    "spell"
+                ],
+                "Defence": [
+                    "block"
+                ],
+                "Support": [
+                    "warcry"
+                ]
+            }
         },
         "ranger": {
             "Health": 110,
@@ -341,12 +432,18 @@
             "Strength": 14,
             "Dexterity": 18,
             "Intelligence": 10,
-            "Skills": [
-                "melee",
-                "ranged",
-                "dodge",
-                "heal"
-            ]
+            "Skills": {
+                "Attacks": [
+                    "melee",
+                    "ranged"
+                ],
+                "Defence": [
+                    "dodge"
+                ],
+                "Support": [
+                    "concentrate"
+                ]
+            }
         },
         "rogue": {
             "Health": 100,
@@ -354,12 +451,18 @@
             "Strength": 8,
             "Dexterity": 18,
             "Intelligence": 14,
-            "Skills": [
-                "melee",
-                "ranged",
-                "dodge",
-                "buff"
-            ]
+            "Skills": {
+                "Attacks": [
+                    "melee",
+                    "ranged"
+                ],
+                "Defence": [
+                    "dodge"
+                ],
+                "Support": [
+                    "concentrate"
+                ]
+            }
         },
         "sorcerer": {
             "Health": 90,
@@ -367,11 +470,17 @@
             "Strength": 6,
             "Dexterity": 12,
             "Intelligence": 18,
-            "Skills": [
-                "spell",
-                "ward",
-                "buff"
-            ]
+            "Skills": {
+                "Attacks": [
+                    "spell"
+                ],
+                "Defence": [
+                    "ward"
+                ],
+                "Support": [
+                    "focus"
+                ]
+            }
         },
         "warlock": {
             "Health": 100,
@@ -379,12 +488,17 @@
             "Strength": 6,
             "Dexterity": 12,
             "Intelligence": 18,
-            "Skills": [
-                "spell",
-                "ward",
-                "heal",
-                "buff"
-            ]
+            "Skills": {
+                "Attacks": [
+                    "spell"
+                ],
+                "Defence": [
+                    "ward"
+                ],
+                "Support": [
+                    "focus"
+                ]
+            }
         },
         "wizard": {
             "Health": 90,
@@ -392,11 +506,17 @@
             "Strength": 6,
             "Dexterity": 10,
             "Intelligence": 18,
-            "Skills": [
-                "spell",
-                "ward",
-                "buff"
-            ]
+            "Skills": {
+                "Attacks": [
+                    "spell"
+                ],
+                "Defence": [
+                    "ward"
+                ],
+                "Support": [
+                    "focus"
+                ]
+            }
         }
     },
     "EnemyData": {

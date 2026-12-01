@@ -159,7 +159,11 @@ def character_setup() -> None:
     for condition in ("MaxHealth", "MaxStamina"):
         player_condition[condition] = player_condition[condition[3:]]
 
-    player_skills.extend(class_data[player_class]["Skills"])
+    for skill_groups in class_data[player_class]["Skills"].items():
+        group = skill_groups[0]
+        skills = skill_groups[1]
+
+        player_skills[group] = skills
 
     log_action(f"Set up character: {player_name}")
 
@@ -170,8 +174,7 @@ def character_setup() -> None:
                                  value in player_attributes.items()])}\n"
         f"Condition: {", ".join([f"{key}: {value}" for key, value in list(
             player_condition.items())[::2]])}\n"
-        f"Skills: {", ".join([skill.capitalize() for skill in player_skills])}"
-        f""
+        f"Skills: {", ".join([skill.capitalize() for skill in player_skills])}\n"
     )
 
     save_to_json(save_data, "save_data.json")

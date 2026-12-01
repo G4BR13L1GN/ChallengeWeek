@@ -174,3 +174,34 @@ Steven the cleric adventured.
 Steven the cleric rested for 5 days.
 Steven the cleric adventured.
 Steven the cleric rested for 5 days.
+Steven the cleric adventured.
+Coins added to inventory.
+Steven the cleric defeated skeleton.
+Steven the cleric advanced to map zone 2, in the None dimension.
+Health Potion added to inventory.
+Steven the cleric adventured.
+Steven the cleric adventured.
+Steven the cleric adventured.
+Steven the cleric adventured.
+Steven the cleric adventured.
+Steven the cleric adventured.
+Steven the cleric adventured.
+Steven the cleric adventured.
+Steven the cleric adventured.
+Steven the cleric adventured.
+Health Potion added to inventory.
+Steven the cleric rested for 1 days.
+Steven the cleric adventured.
+Steven the cleric adventured.
+Coins added to inventory.
+Steven the cleric defeated blue bloopy.
+Steven the cleric advanced to map zone 3, in the None dimension.
+Steven the cleric adventured.
+Set up character: Steven
+Steven the cleric adventured.
+Set up character: Steven
+Steven the cleric adventured.
+Steven the cleric adventured.
+Steven the cleric adventured.
+Coins added to inventory.
+Steven the cleric defeated spider.
