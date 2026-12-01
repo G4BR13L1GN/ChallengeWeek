@@ -276,6 +276,7 @@ def pick_event(player_progress):
     """
     Pick 1 random event from the current map, skipping one-time events already done.
     """
+
     print(list(load_from_json("game_data.json").keys()))
     game_data = load_from_json("game_data.json")
     events = game_data.get("EventData").get(
