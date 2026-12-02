@@ -1,188 +1,183 @@
 {
     "EventData": {
         "Overworld": {
-            "traveling_merchant": {
-                "text": "A traveling merchant gives the player a sample of his wares.",
-                "items": {"mysterious potion": [1, 1]}
+            "Travelling Merchant": {
+                "Text": "A traveling merchant gives the player a sample of his wares.",
+                "Items": {"mysterious potion": [1, 1]}
             },
-            "sword_in_stone": {
-                "text": "A sword is embedded in a stone.",
-                "check": "Strength",
-                "win": {"text": "The player pulls the sword free!", "items": {"linked sword": [1, 1]}, "once": true},
-                "lose": {"text": "It won't budge."}
+            "Sword in Stone": {
+                "Text": "A sword is embedded in a stone.",
+                "SkillCheck": "Strength",
+                "Win": {"Text": "The player pulls the sword free!", "Items": {"linked sword": [1, 1]}},
+                "Lose": {"Text": "It won't budge."},
+                "Once": true
             },
-            "buried_chest": {
-                "text": "The player discovers a buried treasure chest.",
-                "coins": [10, 40],
-                "items": {"diamond": [1, 2]}
+            "Buried Chest": {
+                "Text": "The player discovers a buried treasure chest.",
+                "Items": {"diamond": [1, 2], "coins": [10, 40]}
             },
-            "potion_maker": {
-                "text": "A potion-maker collecting rare fungi gives the player a potion.",
-                "items": {"health potion": [1, 1]}
+            "Potion Maker": {
+                "Text": "A potion-maker collecting rare fungi gives the player a potion.",
+                "Items": {"health potion": [1, 1]}
             },
-            "thief": {
-                "text": "A thief tries to steal from the player!",
-                "check": "Dexterity",
-                "win": {"text": "The player catches the thief and takes some coins!", "coins": [5, 15]},
-                "lose": {"text": "The thief got away with some coins!", "lose_coins": [5, 15]}
+            "Thief": {
+                "Text": "A thief tries to steal from the player!",
+                "SkillCheck": "Dexterity",
+                "Win": {"Text": "The player catches the thief and takes some coins!", "Items": {"coins": [5, 15]}},
+                "Lose": {"Text": "The thief got away with some coins!", "Items": {"lose_coins": [5, 15]}}
             },
-            "fairy_blessing": {
-                "text": "A fairy offers a mysterious blessing.",
-                "random": [
-                    {"text": "Health fully restored!", "health": 999},
-                    {"text": "Stamina fully restored!", "stamina": 999},
-                    {"text": "An attribute permanently increased by 1!", "attribute": 1}
+            "Fairy Blessing": {
+                "Text": "A fairy offers a mysterious blessing.",
+                "Random": [
+                    {"Text": "Health fully restored!", "Items": {"Health": [999, 999]}},
+                    {"Text": "Stamina fully restored!", "Items": {"Stamina": [999, 999]}},
+                    {"Text": "An attribute permanently increased by 1!", "Items": {"Attribute": [1, 1]}}
                 ]
             }
         },
         "Caverns": {
-            "valuable_crystals": {
-                "text": "The player finds valuable crystals.",
-                "items": {"diamond": [1, 2]}
+            "Valuable Crystals": {
+                "Text": "The player finds valuable crystals.",
+                "Items": {"diamond": [1, 2]}
             },
-            "lava_chest": {
-                "text": "The player discovers a chest surrounded by lava.",
-                "check": "Dexterity",
-                "win": {"text": "The player grabs the chest without a scratch!",
-                        "coins": [40, 80], "items": {"gold": [1, 2]}},
-                "lose": {"text": "The lava burns the player for 20 damage!", "health": -20}
+            "Lava Chest": {
+                "Text": "The player discovers a chest surrounded by lava.",
+                "SkillCheck": "Dexterity",
+                "Win": {"Text": "The player grabs the chest without a scratch!",
+                        "Items": {"coins": [40, 80], "gold": [1, 2]}},
+                "Lose": {"Text": "The lava burns the player for 20 damage!", "Items": {"Health": [-20, -20]}}
             },
-            "mushroom_creature": {
-                "text": "A friendly mushroom creature offers a strange item.",
-                "random": [
-                    {"items": {"mysterious potion": [1, 1]}},
-                    {"text": "The item was cursed! The player loses 10 HP.", "health": -10},
-                    {"text": "The item crumbles into harmless spores."}
+            "Mushroom Creature": {
+                "Text": "A friendly mushroom creature offers a strange item.",
+                "Random": [
+                    {"Items": {"mysterious potion": [1, 1]}},
+                    {"Text": "The item was cursed! The player loses 10 HP.", "Items": {"Health": [-10, -10]}},
+                    {"Text": "The item crumbles into harmless spores."}
                 ]
             },
-            "ancient_treasure_room": {
-                "text": "The player discovers an ancient treasure room!",
-                "coins": [50, 150],
-                "items": {"silver": [1, 3], "gold": [1, 2]}
+            "Ancient Treasure Room": {
+                "Text": "The player discovers an ancient treasure room!",
+                "Items": {"coins": [50, 150], "silver": [1, 3], "gold": [1, 2]}
             },
-            "mysterious_artifact": {
-                "text": "The player finds a mysterious artifact.",
-                "items": {"mysterious blade": [1, 1]}
+            "Mysterious Artifact": {
+                "Text": "The player finds a mysterious artifact.",
+                "Items": {"mysterious blade": [1, 1]}
             },
-            "legendary_treasure": {
-                "text": "The player discovers a legendary treasure!",
-                "coins": [200, 200],
-                "items": {"reaper scythe": [1, 1]},
-                "once": true
+            "Legendary Treasure": {
+                "Text": "The player discovers a legendary treasure!",
+                "Items": {"coins": [200, 200], "reaper scythe": [1, 1]},
+                "Once": true
             }
         },
         "Sift": {
-            "white_creature": {
-                "text": "A mysterious white creature watches the player from the forest.",
-                "random": [
-                    {"text": "It leaves a gift behind.", "coins": [30, 60]},
-                    {"text": "It curses the player! 15 HP lost.", "health": -15},
-                    {"text": "It attacks!", "combat": true}
+            "White Creature": {
+                "Text": "A mysterious white creature watches the player from the forest.",
+                "Random": [
+                    {"Text": "It leaves a gift behind.", "Items": {"coins": [30, 60]}},
+                    {"Text": "It curses the player! 15 HP lost.", "Items": {"Health": [-15, -15]}},
+                    {"Text": "It vanished into thin air, but left behind a few coins!", "Items": {"coins": [5, 10]}}
                 ]
             },
-            "hidden_passage": {
-                "text": "The ground opens into a hidden underground passage.",
-                "random": [
-                    {"text": "The player finds a forgotten stash!", "coins": [40, 90], "items": {"gold": [1, 1]}},
-                    {"text": "Something lurks in the dark!", "combat": true},
-                    {"text": "Dead end. The player loses 5 stamina.", "stamina": -5}
+            "Hidden Passage": {
+                "Text": "The ground opens into a hidden underground passage.",
+                "Random": [
+                    {"Text": "The player finds a forgotten stash!", "Items": {"coins": [40, 90], "gold": [1, 1]}},
+                    {"Text": "Dead end. The player loses 5 stamina.", "Items": {"Stamina": [-5, -5]}}
                 ]
             },
-            "hollow_tree": {
-                "text": "A hollow tree contains a hidden treasure.",
-                "coins": [15, 40],
-                "items": {"silver": [1, 1]}
+            "Hollow Tree": {
+                "Text": "A hollow tree contains a hidden treasure.",
+                "Items": {"coins": [15, 40], "silver": [1, 1]}
             },
-            "ruined_settlement": {
-                "text": "The player discovers a ruined settlement.",
-                "random": [
-                    {"text": "The player scavenges supplies.", "coins": [10, 30], "items": {"iron": [1, 3]}},
-                    {"text": "A lone survivor gives the player a gift.", "items": {"health potion": [1, 1]}},
-                    {"text": "It's an ambush!", "combat": true}
+            "Ruined Settlement": {
+                "Text": "The player discovers a ruined settlement.",
+                "Random": [
+                    {"Text": "The player scavenges supplies.", "Items": {"coins": [10, 30], "iron": [1, 3]}},
+                    {"Text": "A lone survivor gives the player a gift.", "Items": {"health potion": [1, 1]}}
                 ]
             },
-            "mysterious_crystal": {
-                "text": "A mysterious crystal pulses with light.",
-                "random": [
-                    {"text": "The crystal grants power! An attribute increased by 1.", "attribute": 1},
-                    {"text": "The crystal drains the player! An attribute decreased by 1.", "attribute": -1}
+            "Mysterious Crystal": {
+                "Text": "A mysterious crystal pulses with light.",
+                "Random": [
+                    {"Text": "The crystal grants power! An attribute increased by 1.", "Attribute": [1, 1]},
+                    {"Text": "The crystal drains the player! An attribute decreased by 1.", "Attribute": [-1, -1]}
                 ]
             },
-            "closing_trees": {
-                "text": "The trees begin closing around the player!",
-                "check": "Dexterity",
-                "win": {"text": "The player slips through the gap just in time."},
-                "lose": {"text": "The player fights free, losing 10 stamina and 5 HP.", "stamina": -10, "health": -5}
+            "Closing Trees": {
+                "Text": "The trees begin closing around the player!",
+                "SkillCheck": "Dexterity",
+                "Win": {"Text": "The player slips through the gap just in time."},
+                "Lose": {"Text": "The player fights free, losing 10 stamina and 5 HP.", "Items": {"Stamina": [-10, -10], "Health": [-5, -5]}}
             }
         }
     },
     "ItemData": {
+        "coins": {
+            "Name": "coins",
+            "Price": 1
+        },
         "coal": {
-            "Name": "Coal",
+            "Name": "coal",
             "Price": 2
         },
         "iron": {
-            "Name": "Iron",
+            "Name": "iron",
             "Price": 4
         },
         "silver": {
-            "Name": "Silver",
+            "Name": "silver",
             "Price": 6
         },
         "gold": {
-            "Name": "Gold",
+            "Name": "gold",
             "Price": 10
         },
         "diamond": {
-            "Name": "Diamond",
+            "Name": "diamond",
             "Price": 20
         },
-        "coins": {
-            "Name": "Coins",
-            "Price": 1
-        },
         "wood": {
-            "Name": "Wood",
+            "Name": "wood",
             "Price": 2
         },
         "berries": {
-            "Name": "Berries",
+            "Name": "berries",
             "Price": 2
         },
         "fruit": {
-            "Name": "Fruit",
+            "Name": "fruit",
             "Price": 3
         },
         "mysterious potion": {
-            "Name": "Mysterious Potion",
+            "Name": "mysterious potion",
             "Price": 10
         },
         "mysterious blade": {
-            "Name": "Mysterious Blade",
+            "Name": "mysterious blade",
             "Price": 100
         },
         "leather": {
-            "Name": "Leather",
+            "Name": "leather",
             "Price": 3
         },
         "health potion": {
-            "Name": "Health Potion",
+            "Name": "health potion",
             "Price": 15
         },
         "stamina potion": {
-            "Name": "Stamina Potion",
+            "Name": "stamina potion",
             "Price": 15
         },
         "strength potion": {
-            "Name": "Strength Potion",
+            "Name": "strength potion",
             "Price": 25
         },
         "defence potion": {
-            "Name": "Defence Potion",
+            "Name": "defence potion",
             "Price": 25
         },
         "dagger": {
-            "Name": "Dagger",
+            "Name": "dagger",
             "Price": 8,
             "Type": "Weapon",
             "DamageIncrease": 1.5,
@@ -192,7 +187,7 @@
             }
         },
         "sword": {
-            "Name": "Sword",
+            "Name": "sword",
             "Price": 5,
             "Type": "Weapon",
             "DamageIncrease": 2,
@@ -202,7 +197,7 @@
             }
         },
         "enchanted blade": {
-            "Name": "Enchanted Blade",
+            "Name": "enchanted blade",
             "Price": 100,
             "Type": "Weapon",
             "DamageIncrease": 2.5,
@@ -212,7 +207,7 @@
             }
         },
         "battle axe": {
-            "Name": "Battle Axe",
+            "Name": "battle axe",
             "Price": 150,
             "Type": "Weapon",
             "DamageIncrease": 3,
@@ -223,7 +218,7 @@
             }
         },
         "reaper scythe": {
-            "Name": "Reaper Scythe",
+            "Name": "reaper scythe",
             "Price": 300,
             "Type": "Weapon",
             "DamageIncrease": 3.5,
@@ -234,7 +229,7 @@
             }
         },
         "mystic staff": {
-            "Name": "Mystic Staff",
+            "Name": "mystic staff",
             "Price": 400,
             "Type": "Weapon",
             "DamageIncrease": 4.5,
@@ -245,7 +240,7 @@
             }
         },
         "linked sword": {
-            "Name": "Linked Sword",
+            "Name": "linked sword",
             "Price": 500,
             "Type": "Weapon",
             "DamageIncrease": 5,
@@ -256,7 +251,7 @@
             }
         },
         "leather armour": {
-            "Name": "Leather Armour",
+            "Name": "leather armour",
             "Price": 15,
             "Type": "Armour",
             "DamageNegation": 1,
@@ -265,7 +260,7 @@
             }
         },
         "chestplate": {
-            "Name": "Chestplate",
+            "Name": "chestplate",
             "Price": 30,
             "Type": "Armour",
             "DamageNegation": 2,
@@ -274,7 +269,7 @@
             }
         },
         "iron armour": {
-            "Name": "Iron Armour",
+            "Name": "iron armour",
             "Price": 100,
             "Type": "Armour",
             "DamageNegation": 2.5,
@@ -284,7 +279,7 @@
             }
         },
         "void chestplate": {
-            "Name": "Void Chestplate",
+            "Name": "void chestplate",
             "Price": 250,
             "Type": "Armour",
             "DamageNegation": 3,
@@ -294,7 +289,7 @@
             }
         },
         "dragon scale armour": {
-            "Name": "Dragon Scale Armour",
+            "Name": "dragon scale armour",
             "Price": 400,
             "Type": "Armour",
             "DamageNegation": 4,
@@ -642,69 +637,121 @@
                 "goblin": {
                     "Health": 50,
                     "Damage": 10,
-                    "Experience": 20
+                    "Experience": 20,
+                    "Effect": {
+                        "Type": "Bleed",
+                        "Turns": 3
+                    }
                 },
                 "troll": {
                     "Health": 60,
                     "Damage": 8,
-                    "Experience": 20
+                    "Experience": 20,
+                    "Effect": {
+                        "Type": "Poison",
+                        "Turns": 3
+                    }
                 },
                 "spider": {
                     "Health": 30,
                     "Damage": 10,
-                    "Experience": 20
+                    "Experience": 20,
+                    "Effect": {
+                        "Type": "Poison",
+                        "Turns": 4
+                    }
                 },
                 "bandit": {
                     "Health": 40,
                     "Damage": 15,
-                    "Experience": 20
+                    "Experience": 20,
+                    "Effect": {
+                        "Type": "Bleed",
+                        "Turns": 2
+                    }
                 },
                 "orc": {
                     "Health": 80,
                     "Damage": 20,
-                    "Experience": 50
+                    "Experience": 50,
+                    "Effect": {
+                        "Type": "Bleed",
+                        "Turns": 3
+                    }
                 },
                 "ghost": {
                     "Health": 30,
                     "Damage": 10,
-                    "Experience": 20
+                    "Experience": 20,
+                    "Effect": {
+                        "Type": "Frostbite",
+                        "Turns": 3
+                    }
                 },
                 "skeleton": {
                     "Health": 40,
                     "Damage": 15,
-                    "Experience": 20
+                    "Experience": 20,
+                    "Effect": {
+                        "Type": "Curse",
+                        "Turns": 2
+                    }
                 },
                 "blue bloopy": {
                     "Health": 50,
                     "Damage": 10,
-                    "Experience": 20
+                    "Experience": 20,
+                    "Effect": {
+                        "Type": "Poison",
+                        "Turns": 3
+                    }
                 },
                 "small bloopy": {
                     "Health": 25,
                     "Damage": 10,
-                    "Experience": 20
+                    "Experience": 20,
+                    "Effect": {
+                        "Type": "Poison",
+                        "Turns": 2
+                    }
                 }
             },
             "Bosses": {
                 "minotaur": {
                     "Health": 100,
                     "Damage": 40,
-                    "Experience": 100
+                    "Experience": 100,
+                    "Effect": {
+                        "Type": "Bleed",
+                        "Turns": 4
+                    }
                 },
                 "orc warlord": {
                     "Health": 150,
                     "Damage": 45,
-                    "Experience": 150
+                    "Experience": 150,
+                    "Effect": {
+                        "Type": "Burn",
+                        "Turns": 3
+                    }
                 },
                 "bandit chief": {
                     "Health": 130,
                     "Damage": 42,
-                    "Experience": 130
+                    "Experience": 130,
+                    "Effect": {
+                        "Type": "Bleed",
+                        "Turns": 4
+                    }
                 },
                 "giant spider": {
                     "Health": 140,
                     "Damage": 40,
-                    "Experience": 140
+                    "Experience": 140,
+                    "Effect": {
+                        "Type": "Poison",
+                        "Turns": 5
+                    }
                 }
             }
         },
@@ -713,54 +760,94 @@
                 "cave bat": {
                     "Health": 40,
                     "Damage": 15,
-                    "Experience": 25
+                    "Experience": 25,
+                    "Effect": {
+                        "Type": "Bleed",
+                        "Turns": 2
+                    }
                 },
                 "cave spider": {
                     "Health": 55,
                     "Damage": 18,
-                    "Experience": 28
+                    "Experience": 28,
+                    "Effect": {
+                        "Type": "Poison",
+                        "Turns": 4
+                    }
                 },
                 "mole rat": {
                     "Health": 60,
                     "Damage": 16,
-                    "Experience": 25
+                    "Experience": 25,
+                    "Effect": {
+                        "Type": "Poison",
+                        "Turns": 3
+                    }
                 },
                 "gnome miner": {
                     "Health": 70,
                     "Damage": 20,
-                    "Experience": 30
+                    "Experience": 30,
+                    "Effect": {
+                        "Type": "Burn",
+                        "Turns": 2
+                    }
                 },
                 "crystal wraith": {
                     "Health": 90,
                     "Damage": 28,
-                    "Experience": 40
+                    "Experience": 40,
+                    "Effect": {
+                        "Type": "Frostbite",
+                        "Turns": 3
+                    }
                 },
                 "rock golem": {
                     "Health": 150,
                     "Damage": 22,
-                    "Experience": 45
+                    "Experience": 45,
+                    "Effect": {
+                        "Type": "Bleed",
+                        "Turns": 3
+                    }
                 }
             },
             "Bosses": {
                 "cave troll": {
                     "Health": 350,
                     "Damage": 75,
-                    "Experience": 350
+                    "Experience": 350,
+                    "Effect": {
+                        "Type": "Poison",
+                        "Turns": 5
+                    }
                 },
                 "golem king": {
                     "Health": 400,
                     "Damage": 65,
-                    "Experience": 400
+                    "Experience": 400,
+                    "Effect": {
+                        "Type": "Burn",
+                        "Turns": 3
+                    }
                 },
                 "crystal guardian": {
                     "Health": 450,
                     "Damage": 60,
-                    "Experience": 450
+                    "Experience": 450,
+                    "Effect": {
+                        "Type": "Frostbite",
+                        "Turns": 4
+                    }
                 },
                 "lich": {
                     "Health": 280,
                     "Damage": 55,
-                    "Experience": 280
+                    "Experience": 280,
+                    "Effect": {
+                        "Type": "Curse",
+                        "Turns": 4
+                    }
                 }
             }
         },
@@ -769,54 +856,379 @@
                 "castle guard": {
                     "Health": 100,
                     "Damage": 30,
-                    "Experience": 60
+                    "Experience": 60,
+                    "Effect": {
+                        "Type": "Bleed",
+                        "Turns": 3
+                    }
                 },
                 "royal archer": {
                     "Health": 130,
                     "Damage": 35,
-                    "Experience": 55
+                    "Experience": 55,
+                    "Effect": {
+                        "Type": "Poison",
+                        "Turns": 4
+                    }
                 },
                 "court mage": {
                     "Health": 140,
                     "Damage": 40,
-                    "Experience": 60
+                    "Experience": 60,
+                    "Effect": {
+                        "Type": "Burn",
+                        "Turns": 3
+                    }
                 },
                 "royal knight": {
                     "Health": 180,
                     "Damage": 38,
-                    "Experience": 65
+                    "Experience": 65,
+                    "Effect": {
+                        "Type": "Bleed",
+                        "Turns": 3
+                    }
                 }
             },
             "Bosses": {
                 "mini warden": {
                     "Health": 150,
                     "Damage": 35,
-                    "Experience": 120
+                    "Experience": 120,
+                    "Effect": {
+                        "Type": "Curse",
+                        "Turns": 3
+                    }
                 },
                 "king": {
                     "Health": 300,
                     "Damage": 70,
-                    "Experience": 300
+                    "Experience": 300,
+                    "Effect": {
+                        "Type": "Curse",
+                        "Turns": 4
+                    }
                 },
                 "warden": {
                     "Health": 320,
                     "Damage": 65,
-                    "Experience": 320
+                    "Experience": 320,
+                    "Effect": {
+                        "Type": "Frostbite",
+                        "Turns": 5
+                    }
                 },
                 "arch duke": {
                     "Health": 500,
                     "Damage": 75,
-                    "Experience": 650
+                    "Experience": 650,
+                    "Effect": {
+                        "Type": "Curse",
+                        "Turns": 5
+                    }
                 },
                 "dragon": {
                     "Health": 450,
                     "Damage": 80,
-                    "Experience": 550
+                    "Experience": 550,
+                    "Effect": {
+                        "Type": "Burn",
+                        "Turns": 4
+                    }
                 },
                 "good luck🐷": {
                     "Health": 900,
                     "Damage": 130,
-                    "Experience": 1200
+                    "Experience": 1200,
+                    "Effect": {
+                        "Type": "Burn",
+                        "Turns": 5
+                    }
+                }
+            }
+        }
+    },
+    "EffectData": {
+        "Bleed": 5,
+        "Poison": 3,
+        "Fire": 8,
+        "Frost": 4,
+        "Curse": 6
+    },
+    "NPCData": {
+        "TestNPC": {
+            "Quests": {
+                "TestQuest": {
+                    "Introduction": [
+                        "HI",
+                        "hoi"
+                    ],
+                    "Description": "Kill 3 skeletons.",
+                    "Response": "yippee ty",
+                    "Reward": {
+                        "Item": "strength potion",
+                        "Amount": 1
+                    }
+                }
+            }
+        },
+        "Blacksmith": {
+            "Quests": {
+                "IronSupply": {
+                    "Introduction": [
+                        "The forge is hot, but my iron pile is empty.",
+                        "Bring me some metal and I'll make it worth your while."
+                    ],
+                    "Description": "Collect 5 iron.",
+                    "Response": "Good solid iron. Take this sword.",
+                    "Reward": {
+                        "Item": "sword",
+                        "Amount": 1
+                    }
+                },
+                "CoalRun": {
+                    "Introduction": [
+                        "A forge without coal is just a cold box.",
+                        "Fetch me a good load of it."
+                    ],
+                    "Description": "Collect 8 coal.",
+                    "Response": "That'll keep the fire roaring. Have some iron.",
+                    "Reward": {
+                        "Item": "iron",
+                        "Amount": 4
+                    }
+                },
+                "SilverPlating": {
+                    "Introduction": [
+                        "A customer wants a fancy trim on their armour.",
+                        "I'm fresh out of silver, though."
+                    ],
+                    "Description": "Collect 3 silver.",
+                    "Response": "Perfect shine. This chestplate is yours.",
+                    "Reward": {
+                        "Item": "chestplate",
+                        "Amount": 1
+                    }
+                },
+                "ScrapRecovery": {
+                    "Introduction": [
+                        "Some orcs made off with my last shipment.",
+                        "Teach them a lesson."
+                    ],
+                    "Description": "Kill 2 orcs.",
+                    "Response": "Serves them right. Take a share of the iron.",
+                    "Reward": {
+                        "Item": "iron",
+                        "Amount": 6
+                    }
+                }
+            }
+        },
+        "Herbalist": {
+            "Quests": {
+                "FirewoodGatherer": {
+                    "Introduction": [
+                        "Careful where you step, those are my herbs.",
+                        "I could use some firewood to keep my cauldron going."
+                    ],
+                    "Description": "Collect 6 wood.",
+                    "Response": "Lovely. Here, drink these when you're hurt.",
+                    "Reward": {
+                        "Item": "health potion",
+                        "Amount": 2
+                    }
+                },
+                "FruitBasket": {
+                    "Introduction": [
+                        "My tonics taste dreadful lately.",
+                        "Some fresh fruit would fix that."
+                    ],
+                    "Description": "Collect 4 fruit.",
+                    "Response": "Sweet and ripe. These will keep you going.",
+                    "Reward": {
+                        "Item": "stamina potion",
+                        "Amount": 2
+                    }
+                },
+                "CharcoalRemedy": {
+                    "Introduction": [
+                        "I'm brewing something for upset stomachs.",
+                        "It needs coal, don't ask why."
+                    ],
+                    "Description": "Collect 5 coal.",
+                    "Response": "Wonderful. Try this one, I'm not sure what it does.",
+                    "Reward": {
+                        "Item": "mysterious potion",
+                        "Amount": 1
+                    }
+                },
+                "VenomHarvest": {
+                    "Introduction": [
+                        "Spiders have taken over my herb patch.",
+                        "Clear them out before they spoil everything."
+                    ],
+                    "Description": "Kill 3 spiders.",
+                    "Response": "My poor herbs thank you. Here's something protective.",
+                    "Reward": {
+                        "Item": "defence potion",
+                        "Amount": 1
+                    }
+                }
+            }
+        },
+        "Hunter": {
+            "Quests": {
+                "GoblinSlayer": {
+                    "Introduction": [
+                        "Goblins keep raiding my traps.",
+                        "Thin their numbers and I'll share my gear."
+                    ],
+                    "Description": "Kill 3 goblins.",
+                    "Response": "That'll teach them. This armour is yours.",
+                    "Reward": {
+                        "Item": "leather armour",
+                        "Amount": 1
+                    }
+                },
+                "HideCollector": {
+                    "Introduction": [
+                        "Winter's coming and my packs are falling apart.",
+                        "Bring me some leather."
+                    ],
+                    "Description": "Collect 5 leather.",
+                    "Response": "Fine hides. Take this dagger.",
+                    "Reward": {
+                        "Item": "dagger",
+                        "Amount": 1
+                    }
+                },
+                "BanditAmbush": {
+                    "Introduction": [
+                        "Bandits have been watching the forest trail.",
+                        "Someone ought to ambush them first."
+                    ],
+                    "Description": "Kill 3 bandits.",
+                    "Response": "The trail is safe again. Patch yourself up.",
+                    "Reward": {
+                        "Item": "health potion",
+                        "Amount": 2
+                    }
+                },
+                "TrollHunt": {
+                    "Introduction": [
+                        "There are trolls near my hunting grounds.",
+                        "Big ones. Care to prove yourself?"
+                    ],
+                    "Description": "Kill 2 trolls.",
+                    "Response": "Not bad at all. This will make you hit harder.",
+                    "Reward": {
+                        "Item": "strength potion",
+                        "Amount": 1
+                    }
+                }
+            }
+        },
+        "Jeweller": {
+            "Quests": {
+                "SilverSeeker": {
+                    "Introduction": [
+                        "Ah, a visitor with strong arms and empty pockets?",
+                        "Find me something shiny from the mines."
+                    ],
+                    "Description": "Collect 4 silver.",
+                    "Response": "Exquisite! A fair trade, I think.",
+                    "Reward": {
+                        "Item": "gold",
+                        "Amount": 3
+                    }
+                },
+                "GoldRush": {
+                    "Introduction": [
+                        "A noble has ordered a golden necklace.",
+                        "I need the gold by yesterday."
+                    ],
+                    "Description": "Collect 4 gold.",
+                    "Response": "Marvellous! Have a diamond for your effort.",
+                    "Reward": {
+                        "Item": "diamond",
+                        "Amount": 1
+                    }
+                },
+                "DiamondCutter": {
+                    "Introduction": [
+                        "My finest work needs the finest stones.",
+                        "Two diamonds, if you can manage it."
+                    ],
+                    "Description": "Collect 2 diamonds.",
+                    "Response": "Flawless. Your payment, as promised.",
+                    "Reward": {
+                        "Item": "coins",
+                        "Amount": 80
+                    }
+                },
+                "VelvetCases": {
+                    "Introduction": [
+                        "My jewels deserve better than a sack.",
+                        "Bring me leather for some display cases."
+                    ],
+                    "Description": "Collect 4 leather.",
+                    "Response": "Very elegant. Here is your silver.",
+                    "Reward": {
+                        "Item": "silver",
+                        "Amount": 10
+                    }
+                }
+            }
+        },
+        "Gravekeeper": {
+            "Quests": {
+                "BoneBreaker": {
+                    "Introduction": [
+                        "The dead won't stay put lately.",
+                        "Put them back to rest, would you?"
+                    ],
+                    "Description": "Kill 3 skeletons.",
+                    "Response": "Quiet at last. Take this for your trouble.",
+                    "Reward": {
+                        "Item": "strength potion",
+                        "Amount": 1
+                    }
+                },
+                "GhostLights": {
+                    "Introduction": [
+                        "Pale lights drift between the headstones.",
+                        "Send those ghosts on their way."
+                    ],
+                    "Description": "Kill 3 ghosts.",
+                    "Response": "Rest well, poor souls. Here are some coins.",
+                    "Reward": {
+                        "Item": "coins",
+                        "Amount": 60
+                    }
+                },
+                "CoffinWood": {
+                    "Introduction": [
+                        "I've run short of coffins.",
+                        "Bring me wood and I'll build more."
+                    ],
+                    "Description": "Collect 8 wood.",
+                    "Response": "Sturdy planks. Stay out of one of these, eh?",
+                    "Reward": {
+                        "Item": "health potion",
+                        "Amount": 1
+                    }
+                },
+                "CryptCrawlers": {
+                    "Introduction": [
+                        "Something skitters inside the old crypt.",
+                        "I'm not going in there. You are."
+                    ],
+                    "Description": "Kill 4 spiders.",
+                    "Response": "Brave of you. Take these, you've earned them.",
+                    "Reward": {
+                        "Item": "defence potion",
+                        "Amount": 2
+                    }
                 }
             }
         }

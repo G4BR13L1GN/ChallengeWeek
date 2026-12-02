@@ -5,6 +5,39 @@ from enemy import Enemy
 import random
 
 
+def apply_effect(player_health: int, player_debuffs: dict) -> int:
+    game_data = load_from_json("game_data.json")
+    save_data = load_from_json("save_data.json")
+
+    player_data = get_save_data(save_data)
+    player_name = player_data.get("PlayerProfile").get("Name")
+
+    effect_data = game_data.get("EffectData")
+
+    updated_player_health = player_health
+
+    for debuff in player_debuffs.items():
+        debuff = list(debuff)
+
+        # [Effect, Turns]
+        effect = debuff[0]
+        damage = effect_data.get(effect)
+
+        debuff[1] -= 1
+
+        player_health -= damage
+
+        slow_print(
+            f"{player_name} got hit with {effect}!\n"
+            f"It dealt {damage} damage!\n"
+        )
+
+        if debuff[1] <= 0:
+            del player_debuffs[debuff[0]]
+
+    return (updated_player_health, player_debuffs)
+
+
 def combat() -> None:
     """
     Fight multiple enemies based on zone player is in.
@@ -42,14 +75,17 @@ def combat() -> None:
         enemy_to_add = Enemy(enemy_name, enemy_data)
         enemies.append(enemy_to_add)
 
-    slow_print(f"{player_name} encountered:\n{"\n".join(list([f"- {enemy.name}" for enemy in enemies]))}")
+    slow_print(f"{player_name} encountered:\n{"\n".join(list([f"- {enemy.name}" for enemy in enemies]))}\n")
 
     offence_buff_turns, defence_buff_turns = 0, 0
     offence_buff_multiplier, defence_buff_multiplier = 1, 1
 
-    print()
+    player_debuffs = {}
 
     while player_health > 0 and any(enemy.health > 0 for enemy in enemies):
+        # Apply debuffs
+        player_health, player_debuffs = apply_effect(player_health, player_debuffs)
+
         action = get_valid_option(
             ("attack", "defence", "support", "items"),
             f"What would {player_name} like to do?"
@@ -247,29 +283,35 @@ def combat() -> None:
                     f"and gained {experience_gained} XP!"
                 )
 
-                add_item("coins", experience_gained, 1)
+                add_item("coins", experience_gained)
 
                 enemies.remove(enemy)
 
                 player_progress = player_data.get("PlayerProgress")
                 player_progress["Experience"] += experience_gained
 
-                log_action(f"{player_name} defeated {enemy.name}.")
+                log_action(f"{player_name} killed {enemy.name}.")
 
             else:
+                action = random.choice(("deal_damage", "special_attack"))
+
+                if action == "special_attack":
+                    effect_to_add = enemy.special_attack()
+                    player_debuffs[effect_to_add.get("Type")] = effect_to_add.get("Turns")
+
                 enemy_damage_dealt = round(
-                    ((enemy.damage / defence_multiplier) * (dice_roll(20) / 10)),
+                    ((enemy.deal_damage() / defence_multiplier) * (dice_roll(20) / 10)),
                     0
                 )
 
                 player_health = max(player_health - enemy_damage_dealt, 0)
 
-                print()
-
                 slow_print(
                     f"The {enemy.name} did {enemy_damage_dealt} damage!\n"
                     f"{player_name} has {player_health} HP left."
                 )
+
+                print()
 
             if player_health <= 0:
                 save_to_json(save_data, "save_data.json")
@@ -281,18 +323,6 @@ def combat() -> None:
         clear_terminal(False)
 
     player_condition["Health"] = player_health
-
-    slow_print(f"{player_name} has advanced to next map zone!")
-    player_progress["MapZone"] += 1
-
-    player_progress["DaysPassed"] += 0.5
-
-    zones = ("Overworld", "Caverns", "Sift")
-    player_progress["MapDimension"] = zones[min((player_progress.get("MapZone") - 1) // 6, len(zones) - 1)]
-
-    log_action(
-        f"{player_name} advanced to map zone {player_progress.get("MapZone")}, in the {player_progress.get("MapDimenion")} dimension."
-    )
 
     save_to_json(save_data, "save_data.json")
 

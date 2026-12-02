@@ -1,5 +1,5 @@
 from InquirerPy import inquirer
-from InquirerPy.base.control import Choice
+from InquirerPy.separator import Separator
 import random
 import json
 import os
@@ -31,35 +31,27 @@ def load_from_json(path) -> list:
     return data
 
 
-def get_valid_option(options: tuple, message: str, custom_max: int | None = None):
+def get_valid_option(options, message, headers: dict[int, str] | None = None):
     """
     Return valid option using InquirerPy.
-    If custom_max is given, user can also input custom amount, from 1 to custom_max.
+
+    Uses headers between options if header arguments given.
     """
 
     slow_print(message)
 
-    choices = list(options)
+    choices = []
 
-    if custom_max != None:
-        choices.append(Choice(value="custom", name="Custom amount"))
+    for index, option in enumerate(options):
+        if headers and index in headers:
+            choices.append(Separator(f"=== {headers[index]} ==="))
+
+        choices.append(option)
 
     answer = inquirer.select(
         message="> ",
         choices=choices
     ).execute()
-
-    # Choose custom amount from 1 to custom_max
-    if answer == "custom":
-        answer = inquirer.number(
-            message="Amount: ",
-            min_allowed=1,
-            max_allowed=custom_max,
-            validate=lambda value: 1 <= int(value) <= custom_max,
-            invalid_message=f"Please enter a whole number between 1 and {custom_max}",
-        ).execute()
-
-        answer = int(answer)
 
     print()
 
@@ -146,20 +138,6 @@ def options():
     )
 
     save_to_json(save_data, "save_data.json")
-
-
-def game_tutorial() -> None:
-    slow_print("Welcome to the greatest game of all time\n"
-               "There are multiple classes: Barbarian, Cleric, Bard and etc\n"
-               "After picking ur class and character name u can use the following options: Adventure, Crafting, Mine, Gather, Shop, Rest, Switch and Restart\n"
-               "With Adventure you can encounter enemies in zones 1-5 of the maps and on zone 6 you encounter the maps final boss there are 3 maps and then u enter combat\n"
-               "each map has 6 zones\n"
-               "Mine gives u resources like gold diamonds and etc which u can sell for coins in the shop and u can also craft stuff with it\n"
-               "Gather is basically the same as mine but instead u get stuff u would get from looting like trees instead of hitting rocks\n"
-               "Shop lets u buy stuff like new armor potions for healing and swords\n"
-               "The rest option gives u back energy which u need to do all actions and also heals u back ur health theres long rest and short resting\n"
-               "Switch lets u create multiple save files and switch between them whenever u want\n"
-               "Restart deletes a save file.")
 
 
 def quit_game() -> None:

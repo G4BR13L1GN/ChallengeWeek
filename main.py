@@ -1,7 +1,8 @@
-from utils import get_valid_option, quit_game, load_from_json, clear_terminal, game_tutorial, options
+from utils import get_valid_option, quit_game, load_from_json, clear_terminal, options, slow_print
 from player import get_save_data, reset_data, character_setup, check_for_level_up, status, restart_characters, switch_character
+from world import adventure, mine, gather, rest, game_tutorial
 from economy import shop, crafting
-from world import adventure, mine, gather, rest
+from tavern import tavern
 
 
 def main():
@@ -28,23 +29,37 @@ def main():
         check_for_level_up()
 
         possible_actions = {
+            # Gameplay
             "adventure": adventure,
             "mine": mine,
             "gather": gather,
             "rest": rest,
-            "status": status,
+
+            # Economy
             "shop": shop,
+            "tavern": tavern,
             "crafting": crafting,
-            "restart": restart_characters,
+
+            # Character
+            "status": status,
             "switch character": switch_character,
+
+            # System
             "tutorial": game_tutorial,
             "options": options,
+            "restart": restart_characters,
             "quit": quit_game
         }
 
         action = get_valid_option(
-            (possible_actions.keys()),
-            f"What would {player_data.get('PlayerProfile').get('Name')} like to do?"
+            list(possible_actions.keys()),
+            f"What would {player_data.get('PlayerProfile').get('Name')} like to do?",
+            headers={
+                0: "Gameplay",
+                4: "Economy",
+                7: "Character",
+                9: "System"
+            }
         )
 
         possible_actions[action]()

@@ -3,7 +3,7 @@ from utils import save_to_json, load_from_json, get_valid_option, save_to_json, 
 from player import get_save_data, log_action
 
 
-def add_item(item_name: str, amount: int, price: float, save_data: dict | None = None, message: bool = True):
+def add_item(item_name: str, amount: int, save_data: dict | None = None, message: bool = True):
     """
     Add item to players inventory.
     """
@@ -19,18 +19,12 @@ def add_item(item_name: str, amount: int, price: float, save_data: dict | None =
 
     item_data = game_data.get("ItemData")
 
-    if message:
-        slow_print(
-            f"{player_data.get("PlayerProfile").get("Name")} "
-            f"got {amount} {item_name}{"s" if item_name != "coins" and amount > 1 else ""}!"
-        )
+    price = item_data.get(item_name).get("Price")
 
     player_inventory[item_name] = {
         "Amount": player_inventory.get(item_name, {}).get("Amount", 0) + amount,
         "Price": price
     }
-
-    log_action(f"{item_name.title()} added to inventory.")
 
     if item_data.get(item_name).get("Type") in ["Weapon", "Armour"]:
         player_equipment[item_name] = {
@@ -44,13 +38,21 @@ def add_item(item_name: str, amount: int, price: float, save_data: dict | None =
         elif item_data.get(item_name).get("Type") == "Armour":
             player_equipment[item_name]["DamageNegation"] = item_data.get(item_name).get("DamageNegation")
 
+    if message:
+        slow_print(
+            f"{player_data.get("PlayerProfile").get("Name")} "
+            f"got {amount} {item_name}{"s" if item_name != "coins" and amount > 1 else ""}!"
+        )
+
+    log_action(f"{item_name.title()} added to inventory.")
+
     save_to_json(save_data, "save_data.json")
 
     if save_data:
         return save_data
 
 
-def aquire(item_name: str, spawn_percentage: int = 20, max_spawn_amount: int = 5, item_price: int = 10) -> None:
+def aquire(item_name: str, spawn_percentage: int = 20, max_spawn_amount: int = 5) -> None:
     """
     Aquire item from gathering action (mine or gather).
     """
@@ -58,7 +60,7 @@ def aquire(item_name: str, spawn_percentage: int = 20, max_spawn_amount: int = 5
     if random.uniform(0, 100 / spawn_percentage) <= 1:
         spawn_amount = random.randint(1, max_spawn_amount)
 
-        add_item(item_name, spawn_amount, item_price)
+        add_item(item_name, spawn_amount)
 
 
 def buy() -> None:
@@ -90,12 +92,14 @@ def buy() -> None:
 
     if max_buy_amount < 1:
         slow_print(f"{player_name} doesn't have enough coin.")
+
+        print()
+
         return
 
     buy_amount = get_valid_option(
         range(1, max_buy_amount + 1),
-        f"How much of {item_name} would you like to buy?",
-        custom_max=max_buy_amount
+        f"How much of {item_name} would you like to buy?"
     )
 
     buy_confirmation = get_valid_option(
@@ -104,7 +108,7 @@ def buy() -> None:
     )
 
     if buy_confirmation == "Y":
-        save_data = add_item(item_name, buy_amount, item_price, save_data, False)
+        save_data = add_item(item_name, buy_amount, save_data, False)
         player_inventory["coins"]["Amount"] -= item_price * buy_amount
 
         slow_print(
@@ -112,6 +116,8 @@ def buy() -> None:
             f"{item_name}{"s" if buy_amount > 1 else ""} "
             f"for {buy_amount * item_price} coins!"
         )
+
+        print()
 
     elif buy_confirmation == "N":
         return
@@ -138,6 +144,9 @@ def sell() -> None:
         )
     else:
         slow_print(f"{player_name} has nothing to sell!")
+
+        print()
+
         return
 
     item_price = player_inventory.get(item).get("Price") * 0.8
@@ -151,8 +160,7 @@ def sell() -> None:
 
     sell_amount = get_valid_option(
         range(1, max_sell_amount + 1),
-        f"How much of {item} would you like to sell?",
-        custom_max=max_sell_amount
+        f"How much of {item} would you like to sell?"
     )
 
     sell_confirmation = get_valid_option(
@@ -162,19 +170,22 @@ def sell() -> None:
 
     if sell_confirmation == "Y":
         if player_inventory.get(item).get("Amount") > 0:
-            save_data = add_item("coins", item_price * sell_amount, 1, save_data, False)
+            sell_total = int(item_price * sell_amount)
+            save_data = add_item("coins", sell_total, save_data, False)
             player_inventory[item]["Amount"] -= sell_amount
 
             slow_print(
                 f"{player_name} sold {sell_amount} "
                 f"{item}{"s" if sell_amount > 1 else ""} "
-                f"for {item_price * sell_amount} coins!"
+                f"for {sell_total} coins!"
             )
 
             if player_inventory[item].get("Amount") <= 0:
                 player_inventory.pop(item)
         else:
             slow_print(f"{player_name} doesn't have enough {item}.")
+
+        print()
 
     elif sell_confirmation == "N":
         return
@@ -243,19 +254,24 @@ def crafting() -> None:
             material_amount = player_inventory.get(key).get("Amount")
             if material_amount < value:
                 slow_print(f"{player_name} does not have enough {key}!")
+
+                print()
+
                 return
 
             materials_list.append(material_amount // value)
         else:
             slow_print(f"{player_name} does not have any {key}!")
+
+            print()
+
             return
 
     max_craft_amount = min(materials_list)
 
     craft_amount = get_valid_option(
         range(1, max_craft_amount + 1),
-        f"How much of {item_name} would you like to craft?",
-        custom_max=max_craft_amount
+        f"How much of {item_name} would you like to craft?"
     )
 
     craft_confirmation = get_valid_option(
@@ -270,8 +286,10 @@ def crafting() -> None:
             if player_inventory[key].get("Amount") <= 0:
                 player_inventory.pop(key)
 
-        save_data = add_item(item_name, craft_amount, item_data.get(item_name).get("Price"), save_data, False)
+        save_data = add_item(item_name, craft_amount, save_data, False)
         slow_print(f"{item_name} crafted!")
+
+        print()
 
     elif craft_confirmation == "N":
         return

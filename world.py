@@ -26,6 +26,9 @@ def adventure() -> None:
             f"{player_name} doesn't have enough health to adventure, "
             f"{player_name} should rest!"
         )
+
+        print()
+
         return
 
     if (player_condition["Stamina"] - stamina_cost) < 0:
@@ -33,6 +36,9 @@ def adventure() -> None:
             f"{player_name} doesn't have enough stamina to adventure, "
             f"{player_name} should rest!"
         )
+
+        print()
+
         return
 
     player_condition["Stamina"] -= stamina_cost
@@ -50,12 +56,28 @@ def adventure() -> None:
     save_to_json(save_data, "save_data.json")
 
     if event_found:
-        if random.choice(("fight", "event")) == "fight":
+        if random.choice(("event", "fight")) == "fight":
             combat()
         else:
             run_event(pick_event(player_progress))
+
+        slow_print(f"{player_name} has advanced to next map zone!")
+
+        print()
+
+        player_progress["MapZone"] += 1
+
+        player_progress["DaysPassed"] += 0.5
+
+        zones = ("Overworld", "Caverns", "Sift")
+        player_progress["MapDimension"] = zones[min((player_progress.get("MapZone") - 1) // 6, len(zones) - 1)]
+
+        log_action(
+            f"{player_name} advanced to map zone {player_progress.get("MapZone")}, in the {player_progress.get("MapDimension")} dimension."
+        )
     else:
         slow_print(f"{player_name} encountered nothing.")
+
         print()
 
 
@@ -82,6 +104,9 @@ def mine() -> None:
             f"{player_name} doesn't have enough stamina to mine, "
             f"{player_name} should rest!"
         )
+
+        print()
+
         return
 
     player_condition["Stamina"] -= stamina_cost
@@ -91,14 +116,15 @@ def mine() -> None:
         f"and now has {player_condition.get("Stamina")} stamina left."
     )
 
+    print()
+
     mine_factor = player_attributes.get("Strength") / 10
 
     for item_name in loot_data.keys():
         aquire(
             item_name,
             loot_data[item_name].get("Spawn Chance") / mine_factor,
-            loot_data[item_name].get("Max Spawn Amount"),
-            game_data.get("ItemData").get(item_name).get("Price")
+            loot_data[item_name].get("Max Spawn Amount")
         )
 
     log_action(f"{player_name} mined.")
@@ -131,6 +157,9 @@ def gather() -> None:
             f"{player_name} doesn't have enough stamina to adventure, "
             f"{player_name} should rest!"
         )
+
+        print()
+
         return
 
     player_condition["Stamina"] -= stamina_cost
@@ -140,6 +169,8 @@ def gather() -> None:
         f"and now has {player_condition.get("Stamina")} stamina left."
     )
 
+    print()
+
     gather_factor = player_attributes.get("Dexterity") / 10
 
     for item_name in loot_data.keys():
@@ -147,8 +178,7 @@ def gather() -> None:
             item_name=item_name,
             spawn_percentage=loot_data[item_name].get(
                 "Spawn Chance") / gather_factor,
-            max_spawn_amount=loot_data[item_name].get("Max Spawn Amount"),
-            item_price=game_data.get("ItemData").get(item_name).get("Price")
+            max_spawn_amount=loot_data[item_name].get("Max Spawn Amount")
         )
 
     log_action(f"{player_name} gathered.")
@@ -199,8 +229,10 @@ def rest(set_time: str = "", days_rested: int = -1) -> None:
         f"{player_name} regenerated {regenerated_health} health.\n"
         f"{player_name} now has {current_health} HP.\n"
         f"{player_name} regained {regenerated_stamina} stamina.\n"
-        f"{player_name} now has {current_stamina} stamina.\n"
+        f"{player_name} now has {current_stamina} stamina."
     )
+
+    print()
 
     player_condition["Health"] = current_health
     player_condition["Stamina"] = current_stamina
@@ -215,6 +247,24 @@ def rest(set_time: str = "", days_rested: int = -1) -> None:
     save_to_json(save_data, "save_data.json")
 
 
+def game_tutorial() -> None:
+    print(
+        "Welcome to the greatest game of all time\n"
+        "There are multiple classes: Barbarian, Cleric, Bard and etc\n"
+        "After picking ur class and character name u can use the following options: Adventure, Crafting, Mine, Gather, Shop, Rest, Switch and Restart\n"
+        "With Adventure you can encounter enemies in zones 1-5 of the maps and on zone 6 you encounter the maps final boss there are 3 maps and then u enter combat\n"
+        "each map has 6 zones\n"
+        "Mine gives u resources like gold diamonds and etc which u can sell for coins in the shop and u can also craft stuff with it\n"
+        "Gather is basically the same as mine but instead u get stuff u would get from looting like trees instead of hitting rocks\n"
+        "Shop lets u buy stuff like new armor potions for healing and swords\n"
+        "The rest option gives u back energy which u need to do all actions and also heals u back ur health theres long rest and short resting\n"
+        "Switch lets u create multiple save files and switch between them whenever u want\n"
+        "Restart deletes a save file."
+    )
+
+    print()
+
+
 def apply_outcome(outcome, event_name, save_data, game_data, player_data):
     """
     Do what one event outcome says. Returns True if a fight should start.
@@ -223,7 +273,6 @@ def apply_outcome(outcome, event_name, save_data, game_data, player_data):
     inventory = player_data.get("PlayerInventory")
     condition = player_data.get("PlayerCondition")
     attributes = player_data.get("PlayerAttributes")
-    item_data = game_data.get("ItemData")
 
     if "text" in outcome:
         slow_print(outcome["text"])
@@ -245,8 +294,7 @@ def apply_outcome(outcome, event_name, save_data, game_data, player_data):
         rewards["coins"] = outcome["coins"]
 
     for item, (low, high) in rewards.items():
-        add_item(item, random.randint(low, high),
-                 item_data[item]["Price"], save_data)
+        add_item(item, random.randint(low, high), save_data)
 
     # Losses
     if "lose_coins" in outcome:
@@ -276,7 +324,7 @@ def pick_event(player_progress):
     """
     Pick 1 random event from the current map, skipping one-time events already done.
     """
-    print(list(load_from_json("game_data.json").keys()))
+
     game_data = load_from_json("game_data.json")
     events = game_data.get("EventData").get(
         player_progress.get("MapDimension"))
@@ -306,3 +354,5 @@ def run_event(event_name):
         death()
     elif fight:
         combat()
+    else:
+        print()

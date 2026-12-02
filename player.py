@@ -94,6 +94,9 @@ def reset_data(save_data: dict) -> None:
 
     player_progress["MapDimension"] = "Overworld"
 
+    player_progress.get("ActiveQuests", []).clear()
+    player_progress.get("CompletedQuests", []).clear()
+
     player_inventory = player_data.get("PlayerInventory")
     player_inventory["coins"] = {
         "Amount": 0,
@@ -147,7 +150,7 @@ def character_setup() -> None:
 
     player_profile["Class"] = player_class
 
-    player_profile["Name"] = f"{player_name} the {player_class}"
+    player_profile["Name"] = player_name
 
     for attribute in ("Strength", "Dexterity", "Intelligence"):
         player_attributes[attribute] = class_data[player_class][attribute]
@@ -173,8 +176,10 @@ def character_setup() -> None:
                                  value in player_attributes.items()])}\n"
         f"Condition: {", ".join([f"{key}: {value}" for key, value in list(
             player_condition.items())[::2]])}\n"
-        f"Skills: {", ".join([skill.capitalize() for skill in player_skills])}\n"
+        f"Skills: {", ".join([skill.capitalize() for skill in player_skills])}"
     )
+
+    print()
 
     save_to_json(save_data, "save_data.json")
 
@@ -238,18 +243,29 @@ def status() -> None:
     player_name = player_data.get("PlayerProfile").get("Name")
 
     slow_print(
-        f"It is currently day {round(player_progress.get("DaysPassed"), 0)}.")
+        f"It is currently day {round(player_progress.get("DaysPassed"), 0)}.\n")
 
     slow_print(
         f"{player_name} currently has {player_condition.get("Health")} HP "
-        f"and {player_condition.get("Stamina")} stamina."
+        f"and {player_condition.get("Stamina")} stamina.\n"
     )
 
     slow_print(
         f"{player_name} currently has {player_progress.get("Experience")} XP points, "
         f"and is located in map zone {player_progress.get("MapZone")} "
-        f"in the \"{player_progress.get("MapDimension")}.\"\n"
+        f"in the \"{player_progress.get("MapDimension")}.\""
     )
+
+    print()
+
+    quests = player_progress.get("ActiveQuests")
+    if len(quests) >= 1:
+        slow_print("Quests:")
+
+        for quest in quests:
+            slow_print(f"- {quest}")
+
+            print()
 
 
 def check_for_level_up() -> None:
@@ -278,6 +294,8 @@ def check_for_level_up() -> None:
             player_stats["Intelligence"] += 1
 
             slow_print(f"Congratulations! You have leveled up to level {player_progress["Level"]}!")
+
+            print()
 
             log_action(f"{player_data.get("PlayerProfile").get("Name")} leveled up.")
         else:

@@ -22,7 +22,12 @@
                 "Level": 1,
                 "MapZone": 1,
                 "MapDimension": "Overworld",
-                "DaysPassed": 0
+                "DaysPassed": 0,
+                "CompletedEvents": [
+                    "Sword in Stone"
+                ],
+                "ActiveQuests": [],
+                "CompletedQuests": []
             },
             "PlayerInventory": {
                 "coins": {
@@ -57,7 +62,9 @@
                 "Level": 1,
                 "MapZone": 0,
                 "MapDimension": "Overworld",
-                "DaysPassed": 0
+                "DaysPassed": 0,
+                "ActiveQuests": [],
+                "CompletedQuests": []
             },
             "PlayerInventory": {
                 "coins": {
@@ -92,7 +99,9 @@
                 "Level": 1,
                 "MapZone": 0,
                 "MapDimension": "Overworld",
-                "DaysPassed": 0
+                "DaysPassed": 0,
+                "ActiveQuests": [],
+                "CompletedQuests": []
             },
             "PlayerInventory": {
                 "coins": {
