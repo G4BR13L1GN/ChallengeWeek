@@ -43,7 +43,8 @@ def adventure() -> None:
 
     player_condition["Stamina"] -= stamina_cost
 
-    event_found = dice_roll(20) <= 10 + player_attributes.get("Intelligence") // 2
+    event_found = dice_roll(20) <= 10 + \
+        player_attributes.get("Intelligence") // 2
 
     if event_found:
         clear_terminal()
@@ -74,7 +75,8 @@ def adventure() -> None:
         player_progress["DaysPassed"] += 0.5
 
         zones = ("Overworld", "Caverns", "Sift")
-        player_progress["MapDimension"] = zones[min((player_progress.get("MapZone") - 1) // 6, len(zones) - 1)]
+        player_progress["MapDimension"] = zones[min(
+            (player_progress.get("MapZone") - 1) // 6, len(zones) - 1)]
 
         log_action(
             f"{player_name} advanced to map zone {player_progress.get("MapZone")}, in the {player_progress.get("MapDimension")} dimension."
@@ -126,7 +128,8 @@ def mine() -> None:
     print()
 
     tool_speed = max(
-        [item_data.get(name, {}).get("MineSpeedIncrease", 1) for name in player_data.get("PlayerEquipment")],
+        [item_data.get(name, {}).get("MineSpeedIncrease", 1)
+         for name in player_data.get("PlayerEquipment")],
         default=1
     )
 
@@ -136,7 +139,8 @@ def mine() -> None:
         aquire(
             item_name,
             min(100, loot_data[item_name].get("Spawn Chance") * mine_factor),
-            loot_data[item_name].get("Max Spawn Amount") + int((tool_speed - 1) * 2),
+            loot_data[item_name].get(
+                "Max Spawn Amount") + int((tool_speed - 1) * 2),
             save_data
         )
 
@@ -186,17 +190,21 @@ def gather() -> None:
     print()
 
     tool_speed = max(
-        [item_data.get(name, {}).get("GatherSpeedIncrease", 1) for name in player_data.get("PlayerEquipment")],
+        [item_data.get(name, {}).get("GatherSpeedIncrease", 1)
+         for name in player_data.get("PlayerEquipment")],
         default=1
     )
 
-    gather_factor = (0.5 + player_attributes.get("Dexterity") / 20) * tool_speed
+    gather_factor = (
+        0.5 + player_attributes.get("Dexterity") / 20) * tool_speed
 
     for item_name in loot_data.keys():
         aquire(
             item_name=item_name,
-            spawn_percentage=min(100, loot_data[item_name].get("Spawn Chance") * gather_factor),
-            max_spawn_amount=loot_data[item_name].get("Max Spawn Amount") + int((tool_speed - 1) * 2),
+            spawn_percentage=min(100, loot_data[item_name].get(
+                "Spawn Chance") * gather_factor),
+            max_spawn_amount=loot_data[item_name].get(
+                "Max Spawn Amount") + int((tool_speed - 1) * 2),
             save_data=save_data
         )
 
@@ -267,19 +275,21 @@ def rest(set_time: str = "", days_rested: int = -1) -> None:
 
 
 def game_tutorial() -> None:
-    print(
-        "Welcome to the greatest game of all time\n"
-        "There are multiple classes: Barbarian, Cleric, Bard and etc\n"
-        "After picking ur class and character name u can use the following options: Adventure, Crafting, Mine, Gather, Shop, Rest, Switch and Restart\n"
-        "With Adventure you can encounter enemies in zones 1-5 of the maps and on zone 6 you encounter the maps final boss there are 3 maps and then u enter combat\n"
-        "each map has 6 zones\n"
-        "Mine gives u resources like gold diamonds and etc which u can sell for coins in the shop and u can also craft stuff with it\n"
-        "Gather is basically the same as mine but instead u get stuff u would get from looting like trees instead of hitting rocks\n"
-        "Shop lets u buy stuff like new armor potions for healing and swords\n"
-        "The rest option gives u back energy which u need to do all actions and also heals u back ur health theres long rest and short resting\n"
-        "Switch lets u create multiple save files and switch between them whenever u want\n"
-        "Restart deletes a save file."
-    )
+    slow_print("Welcome to the greatest game of all time.\n"
+               "There are multiple classes: Barbarian, Cleric, Bard, and etc.\n"
+               "After picking your class and character name, you can use the following options: Adventure, Crafting, Tavern, Manage equipment, Manage vault, Status, Mine, Gather, Shop, Rest, Switch, Options, and Restart.\n"
+               "With Adventure, you can either find an enemy or get a random event, and there's also a chance that you get combat. After combat, you advance to the next zone, and there's a total of 6 zones per map, and we have 3 total maps.\n"
+               "Mine gives you resources like gold, diamonds, and etc. How much you get depends on the strength stat. What you can do with the resources is sell them for coins in the shop or use them for crafting.\n"
+               "Gather is basically the same as mine, but instead, you get stuff you would get from looting, like trees, instead of hitting rocks.\n"
+               "Crafting ties right into the mine and gather options. You can craft stuff like armor, weapons, and potions with the resources you got from the mine and gather.\n"
+               "Shop lets you buy stuff like new armor, potions for healing, and swords, and also sell items you have collected.\n"
+               "Tavern lets you talk to NPCs and get quests from them, and also finish quests you have started.\n"
+               "Manage equipment lets you equip and unequip stuff like armor and weapons.\n"
+               "Manage vault lets you store coins and transfer them to ur other save files.\n"
+               "Status lets you see your stats and skills, and also your health and stamina.\n"
+               "The rest option gives you back energy, which you need to do all actions, and also heals you back your health. There's long rest and short resting.\n"
+               "Switch lets you create multiple save files and switch between them whenever you want.\n"
+               "Restart deletes a save file.")
 
     print()
 
