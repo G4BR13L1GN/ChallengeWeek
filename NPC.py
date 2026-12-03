@@ -1,5 +1,5 @@
 from utils import load_from_json, save_to_json, get_valid_option, slow_print
-from player import get_save_data, log_action
+from player import get_player_data, log_action
 from economy import add_item
 
 
@@ -10,7 +10,7 @@ class NPC:
 
     def talk(self):
         save_data = load_from_json("save_data.json")
-        player_data = get_save_data(save_data)
+        player_data = get_player_data(save_data)
 
         player_progress = player_data.get("PlayerProgress")
 
@@ -47,7 +47,7 @@ class NPC:
 
     def start_quest(self, quest):
         save_data = load_from_json("save_data.json")
-        player_data = get_save_data(save_data)
+        player_data = get_player_data(save_data)
 
         player_progress = player_data.get("PlayerProgress")
         player_quests = player_progress.get("ActiveQuests")
@@ -72,7 +72,7 @@ class NPC:
 
     def check_quest(self):
         save_data = load_from_json("save_data.json")
-        player_data = get_save_data(save_data)
+        player_data = get_player_data(save_data)
 
         player_name = player_data.get("PlayerProfile").get("Name")
         player_quests = player_data.get("PlayerProgress").get("ActiveQuests")
@@ -149,7 +149,7 @@ class NPC:
     def finish_quest(self, save_data, quest):
         game_data = load_from_json("game_data.json")
 
-        player_data = get_save_data(save_data)
+        player_data = get_player_data(save_data)
         player_name = player_data.get("PlayerProfile").get("Name")
 
         item_data = game_data.get("ItemData")

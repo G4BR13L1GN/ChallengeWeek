@@ -1,6 +1,6 @@
 import random
 from utils import save_to_json, load_from_json, get_valid_option, save_to_json, slow_print
-from player import get_save_data, log_action
+from player import get_player_data, log_action
 
 
 def add_item(item_name: str, amount: int, save_data: dict | None = None, message: bool = True):
@@ -13,7 +13,7 @@ def add_item(item_name: str, amount: int, save_data: dict | None = None, message
 
     game_data = load_from_json("game_data.json")
 
-    player_data = get_save_data(save_data)
+    player_data = get_player_data(save_data)
     player_inventory = player_data.get("PlayerInventory")
 
     item_data = game_data.get("ItemData")
@@ -65,7 +65,7 @@ def buy() -> None:
     save_data = load_from_json("save_data.json")
     game_data = load_from_json("game_data.json")
 
-    player_data = get_save_data(save_data)
+    player_data = get_player_data(save_data)
     player_inventory = player_data.get("PlayerInventory")
 
     player_name = player_data.get("PlayerProfile").get("Name")
@@ -75,7 +75,20 @@ def buy() -> None:
 
     item_name = get_valid_option(
         shop_data,
-        f"What item would {player_name} like to browse?"
+        f"What item would {player_name} like to browse?",
+        headers={
+            0: "Potions",
+            4: "Materials",
+            10: "Swords",
+            16: "Daggers",
+            22: "Axes",
+            28: "Bows",
+            34: "Staffs",
+            40: "Special Weapons",
+            45: "Armour",
+            53: "Pickaxes",
+            59: "Sickles"
+        }
     )
 
     item_price = item_data.get(item_name).get("Price")
@@ -84,7 +97,7 @@ def buy() -> None:
 
     print()
 
-    max_buy_amount = min(99, (player_inventory.get("coins").get("Amount") // item_price))
+    max_buy_amount = player_inventory.get("coins").get("Amount") // item_price
 
     if max_buy_amount < 1:
         slow_print(f"{player_name} doesn't have enough coin.")
@@ -128,7 +141,7 @@ def sell() -> None:
 
     save_data = load_from_json("save_data.json")
 
-    player_data = get_save_data(save_data)
+    player_data = get_player_data(save_data)
     player_inventory = player_data.get("PlayerInventory")
 
     player_name = player_data.get("PlayerProfile").get("Name")
@@ -194,7 +207,7 @@ def shop():
     Choose shop action (buy, sell, leave).
     """
 
-    player_data = get_save_data()
+    player_data = get_player_data()
 
     action = get_valid_option(
         ("buy", "sell", "leave"),
@@ -221,7 +234,7 @@ def crafting() -> None:
     save_data = load_from_json("save_data.json")
     game_data = load_from_json("game_data.json")
 
-    player_data = get_save_data(save_data)
+    player_data = get_player_data(save_data)
     player_name = player_data.get("PlayerProfile").get("Name")
     player_inventory = player_data.get("PlayerInventory")
 
@@ -303,7 +316,7 @@ def equip_item(item_name: str, save_data: dict | None = None):
 
     game_data = load_from_json("game_data.json")
 
-    player_data = get_save_data(save_data)
+    player_data = get_player_data(save_data)
     player_equipment = player_data.get("PlayerEquipment")
 
     item_data = game_data.get("ItemData")
@@ -353,7 +366,7 @@ def manage_equipment():
 
     save_data = load_from_json("save_data.json")
 
-    player_data = get_save_data(save_data)
+    player_data = get_player_data(save_data)
     player_inventory = player_data.get("PlayerInventory")
 
     valid_equipment = {
@@ -391,5 +404,109 @@ def manage_equipment():
         )
 
         save_data = equip_item(item_to_equip, save_data)
+
+        save_to_json(save_data, "save_data.json")
+
+
+def manage_vault():
+    """
+    Deposit or collect items from vault, shared between all characters.
+    """
+
+    save_data = load_from_json("save_data.json")
+    game_data = load_from_json("game_data.json")
+
+    player_data = get_player_data(save_data)
+
+    player_inventory = player_data.get("PlayerInventory")
+
+    vault_inventory = save_data.get("VaultInventory")
+    item_data = game_data.get("ItemData")
+
+    while True:
+        action = get_valid_option(
+            ("deposit", "withdraw", "leave"),
+            "What would you like to do in the vault?"
+        )
+
+        if action == "leave":
+            return
+
+        if action == "deposit":
+            valid_items = []
+
+            for item_name in player_inventory.keys():
+                valid_items.append(item_name)
+
+            item_to_transfer = get_valid_option(
+                valid_items,
+                f"Which item would you like to transfer?\n"
+            )
+
+            max_amount = player_inventory.get(item_to_transfer).get("Amount")
+
+            if max_amount < 1:
+                print(f"You do not have any {item_to_transfer}!")
+                print()
+                continue
+
+            transfer_amount = get_valid_option(
+                range(1, max_amount + 1),
+                f"How many {item_to_transfer}s would you like to deposit?"
+            )
+
+            item_price = item_data.get(item_to_transfer).get("Price")
+            item_type = item_data.get(item_to_transfer).get("Type")
+
+            # Deposit to vault
+            vault_inventory[item_to_transfer] = {
+                "Amount": vault_inventory.get(item_to_transfer, {}).get("Amount", 0) + transfer_amount,
+                "Price": item_price,
+                "Type": item_type
+            }
+
+            # Withdraw from inventory
+            player_inventory[item_to_transfer]["Amount"] -= transfer_amount
+
+            if player_inventory[item_to_transfer].get("Amount") <= 0:
+                player_inventory.pop(item_to_transfer)
+
+        elif action == "withdraw":
+            valid_items = []
+
+            for item_name in vault_inventory.keys():
+                valid_items.append(item_name)
+
+            if not valid_items:
+                slow_print("The vault is empty!\n")
+                continue
+
+            item_to_transfer = get_valid_option(
+                valid_items,
+                f"Which item would you like to transfer?"
+            )
+
+            max_amount = vault_inventory.get(item_to_transfer).get("Amount")
+
+            transfer_amount = get_valid_option(
+                range(1, max_amount + 1),
+                f"How many {item_to_transfer}s would you like to withdraw?"
+            )
+
+            item_price = item_data.get(item_to_transfer).get("Price")
+            item_type = item_data.get(item_to_transfer).get("Type")
+
+            # Deposit to inventory
+            player_inventory[item_to_transfer] = {
+                "Amount": player_inventory.get(item_to_transfer, {}).get("Amount", 0) + transfer_amount,
+                "Price": item_price,
+                "Type": item_type
+            }
+
+            # Withdraw from vault
+            vault_inventory[item_to_transfer]["Amount"] -= transfer_amount
+
+            if vault_inventory[item_to_transfer].get("Amount") <= 0:
+                vault_inventory.pop(item_to_transfer)
 
         save_to_json(save_data, "save_data.json")

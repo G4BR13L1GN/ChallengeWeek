@@ -1,7 +1,7 @@
 from utils import get_valid_option, quit_game, load_from_json, clear_terminal, options
-from player import get_save_data, reset_data, character_setup, check_for_level_up, status, restart_characters, switch_character
+from player import get_player_data, reset_data, character_setup, check_for_level_up, status, restart_characters, switch_character
 from world import adventure, mine, gather, rest, game_tutorial
-from economy import shop, crafting, manage_equipment
+from economy import shop, crafting, manage_equipment, manage_vault
 from tavern import tavern
 
 
@@ -15,7 +15,7 @@ def main():
     while True:
         save_data = load_from_json("save_data.json")
 
-        player_data = get_save_data()
+        player_data = get_player_data()
         player_profile = player_data.get("PlayerProfile")
 
         # Check if character save is empty, set up character if it is
@@ -24,7 +24,7 @@ def main():
             character_setup()
 
         # Reassign player_data
-        player_data = get_save_data()
+        player_data = get_player_data()
 
         check_for_level_up()
 
@@ -40,6 +40,7 @@ def main():
             "tavern": tavern,
             "crafting": crafting,
             "manage equipment": manage_equipment,
+            "manage vault": manage_vault,
 
             # Character
             "status": status,
@@ -58,8 +59,8 @@ def main():
             headers={
                 0: "Gameplay",
                 4: "Economy",
-                8: "Character",
-                10: "System"
+                9: "Character",
+                11: "System"
             }
         )
 

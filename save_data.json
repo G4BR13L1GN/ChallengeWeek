@@ -1,4 +1,5 @@
 {
+    "VaultInventory": {},
     "PlayerData": {
         "SelectedSave": "P01",
         "P01": {
@@ -42,24 +43,24 @@
         },
         "P02": {
             "PlayerProfile": {
-                "Name": "",
-                "Class": ""
+                "Name": "George",
+                "Class": "barbarian"
             },
             "PlayerAttributes": {
-                "Strength": 0,
-                "Dexterity": 0,
-                "Intelligence": 0
+                "Strength": 20,
+                "Dexterity": 13,
+                "Intelligence": 7
             },
             "PlayerCondition": {
-                "Health": 0,
-                "MaxHealth": 0,
-                "Stamina": 0,
-                "MaxStamina": 0
+                "Health": 140,
+                "MaxHealth": 140,
+                "Stamina": 120,
+                "MaxStamina": 120
             },
             "PlayerProgress": {
                 "Experience": 0,
                 "Level": 1,
-                "MapZone": 0,
+                "MapZone": 1,
                 "MapDimension": "Overworld",
                 "DaysPassed": 0,
                 "ActiveQuests": [],
@@ -67,12 +68,23 @@
             },
             "PlayerInventory": {
                 "coins": {
+                    "Type": "Item",
                     "Amount": 0,
                     "Price": 1
                 }
             },
             "PlayerEquipment": {},
-            "PlayerSkills": {},
+            "PlayerSkills": {
+                "Attacks": [
+                    "melee"
+                ],
+                "Defence": [
+                    "block"
+                ],
+                "Support": [
+                    "warcry"
+                ]
+            },
             "PlayerOptions": {
                 "TypeWriterEffect": false
             }

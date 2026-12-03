@@ -1,5 +1,5 @@
 from utils import load_from_json, get_valid_option, save_to_json, dice_roll, slow_print, clear_terminal
-from player import log_action, get_save_data
+from player import log_action, get_player_data
 from economy import aquire, add_item
 from combat import combat, death
 import random
@@ -12,7 +12,7 @@ def adventure() -> None:
 
     save_data = load_from_json("save_data.json")
 
-    player_data = get_save_data(save_data)
+    player_data = get_player_data(save_data)
     player_attributes = player_data.get("PlayerAttributes")
     player_condition = player_data.get("PlayerCondition")
     player_progress = player_data.get("PlayerProgress")
@@ -67,7 +67,7 @@ def adventure() -> None:
 
         # The fight or event saved its own changes, so load them before advancing
         save_data = load_from_json("save_data.json")
-        player_progress = get_save_data(save_data).get("PlayerProgress")
+        player_progress = get_player_data(save_data).get("PlayerProgress")
 
         player_progress["MapZone"] += 1
 
@@ -95,7 +95,7 @@ def mine() -> None:
     save_data = load_from_json("save_data.json")
     game_data = load_from_json("game_data.json")
 
-    player_data = get_save_data(save_data)
+    player_data = get_player_data(save_data)
     player_attributes = player_data.get("PlayerAttributes")
     player_condition = player_data.get("PlayerCondition")
 
@@ -155,7 +155,7 @@ def gather() -> None:
     save_data = load_from_json("save_data.json")
     game_data = load_from_json("game_data.json")
 
-    player_data = get_save_data(save_data)
+    player_data = get_player_data(save_data)
     player_attributes = player_data.get("PlayerAttributes")
     player_condition = player_data.get("PlayerCondition")
 
@@ -214,7 +214,7 @@ def rest(set_time: str = "", days_rested: int = -1) -> None:
 
     save_data = load_from_json("save_data.json")
 
-    player_data = get_save_data(save_data)
+    player_data = get_player_data(save_data)
     player_condition = player_data.get("PlayerCondition")
 
     player_name = player_data.get("PlayerProfile").get("Name")
@@ -357,7 +357,7 @@ def pick_event(player_progress):
 def run_event(event_name):
     save_data = load_from_json("save_data.json")
     game_data = load_from_json("game_data.json")
-    player_data = get_save_data(save_data)
+    player_data = get_player_data(save_data)
 
     map_dimension = player_data.get("PlayerProgress").get("MapDimension")
     event = game_data.get("EventData").get(map_dimension).get(event_name)

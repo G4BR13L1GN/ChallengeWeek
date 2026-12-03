@@ -36,13 +36,18 @@ def get_valid_option(options, message, headers: dict[int, str] | None = None):
     Return valid option using InquirerPy.
 
     Uses headers between options if header arguments given.
+    If options is a range, lists at most 100 amounts and adds an entry for any custom amount.
     """
 
     slow_print(message)
 
-    choices = []
+    custom_amount = "Custom amount: "
 
-    for index, option in enumerate(options):
+    is_amount = isinstance(options, range)
+
+    choices = [custom_amount] if is_amount else []
+
+    for index, option in enumerate(options[:100] if is_amount else options):
         if headers and index in headers:
             choices.append(Separator(f"=== {headers[index]} ==="))
 
@@ -52,6 +57,16 @@ def get_valid_option(options, message, headers: dict[int, str] | None = None):
         message="> ",
         choices=choices
     ).execute()
+
+    if answer == custom_amount:
+        answer = int(inquirer.number(
+            message=f"Amount ({options[0]} - {options[-1]}):",
+            min_allowed=options[0],
+            max_allowed=options[-1],
+            default=None,
+            validate=lambda result: result.isdigit() and int(result) in options,
+            invalid_message="Type an amount first"
+        ).execute())
 
     print()
 
@@ -64,10 +79,10 @@ def slow_print(text: str, delay: float = 0.03) -> None:
     """
 
     # Imported here so there is no circular import loop :)
-    from player import get_save_data
+    from player import get_player_data
 
     save_data = load_from_json("save_data.json")
-    player_data = get_save_data(save_data)
+    player_data = get_player_data(save_data)
 
     if player_data.get("PlayerOptions").get("TypeWriterEffect"):
         print(text)
@@ -122,10 +137,10 @@ def options():
     """
 
     # Imported here so there is no circular import loop :)
-    from player import get_save_data
+    from player import get_player_data
 
     save_data = load_from_json("save_data.json")
-    player_data = get_save_data(save_data)
+    player_data = get_player_data(save_data)
 
     action = get_valid_option(
         player_data.get("PlayerOptions").keys(),

@@ -1,7 +1,7 @@
 from utils import save_to_json, load_from_json, get_valid_option, slow_print
 
 
-def get_save_data(save_data: dict | None = None) -> dict:
+def get_player_data(save_data: dict | None = None) -> dict:
     """
     Return player data of the selected save.
 
@@ -49,6 +49,16 @@ def restart_characters() -> None:
         character_setup()
         return
 
+    empty_vault = get_valid_option(
+        ("Y", "N"),
+        "Would you like to empty the vault?"
+    )
+
+    if empty_vault == "Y":
+        vault_inventory = save_data.get("VaultInventory", {})
+
+        vault_inventory.clear()
+
     for char_id in range(1, 4):
         char_name = player_data.get(f"P0{char_id}").get("PlayerProfile").get("Name").lower()
 
@@ -66,7 +76,7 @@ def reset_data(save_data: dict) -> None:
     Takes save_data as an input so since it gets called from restart_confirmation.
     """
 
-    player_data = get_save_data(save_data)
+    player_data = get_player_data(save_data)
     player_progress = player_data.get("PlayerProgress")
 
     for part in (player_profile := player_data.get("PlayerProfile")).keys():
@@ -120,7 +130,7 @@ def character_setup() -> None:
     save_data = load_from_json("save_data.json")
     game_data = load_from_json("game_data.json")
 
-    player_data = get_save_data(save_data)
+    player_data = get_player_data(save_data)
 
     player_profile = player_data.get("PlayerProfile")
     player_attributes = player_data.get("PlayerAttributes")
@@ -191,32 +201,30 @@ def switch_character(char_name: str = "NONE CHOSEN") -> None:
 
     save_data = load_from_json("save_data.json")
 
-    # Get character saves (P01, P02, P03)
-    character_dicts = list(save_data.get("PlayerData").items())[1:]
+    id_names = []
+    empty_ids = []
 
-    names_list = []
-    for character in character_dicts:
-        character_name = character[0][0]  # First 0 is "PlayerProfile", second 0 is "Name"
-        names_list.append(character_name)
+    # Get character names of saves (P01, P02, P03)
+    for slot_id in ("P01", "P02", "P03"):
+        name = save_data["PlayerData"][slot_id]["PlayerProfile"]["Name"]
 
-    # Set name to empty ID if character name less than 2 characters (invalid name, thus empty character)
-    for name in names_list:
+        # Name less than 2 characters is invalid, thus an empty character
         if len(name) < 2:
-            name_index = names_list.index(name)
-            names_list[name_index] = f"p0{name_index + 1} (character save empty)"
+            name = f"{slot_id} (character save empty)"
+            empty_ids.append(slot_id)
 
-    id_names = list(zip(("p01", "p02", "p03"), names_list))
+        id_names.append((slot_id, name))
 
-    selected_name = char_name.lower() if char_name != "NONE CHOSEN" else get_valid_option(
-        tuple([name.replace(" (character save empty)", "") for id, name in id_names]),
-        f"What character would you like to switch to?"
+    selected_name = char_name if char_name != "NONE CHOSEN" else get_valid_option(
+        tuple(name for _, name in id_names),
+        "What character would you like to switch to?"
     )
 
-    # Set SelectedCharacter to character with selected_name, otherwise "P01"
+    # Set SelectedSave to character with selected_name, otherwise first empty save or "P01"
     save_data["PlayerData"]["SelectedSave"] = next(
-        (id for id, name in id_names if name == selected_name),
-        next((id for id, name in id_names if id in name), "P01")
-    ).title()
+        (slot_id for slot_id, name in id_names if name.lower() == selected_name.lower()),
+        empty_ids[0] if empty_ids else "P01"
+    )
 
     save_to_json(save_data, "save_data.json")
 
@@ -237,7 +245,7 @@ def status() -> None:
 
     save_data = load_from_json("save_data.json")
 
-    player_data = get_save_data(save_data)
+    player_data = get_player_data(save_data)
     player_condition = player_data.get("PlayerCondition")
     player_progress = player_data.get("PlayerProgress")
     player_name = player_data.get("PlayerProfile").get("Name")
@@ -274,7 +282,7 @@ def check_for_level_up() -> None:
     """
 
     save_data = load_from_json("save_data.json")
-    player_data = get_save_data(save_data)
+    player_data = get_player_data(save_data)
 
     player_progress = player_data.get("PlayerProgress")
     player_stats = player_data.get("PlayerAttributes")

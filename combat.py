@@ -1,5 +1,5 @@
 from economy import add_item
-from player import log_action, get_save_data
+from player import log_action, get_player_data
 from utils import load_from_json, save_to_json, slow_print, get_valid_option, dice_roll, clear_terminal
 from enemy import Enemy
 import random
@@ -9,7 +9,7 @@ def apply_effect(player_health: int, player_debuffs: dict) -> int:
     game_data = load_from_json("game_data.json")
     save_data = load_from_json("save_data.json")
 
-    player_data = get_save_data(save_data)
+    player_data = get_player_data(save_data)
     player_name = player_data.get("PlayerProfile").get("Name")
 
     effect_data = game_data.get("EffectData")
@@ -42,7 +42,7 @@ def combat() -> None:
 
     save_data = load_from_json("save_data.json")
     game_data = load_from_json("game_data.json")
-    player_data = get_save_data(save_data)
+    player_data = get_player_data(save_data)
 
     player_attributes = player_data.get("PlayerAttributes")
     player_equipment = player_data.get("PlayerEquipment")
@@ -385,7 +385,7 @@ def death() -> None:
     coins_lost_percentage = 20
 
     save_data = load_from_json("save_data.json")
-    player_data = get_save_data(save_data)
+    player_data = get_player_data(save_data)
 
     player_inventory = player_data.get("PlayerInventory")
     player_equipment = player_data.get("PlayerEquipment", {})
