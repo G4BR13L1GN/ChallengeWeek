@@ -362,8 +362,6 @@ def manage_equipment():
         if item_details.get("Type") in ("Weapon", "Armour", "Tool")
     }
 
-    print(valid_equipment)
-
     while True:
         action = get_valid_option(
             ("weapons", "armour", "tools", "leave"),
@@ -380,7 +378,6 @@ def manage_equipment():
         for item_name, item_details in valid_equipment.items():
             if item_details.get("Type") == action:
                 valid_items.append(item_name)
-                slow_print(item_name)
 
         if len(valid_items) < 1:
             slow_print(f"You do not have any {action.lower()}!")
