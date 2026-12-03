@@ -3,40 +3,83 @@
         "SelectedSave": "P01",
         "P01": {
             "PlayerProfile": {
-                "Name": "",
-                "Class": ""
+                "Name": "Steven",
+                "Class": "paladin"
             },
             "PlayerAttributes": {
-                "Strength": 0,
-                "Dexterity": 0,
-                "Intelligence": 0
+                "Strength": 16,
+                "Dexterity": 10,
+                "Intelligence": 14
             },
             "PlayerCondition": {
-                "Health": 0,
-                "MaxHealth": 0,
-                "Stamina": 0,
-                "MaxStamina": 0
+                "Health": 130,
+                "MaxHealth": 130,
+                "Stamina": 100,
+                "MaxStamina": 110
             },
             "PlayerProgress": {
                 "Experience": 0,
                 "Level": 1,
                 "MapZone": 1,
                 "MapDimension": "Overworld",
-                "DaysPassed": 0,
-                "CompletedEvents": [
-                    "Sword in Stone"
-                ],
+                "DaysPassed": 7.0,
+                "CompletedEvents": [],
                 "ActiveQuests": [],
                 "CompletedQuests": []
             },
             "PlayerInventory": {
                 "coins": {
-                    "Amount": 0,
+                    "Type": "Item",
+                    "Amount": 999999957,
                     "Price": 1
+                },
+                "iron sword": {
+                    "Amount": 1,
+                    "Price": 5,
+                    "Type": "Weapon"
+                },
+                "chestplate": {
+                    "Amount": 1,
+                    "Price": 30,
+                    "Type": "Armour"
+                },
+                "iron dagger": {
+                    "Amount": 1,
+                    "Price": 8,
+                    "Type": "Weapon"
+                },
+                "test sword": {
+                    "Amount": 1,
+                    "Price": 1,
+                    "Type": "Weapon"
                 }
             },
-            "PlayerEquipment": {},
-            "PlayerSkills": {},
+            "PlayerEquipment": {
+                "chestplate": {
+                    "Type": "Armour",
+                    "DamageNegation": 2
+                },
+                "test sword": {
+                    "Type": "Weapon",
+                    "DamageScaling": {
+                        "Strength": 1,
+                        "Intelligence": 2,
+                        "Dexterity": 3
+                    }
+                }
+            },
+            "PlayerSkills": {
+                "Attacks": [
+                    "melee",
+                    "spell"
+                ],
+                "Defence": [
+                    "block"
+                ],
+                "Support": [
+                    "warcry"
+                ]
+            },
             "PlayerOptions": {
                 "TypeWriterEffect": false
             }

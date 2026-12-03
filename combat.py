@@ -16,24 +16,21 @@ def apply_effect(player_health: int, player_debuffs: dict) -> int:
 
     updated_player_health = player_health
 
-    for debuff in player_debuffs.items():
-        debuff = list(debuff)
-
-        # [Effect, Turns]
-        effect = debuff[0]
+    # Loop over copy, expired debuffs can be deleted from original
+    for effect, turns in list(player_debuffs.items()):
         damage = effect_data.get(effect)
 
-        debuff[1] -= 1
-
-        player_health -= damage
+        updated_player_health = max(updated_player_health - damage, 0)
 
         slow_print(
             f"{player_name} got hit with {effect}!\n"
             f"It dealt {damage} damage!\n"
         )
 
-        if debuff[1] <= 0:
-            del player_debuffs[debuff[0]]
+        if turns <= 1:
+            del player_debuffs[effect]
+        else:
+            player_debuffs[effect] = turns - 1
 
     return (updated_player_health, player_debuffs)
 
@@ -59,11 +56,14 @@ def combat() -> None:
     player_health = player_condition.get("Health")
     player_max_health = player_condition.get("MaxHealth")
 
-    enemy_data = game_data.get("EnemyData")
-    enemy_class = "Monsters" if player_progress.get("MapZone") < 6 else "Bosses"
+    player_stamina = player_condition.get("Stamina")
+    player_max_stamina = player_condition.get("MaxStamina")
 
-    max_enemies = max(1, int(player_progress.get("Level")) // 2)
-    enemy_amount = random.randint(1, max_enemies)
+    enemy_data = game_data.get("EnemyData")
+    enemy_class = "Bosses" if player_progress.get("MapZone") % 6 == 0 else "Monsters"
+
+    max_enemies = min(3, max(1, int(player_progress.get("Level")) // 2))
+    enemy_amount = 1 if enemy_class == "Bosses" else random.randint(1, max_enemies)
 
     enemy_pool = list(enemy_data[player_dimension][enemy_class].items())
 
@@ -78,7 +78,8 @@ def combat() -> None:
     slow_print(f"{player_name} encountered:\n{"\n".join(list([f"- {enemy.name}" for enemy in enemies]))}\n")
 
     offence_buff_turns, defence_buff_turns = 0, 0
-    offence_buff_multiplier, defence_buff_multiplier = 1, 1
+    offence_buff_multipliers = [1, 1, 1]  # strength, intelligence, dexterity
+    defence_buff_multiplier = 1
 
     player_debuffs = {}
 
@@ -86,28 +87,47 @@ def combat() -> None:
         # Apply debuffs
         player_health, player_debuffs = apply_effect(player_health, player_debuffs)
 
+        # Check health after debuffs
+        if player_health <= 0:
+            save_to_json(save_data, "save_data.json")
+            death()
+
+            return
+
         action = get_valid_option(
             ("attack", "defence", "support", "items"),
             f"What would {player_name} like to do?"
         )
 
-        attack_multiplier, defence_multiplier = 1, 1
+        stat_multipliers = [1, 1, 1]  # strength, intelligence, dexterity
+        defence_multiplier = 1
 
         for key in player_equipment.keys():
-            equipment = player_equipment.get(key)
+            # Read stats from game data, so equipped items follow balance changes
+            equipment = game_data.get("ItemData").get(key)
 
             if equipment.get("Type") == "Weapon":
-                if equipment.get("DamageIncrease") > attack_multiplier:
-                    attack_multiplier = equipment.get("DamageIncrease")
+                for index, damage_multipler in enumerate(equipment.get("DamageScaling").values()):
+                    if damage_multipler > stat_multipliers[index]:
+                        stat_multipliers[index] = damage_multipler
             elif equipment.get("Type") == "Armour":
                 if equipment.get("DamageNegation") > defence_multiplier:
                     defence_multiplier = equipment.get("DamageNegation")
 
-        attack_multiplier *= offence_buff_multiplier if offence_buff_turns > 0 else 1
-        defence_multiplier *= defence_buff_multiplier if defence_buff_turns > 0 else 1
+        if offence_buff_turns > 0:
+            stat_multipliers = [
+                value * buff
+                for value, buff in zip(stat_multipliers, offence_buff_multipliers)
+            ]
 
-        for buff_turns in (offence_buff_turns, defence_buff_turns):
-            buff_turns -= 1 if buff_turns > 0 else 0
+        if defence_buff_turns > 0:
+            defence_multiplier *= defence_buff_multiplier
+
+        # Unpack only after all changes to the list are done
+        str_multiplier, int_multiplier, dex_multiplier = stat_multipliers
+
+        offence_buff_turns = max(offence_buff_turns - 1, 0)
+        defence_buff_turns = max(defence_buff_turns - 1, 0)
 
         match action:
             case "attack":
@@ -129,18 +149,21 @@ def combat() -> None:
 
                 match attack_type:
                     case "melee":
+                        print(str_multiplier)
                         player_damage = round(
-                            ((player_attributes.get("Strength") * (dice_roll(20) / 10)) * attack_multiplier),
-                            0
-                        )
-                    case "ranged":
-                        player_damage = round(
-                            ((player_attributes.get("Dexterity") * (dice_roll(20) / 10)) * attack_multiplier),
+                            ((player_attributes.get("Strength") * (dice_roll(20) / 10)) * str_multiplier),
                             0
                         )
                     case "spell":
+                        print(int_multiplier)
                         player_damage = round(
-                            ((player_attributes.get("Intelligence") * (dice_roll(20) / 10)) * attack_multiplier),
+                            ((player_attributes.get("Intelligence") * (dice_roll(20) / 10)) * int_multiplier),
+                            0
+                        )
+                    case "ranged":
+                        print(dex_multiplier)
+                        player_damage = round(
+                            ((player_attributes.get("Dexterity") * (dice_roll(20) / 10)) * dex_multiplier),
                             0
                         )
 
@@ -200,27 +223,27 @@ def combat() -> None:
 
                 support_type = get_valid_option(
                     available_types,
-                    f"How would {player_name} like to defend?"
+                    f"What buff would {player_name} like to use?"
                 )
 
                 match support_type:
                     case "warcry":
                         offence_buff_turns = 4
-                        offence_buff_multiplier = 1.15
+                        offence_buff_multipliers = [1.15, 1, 1]
 
                         slow_print(
-                            f"{player_name} unleashed a Warcry! Weapon damage increased by 1.15x for 4 turns!"
+                            f"{player_name} unleashed a Warcry! Strength based damage increased by 1.15x for 4 turns!"
                         )
                     case "focus":
                         offence_buff_turns = 2
-                        offence_buff_multiplier = 1.3
+                        offence_buff_multipliers = [1, 1.3, 1]
 
                         slow_print(
-                            f"{player_name} focused their mind! Spell damage increased by 1.3x for 2 turns!"
+                            f"{player_name} focused their mind! Intelligence based damage increased by 1.3x for 2 turns!"
                         )
                     case "concentrate":
                         offence_buff_turns = 3
-                        offence_buff_multiplier = 1.2
+                        offence_buff_multipliers = [1, 1, 1.2]
 
                         slow_print(
                             f"{player_name} took aim! Ranged damage increased by 1.2x for 3 turns!"
@@ -264,10 +287,32 @@ def combat() -> None:
                             f"{player_name} has {player_health} HP left."
                         )
 
+                    case "stamina potion":
+                        regenerated_stamina = 20 + dice_roll(20)
+
+                        if (player_stamina + regenerated_stamina) > player_max_stamina:
+                            regenerated_stamina = player_max_stamina - player_stamina
+
+                        player_stamina += regenerated_stamina
+
+                        slow_print(
+                            f"{player_name} regained {regenerated_stamina} stamina!\n"
+                            f"{player_name} has {player_stamina} stamina left."
+                        )
+
                     case "strength potion":
                         offence_buff_turns = 3
+                        offence_buff_multipliers = [1.2, 1.2, 1.2]
+
                         slow_print(
-                            f"{player_name} applied buff, weapon damage and damage negation * 1.2!"
+                            f"{player_name} applied buff, weapon damage * 1.2 for 3 turns!"
+                        )
+
+                    case "defence potion":
+                        defence_multiplier *= 2
+
+                        slow_print(
+                            f"{player_name} applied buff, damage negation * 2!"
                         )
 
         save_to_json(save_data, "save_data.json")
@@ -283,7 +328,7 @@ def combat() -> None:
                     f"and gained {experience_gained} XP!"
                 )
 
-                add_item("coins", experience_gained)
+                add_item("coins", experience_gained, save_data)
 
                 enemies.remove(enemy)
 

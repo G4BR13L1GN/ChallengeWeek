@@ -1,7 +1,7 @@
-from utils import get_valid_option, quit_game, load_from_json, clear_terminal, options, slow_print
+from utils import get_valid_option, quit_game, load_from_json, clear_terminal, options
 from player import get_save_data, reset_data, character_setup, check_for_level_up, status, restart_characters, switch_character
 from world import adventure, mine, gather, rest, game_tutorial
-from economy import shop, crafting
+from economy import shop, crafting, manage_equipment
 from tavern import tavern
 
 
@@ -39,6 +39,7 @@ def main():
             "shop": shop,
             "tavern": tavern,
             "crafting": crafting,
+            "manage equipment": manage_equipment,
 
             # Character
             "status": status,
@@ -57,8 +58,8 @@ def main():
             headers={
                 0: "Gameplay",
                 4: "Economy",
-                7: "Character",
-                9: "System"
+                8: "Character",
+                10: "System"
             }
         )
 

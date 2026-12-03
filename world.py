@@ -43,7 +43,7 @@ def adventure() -> None:
 
     player_condition["Stamina"] -= stamina_cost
 
-    event_found = player_attributes.get("Intelligence") > dice_roll(20)
+    event_found = dice_roll(20) <= 10 + player_attributes.get("Intelligence") // 2
 
     if event_found:
         clear_terminal()
@@ -65,6 +65,10 @@ def adventure() -> None:
 
         print()
 
+        # The fight or event saved its own changes, so load them before advancing
+        save_data = load_from_json("save_data.json")
+        player_progress = get_save_data(save_data).get("PlayerProgress")
+
         player_progress["MapZone"] += 1
 
         player_progress["DaysPassed"] += 0.5
@@ -75,6 +79,8 @@ def adventure() -> None:
         log_action(
             f"{player_name} advanced to map zone {player_progress.get("MapZone")}, in the {player_progress.get("MapDimension")} dimension."
         )
+
+        save_to_json(save_data, "save_data.json")
     else:
         slow_print(f"{player_name} encountered nothing.")
 
@@ -96,6 +102,7 @@ def mine() -> None:
     player_name = player_data.get("PlayerProfile").get("Name")
 
     loot_data = game_data.get("LootData").get("Mine")
+    item_data = game_data.get("ItemData")
 
     stamina_cost = 10
 
@@ -118,13 +125,19 @@ def mine() -> None:
 
     print()
 
-    mine_factor = player_attributes.get("Strength") / 10
+    tool_speed = max(
+        [item_data.get(name, {}).get("MineSpeedIncrease", 1) for name in player_data.get("PlayerEquipment")],
+        default=1
+    )
+
+    mine_factor = (0.5 + player_attributes.get("Strength") / 20) * tool_speed
 
     for item_name in loot_data.keys():
         aquire(
             item_name,
-            loot_data[item_name].get("Spawn Chance") / mine_factor,
-            loot_data[item_name].get("Max Spawn Amount")
+            min(100, loot_data[item_name].get("Spawn Chance") * mine_factor),
+            loot_data[item_name].get("Max Spawn Amount") + int((tool_speed - 1) * 2),
+            save_data
         )
 
     log_action(f"{player_name} mined.")
@@ -149,6 +162,7 @@ def gather() -> None:
     player_name = player_data.get("PlayerProfile").get("Name")
 
     loot_data = game_data.get("LootData").get("Forest")
+    item_data = game_data.get("ItemData")
 
     stamina_cost = 10
 
@@ -171,14 +185,19 @@ def gather() -> None:
 
     print()
 
-    gather_factor = player_attributes.get("Dexterity") / 10
+    tool_speed = max(
+        [item_data.get(name, {}).get("GatherSpeedIncrease", 1) for name in player_data.get("PlayerEquipment")],
+        default=1
+    )
+
+    gather_factor = (0.5 + player_attributes.get("Dexterity") / 20) * tool_speed
 
     for item_name in loot_data.keys():
         aquire(
             item_name=item_name,
-            spawn_percentage=loot_data[item_name].get(
-                "Spawn Chance") / gather_factor,
-            max_spawn_amount=loot_data[item_name].get("Max Spawn Amount")
+            spawn_percentage=min(100, loot_data[item_name].get("Spawn Chance") * gather_factor),
+            max_spawn_amount=loot_data[item_name].get("Max Spawn Amount") + int((tool_speed - 1) * 2),
+            save_data=save_data
         )
 
     log_action(f"{player_name} gathered.")

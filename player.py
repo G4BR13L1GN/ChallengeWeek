@@ -5,14 +5,13 @@ def get_save_data(save_data: dict | None = None) -> dict:
     """
     Return player data of the selected save.
 
-    Pass loaded save_data so edits to results are saved with it.
+    Pass loaded save_data so edits to results (SelectedSave) are saved with it.
     """
 
     if save_data == None:
         save_data = load_from_json("save_data.json")
 
     players_data = save_data.get("PlayerData")
-
     selected_id = players_data.get("SelectedSave", "P00")
 
     missing = object()
@@ -32,7 +31,6 @@ def restart_characters() -> None:
     """
 
     save_data = load_from_json("save_data.json")
-
     player_data = save_data.get("PlayerData")
 
     if get_valid_option(("Y", "N"), "Do you really want to restart?") == "N":
@@ -94,13 +92,15 @@ def reset_data(save_data: dict) -> None:
 
     player_progress["MapDimension"] = "Overworld"
 
+    player_progress.get("CompletedEvents", []).clear()
     player_progress.get("ActiveQuests", []).clear()
     player_progress.get("CompletedQuests", []).clear()
 
     player_inventory = player_data.get("PlayerInventory")
     player_inventory["coins"] = {
+        "Type": "Item",
         "Amount": 0,
-        "Price": 1
+        "Price": 1,
     }
 
     player_options = player_data.get("PlayerOptions")

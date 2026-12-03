@@ -1,0 +1,23 @@
+Set up character: Steven
+Sword added to inventory.
+Chestplate added to inventory.
+Dagger added to inventory.
+Steven adventured.
+Steven adventured.
+Steven adventured.
+Steven adventured.
+Steven adventured.
+Steven adventured.
+Steven adventured.
+Steven adventured.
+Steven had the Buried Chest event.
+Steven advanced to map zone 2, in the Overworld dimension.
+Steven adventured.
+Steven had the Travelling Merchant event.
+Steven advanced to map zone 2, in the Overworld dimension.
+Steven adventured.
+Steven had the Sword in Stone event.
+Steven advanced to map zone 2, in the Overworld dimension.
+Steven adventured.
+Steven rested for 1 days.
+Steven adventured.

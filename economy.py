@@ -8,35 +8,29 @@ def add_item(item_name: str, amount: int, save_data: dict | None = None, message
     Add item to players inventory.
     """
 
-    if not save_data:
+    if save_data == None:
         save_data = load_from_json("save_data.json")
 
     game_data = load_from_json("game_data.json")
 
     player_data = get_save_data(save_data)
     player_inventory = player_data.get("PlayerInventory")
-    player_equipment = player_data.get("PlayerEquipment")
 
     item_data = game_data.get("ItemData")
 
-    price = item_data.get(item_name).get("Price")
+    item_price = item_data.get(item_name).get("Price")
+    item_type = item_data.get(item_name).get("Type")
 
     player_inventory[item_name] = {
         "Amount": player_inventory.get(item_name, {}).get("Amount", 0) + amount,
-        "Price": price
+        "Price": item_price,
+        "Type": item_type
     }
 
-    if item_data.get(item_name).get("Type") in ["Weapon", "Armour"]:
-        player_equipment[item_name] = {
-            "Type": item_data.get(item_name).get("Type")
-        }
+    if item_type in ("Weapon", "Armour", "Tool"):
+        slow_print(f"Item added to inventory, but you still have to equip it!")
 
-        if item_data.get(item_name).get("Type") == "Weapon":
-            player_equipment[item_name]["DamageIncrease"] = item_data.get(
-                item_name).get("DamageIncrease")
-
-        elif item_data.get(item_name).get("Type") == "Armour":
-            player_equipment[item_name]["DamageNegation"] = item_data.get(item_name).get("DamageNegation")
+        print()
 
     if message:
         slow_print(
@@ -52,7 +46,7 @@ def add_item(item_name: str, amount: int, save_data: dict | None = None, message
         return save_data
 
 
-def aquire(item_name: str, spawn_percentage: int = 20, max_spawn_amount: int = 5) -> None:
+def aquire(item_name: str, spawn_percentage: int = 20, max_spawn_amount: int = 5, save_data: dict | None = None) -> None:
     """
     Aquire item from gathering action (mine or gather).
     """
@@ -60,7 +54,7 @@ def aquire(item_name: str, spawn_percentage: int = 20, max_spawn_amount: int = 5
     if random.uniform(0, 100 / spawn_percentage) <= 1:
         spawn_amount = random.randint(1, max_spawn_amount)
 
-        add_item(item_name, spawn_amount)
+        add_item(item_name, spawn_amount, save_data)
 
 
 def buy() -> None:
@@ -87,6 +81,8 @@ def buy() -> None:
     item_price = item_data.get(item_name).get("Price")
 
     slow_print(f"Each {item_name} costs {item_price} coins.")
+
+    print()
 
     max_buy_amount = min(99, (player_inventory.get("coins").get("Amount") // item_price))
 
@@ -295,3 +291,108 @@ def crafting() -> None:
         return
 
     save_to_json(save_data, "save_data.json")
+
+
+def equip_item(item_name: str, save_data: dict | None = None):
+    """
+    Equip item, add it to PlayerEquipment.
+    """
+
+    if save_data == None:
+        save_data = load_from_json("save_data.json")
+
+    game_data = load_from_json("game_data.json")
+
+    player_data = get_save_data(save_data)
+    player_equipment = player_data.get("PlayerEquipment")
+
+    item_data = game_data.get("ItemData")
+
+    item_type = item_data.get(item_name).get("Type")
+
+    if item_type not in ("Weapon", "Armour", "Tool"):
+        return
+
+    # Remove other items with same type
+    for existing_item_name, existing_item_value in list(player_equipment.items()):
+        if existing_item_value.get("Type") == item_type:
+            # Check what kind of tool it is (for mining or for gathering)
+            if item_type == "Tool":
+                existing_kind, new_kind = (
+                    "MineSpeedIncrease" if "MineSpeedIncrease" in item_data.get(name) else "GatherSpeedIncrease"
+                    for name in (existing_item_name, item_name)
+                )
+
+                if existing_kind != new_kind:
+                    continue
+
+            del player_equipment[existing_item_name]
+
+    player_equipment[item_name] = {
+        "Type": item_type
+    }
+
+    if item_type == "Weapon":
+        player_equipment[item_name]["DamageScaling"] = item_data.get(
+            item_name).get("DamageScaling")
+
+    elif item_type == "Armour":
+        player_equipment[item_name]["DamageNegation"] = item_data.get(
+            item_name).get("DamageNegation")
+
+    save_to_json(save_data, "save_data.json")
+
+    if save_data:
+        return save_data
+
+
+def manage_equipment():
+    """
+    Select which equipment (Weapons, Armour, Tools) you want to use.
+    """
+
+    save_data = load_from_json("save_data.json")
+
+    player_data = get_save_data(save_data)
+    player_inventory = player_data.get("PlayerInventory")
+
+    valid_equipment = {
+        item_name: item_details
+        for item_name, item_details in player_inventory.items()
+        if item_details.get("Type") in ("Weapon", "Armour", "Tool")
+    }
+
+    print(valid_equipment)
+
+    while True:
+        action = get_valid_option(
+            ("weapons", "armour", "tools", "leave"),
+            "How would you like to manage your equipment?"
+        )
+
+        if action == "leave":
+            return
+
+        action = action.title().rstrip("s")  # "weapons" -> "Weapon"
+
+        valid_items = []
+
+        for item_name, item_details in valid_equipment.items():
+            if item_details.get("Type") == action:
+                valid_items.append(item_name)
+                slow_print(item_name)
+
+        if len(valid_items) < 1:
+            slow_print(f"You do not have any {action.lower()}!")
+            print()
+
+            continue
+
+        item_to_equip = get_valid_option(
+            valid_items,
+            f"Which {action.lower()} would you like to equip?"
+        )
+
+        save_data = equip_item(item_to_equip, save_data)
+
+        save_to_json(save_data, "save_data.json")

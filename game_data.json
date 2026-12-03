@@ -2,205 +2,999 @@
     "EventData": {
         "Overworld": {
             "Travelling Merchant": {
-                "Text": "A traveling merchant gives the player a sample of his wares.",
-                "Items": {"mysterious potion": [1, 1]}
+                "text": "A traveling merchant gives the player a sample of his wares.",
+                "items": {
+                    "mysterious potion": [
+                        1,
+                        1
+                    ]
+                }
             },
             "Sword in Stone": {
-                "Text": "A sword is embedded in a stone.",
-                "SkillCheck": "Strength",
-                "Win": {"Text": "The player pulls the sword free!", "Items": {"linked sword": [1, 1]}},
-                "Lose": {"Text": "It won't budge."},
-                "Once": true
+                "text": "A sword is embedded in a stone.",
+                "check": "Strength",
+                "win": {
+                    "text": "The player pulls the sword free!",
+                    "items": {
+                        "linked sword": [
+                            1,
+                            1
+                        ]
+                    },
+                    "once": true
+                },
+                "lose": {
+                    "text": "It won't budge."
+                }
             },
             "Buried Chest": {
-                "Text": "The player discovers a buried treasure chest.",
-                "Items": {"diamond": [1, 2], "coins": [10, 40]}
+                "text": "The player discovers a buried treasure chest.",
+                "items": {
+                    "diamond": [
+                        1,
+                        2
+                    ],
+                    "coins": [
+                        10,
+                        40
+                    ]
+                }
             },
             "Potion Maker": {
-                "Text": "A potion-maker collecting rare fungi gives the player a potion.",
-                "Items": {"health potion": [1, 1]}
+                "text": "A potion-maker collecting rare fungi gives the player a potion.",
+                "items": {
+                    "health potion": [
+                        1,
+                        1
+                    ]
+                }
             },
             "Thief": {
-                "Text": "A thief tries to steal from the player!",
-                "SkillCheck": "Dexterity",
-                "Win": {"Text": "The player catches the thief and takes some coins!", "Items": {"coins": [5, 15]}},
-                "Lose": {"Text": "The thief got away with some coins!", "Items": {"lose_coins": [5, 15]}}
+                "text": "A thief tries to steal from the player!",
+                "check": "Dexterity",
+                "win": {
+                    "text": "The player catches the thief and takes some coins!",
+                    "items": {
+                        "coins": [
+                            5,
+                            15
+                        ]
+                    }
+                },
+                "lose": {
+                    "text": "The thief got away with some coins!",
+                    "lose_coins": [
+                        5,
+                        15
+                    ]
+                }
             },
             "Fairy Blessing": {
-                "Text": "A fairy offers a mysterious blessing.",
-                "Random": [
-                    {"Text": "Health fully restored!", "Items": {"Health": [999, 999]}},
-                    {"Text": "Stamina fully restored!", "Items": {"Stamina": [999, 999]}},
-                    {"Text": "An attribute permanently increased by 1!", "Items": {"Attribute": [1, 1]}}
+                "text": "A fairy offers a mysterious blessing.",
+                "random": [
+                    {
+                        "text": "Health fully restored!",
+                        "health": 999
+                    },
+                    {
+                        "text": "Stamina fully restored!",
+                        "stamina": 999
+                    },
+                    {
+                        "text": "An attribute permanently increased by 1!",
+                        "attribute": 1
+                    }
                 ]
+            },
+            "Abandoned Quarry": {
+                "text": "The player finds an abandoned quarry.",
+                "items": {
+                    "stone": [
+                        3,
+                        8
+                    ],
+                    "copper": [
+                        1,
+                        4
+                    ]
+                }
+            },
+            "Fairy Ring": {
+                "text": "A ring of mushrooms hums with fairy magic.",
+                "check": "Intelligence",
+                "win": {
+                    "text": "The fairies weave the player a cloak.",
+                    "items": {
+                        "fairy cloak": [
+                            1,
+                            1
+                        ]
+                    },
+                    "once": true
+                },
+                "lose": {
+                    "text": "The fairies tire the player out.",
+                    "stamina": -10
+                }
+            },
+            "Old Druid": {
+                "text": "An old druid asks the player to catch a runaway hare.",
+                "check": "Dexterity",
+                "win": {
+                    "text": "The druid hands over their sickle.",
+                    "items": {
+                        "druid sickle": [
+                            1,
+                            1
+                        ]
+                    },
+                    "once": true
+                },
+                "lose": {
+                    "text": "The hare escapes."
+                }
             }
         },
         "Caverns": {
             "Valuable Crystals": {
-                "Text": "The player finds valuable crystals.",
-                "Items": {"diamond": [1, 2]}
+                "text": "The player finds valuable crystals.",
+                "items": {
+                    "diamond": [
+                        1,
+                        2
+                    ]
+                }
             },
             "Lava Chest": {
-                "Text": "The player discovers a chest surrounded by lava.",
-                "SkillCheck": "Dexterity",
-                "Win": {"Text": "The player grabs the chest without a scratch!",
-                        "Items": {"coins": [40, 80], "gold": [1, 2]}},
-                "Lose": {"Text": "The lava burns the player for 20 damage!", "Items": {"Health": [-20, -20]}}
+                "text": "The player discovers a chest surrounded by lava.",
+                "check": "Dexterity",
+                "win": {
+                    "text": "The player grabs the chest without a scratch!",
+                    "items": {
+                        "coins": [
+                            40,
+                            80
+                        ],
+                        "gold": [
+                            1,
+                            2
+                        ]
+                    }
+                },
+                "lose": {
+                    "text": "The lava burns the player for 20 damage!",
+                    "health": -20
+                }
             },
             "Mushroom Creature": {
-                "Text": "A friendly mushroom creature offers a strange item.",
-                "Random": [
-                    {"Items": {"mysterious potion": [1, 1]}},
-                    {"Text": "The item was cursed! The player loses 10 HP.", "Items": {"Health": [-10, -10]}},
-                    {"Text": "The item crumbles into harmless spores."}
+                "text": "A friendly mushroom creature offers a strange item.",
+                "random": [
+                    {
+                        "items": {
+                            "mysterious potion": [
+                                1,
+                                1
+                            ]
+                        }
+                    },
+                    {
+                        "text": "The item was cursed! The player loses 10 HP.",
+                        "health": -10
+                    },
+                    {
+                        "text": "The item crumbles into harmless spores."
+                    }
                 ]
             },
             "Ancient Treasure Room": {
-                "Text": "The player discovers an ancient treasure room!",
-                "Items": {"coins": [50, 150], "silver": [1, 3], "gold": [1, 2]}
+                "text": "The player discovers an ancient treasure room!",
+                "items": {
+                    "coins": [
+                        50,
+                        150
+                    ],
+                    "silver": [
+                        1,
+                        3
+                    ],
+                    "gold": [
+                        1,
+                        2
+                    ]
+                }
             },
             "Mysterious Artifact": {
-                "Text": "The player finds a mysterious artifact.",
-                "Items": {"mysterious blade": [1, 1]}
+                "text": "The player finds a mysterious artifact.",
+                "items": {
+                    "mysterious blade": [
+                        1,
+                        1
+                    ]
+                }
             },
             "Legendary Treasure": {
-                "Text": "The player discovers a legendary treasure!",
-                "Items": {"coins": [200, 200], "reaper scythe": [1, 1]},
-                "Once": true
+                "text": "The player discovers a legendary treasure!",
+                "items": {
+                    "coins": [
+                        200,
+                        200
+                    ],
+                    "reaper scythe": [
+                        1,
+                        1
+                    ]
+                },
+                "once": true
+            },
+            "Collapsed Shaft": {
+                "text": "Something glints behind a pile of fallen rock.",
+                "check": "Strength",
+                "win": {
+                    "text": "The player digs out an ancient pickaxe!",
+                    "items": {
+                        "ancient pickaxe": [
+                            1,
+                            1
+                        ]
+                    },
+                    "once": true
+                },
+                "lose": {
+                    "text": "Rocks crash down!",
+                    "health": -15
+                }
+            },
+            "Spider Nest": {
+                "text": "A fang-shaped blade hangs in a thick web.",
+                "check": "Dexterity",
+                "win": {
+                    "text": "The player cuts the venom fang loose.",
+                    "items": {
+                        "venom fang": [
+                            1,
+                            1
+                        ]
+                    },
+                    "once": true
+                },
+                "lose": {
+                    "text": "The web shakes. Something is coming!",
+                    "combat": true
+                }
+            },
+            "Crystal Shrine": {
+                "text": "A suit of crystal armour rests on a shrine.",
+                "check": "Intelligence",
+                "win": {
+                    "text": "The player solves the shrine's riddle.",
+                    "items": {
+                        "crystal armour": [
+                            1,
+                            1
+                        ]
+                    },
+                    "once": true
+                },
+                "lose": {
+                    "text": "The shrine's guardians awaken!",
+                    "combat": true
+                }
             }
         },
         "Sift": {
             "White Creature": {
-                "Text": "A mysterious white creature watches the player from the forest.",
-                "Random": [
-                    {"Text": "It leaves a gift behind.", "Items": {"coins": [30, 60]}},
-                    {"Text": "It curses the player! 15 HP lost.", "Items": {"Health": [-15, -15]}},
-                    {"Text": "It vanished into thin air, but left behind a few coins!", "Items": {"coins": [5, 10]}}
+                "text": "A mysterious white creature watches the player from the forest.",
+                "random": [
+                    {
+                        "text": "It leaves a gift behind.",
+                        "items": {
+                            "coins": [
+                                30,
+                                60
+                            ]
+                        }
+                    },
+                    {
+                        "text": "It curses the player! 15 HP lost.",
+                        "health": -15
+                    },
+                    {
+                        "text": "It vanished into thin air, but left behind a few coins!",
+                        "items": {
+                            "coins": [
+                                5,
+                                10
+                            ]
+                        }
+                    }
                 ]
             },
             "Hidden Passage": {
-                "Text": "The ground opens into a hidden underground passage.",
-                "Random": [
-                    {"Text": "The player finds a forgotten stash!", "Items": {"coins": [40, 90], "gold": [1, 1]}},
-                    {"Text": "Dead end. The player loses 5 stamina.", "Items": {"Stamina": [-5, -5]}}
+                "text": "The ground opens into a hidden underground passage.",
+                "random": [
+                    {
+                        "text": "The player finds a forgotten stash!",
+                        "items": {
+                            "coins": [
+                                40,
+                                90
+                            ],
+                            "gold": [
+                                1,
+                                1
+                            ]
+                        }
+                    },
+                    {
+                        "text": "Dead end. The player loses 5 stamina.",
+                        "stamina": -5
+                    }
                 ]
             },
             "Hollow Tree": {
-                "Text": "A hollow tree contains a hidden treasure.",
-                "Items": {"coins": [15, 40], "silver": [1, 1]}
+                "text": "A hollow tree contains a hidden treasure.",
+                "items": {
+                    "coins": [
+                        15,
+                        40
+                    ],
+                    "silver": [
+                        1,
+                        1
+                    ]
+                }
             },
             "Ruined Settlement": {
-                "Text": "The player discovers a ruined settlement.",
-                "Random": [
-                    {"Text": "The player scavenges supplies.", "Items": {"coins": [10, 30], "iron": [1, 3]}},
-                    {"Text": "A lone survivor gives the player a gift.", "Items": {"health potion": [1, 1]}}
+                "text": "The player discovers a ruined settlement.",
+                "random": [
+                    {
+                        "text": "The player scavenges supplies.",
+                        "items": {
+                            "coins": [
+                                10,
+                                30
+                            ],
+                            "iron": [
+                                1,
+                                3
+                            ]
+                        }
+                    },
+                    {
+                        "text": "A lone survivor gives the player a gift.",
+                        "items": {
+                            "health potion": [
+                                1,
+                                1
+                            ]
+                        }
+                    }
                 ]
             },
             "Mysterious Crystal": {
-                "Text": "A mysterious crystal pulses with light.",
-                "Random": [
-                    {"Text": "The crystal grants power! An attribute increased by 1.", "Attribute": [1, 1]},
-                    {"Text": "The crystal drains the player! An attribute decreased by 1.", "Attribute": [-1, -1]}
+                "text": "A mysterious crystal pulses with light.",
+                "random": [
+                    {
+                        "text": "The crystal grants power! An attribute increased by 1.",
+                        "attribute": 1
+                    },
+                    {
+                        "text": "The crystal drains the player! An attribute decreased by 1.",
+                        "attribute": -1
+                    }
                 ]
             },
             "Closing Trees": {
-                "Text": "The trees begin closing around the player!",
-                "SkillCheck": "Dexterity",
-                "Win": {"Text": "The player slips through the gap just in time."},
-                "Lose": {"Text": "The player fights free, losing 10 stamina and 5 HP.", "Items": {"Stamina": [-10, -10], "Health": [-5, -5]}}
+                "text": "The trees begin closing around the player!",
+                "check": "Dexterity",
+                "win": {
+                    "text": "The player slips through the gap just in time."
+                },
+                "lose": {
+                    "text": "The player fights free, losing 10 stamina and 5 HP.",
+                    "stamina": -10,
+                    "health": -5
+                }
+            },
+            "Sunken Forge": {
+                "text": "A blade still glows in an ancient forge.",
+                "check": "Strength",
+                "win": {
+                    "text": "The player draws the sunforged greatsword!",
+                    "items": {
+                        "sunforged greatsword": [
+                            1,
+                            1
+                        ]
+                    },
+                    "once": true
+                },
+                "lose": {
+                    "text": "The heat burns the player!",
+                    "health": -25
+                }
+            },
+            "Storm Altar": {
+                "text": "Lightning circles a staff on an altar.",
+                "check": "Intelligence",
+                "win": {
+                    "text": "The player masters the storm!",
+                    "items": {
+                        "stormcaller staff": [
+                            1,
+                            1
+                        ]
+                    },
+                    "once": true
+                },
+                "lose": {
+                    "text": "Lightning strikes the player!",
+                    "health": -25
+                }
+            },
+            "Archer's Grave": {
+                "text": "A bow rests on a forgotten grave.",
+                "check": "Dexterity",
+                "win": {
+                    "text": "The player takes the bow without a sound.",
+                    "items": {
+                        "whisperwind bow": [
+                            1,
+                            1
+                        ]
+                    },
+                    "once": true
+                },
+                "lose": {
+                    "text": "The dead do not approve!",
+                    "combat": true
+                }
+            },
+            "Warden's Vault": {
+                "text": "A heavy vault door stands ajar.",
+                "check": "Strength",
+                "win": {
+                    "text": "The player forces the vault open!",
+                    "items": {
+                        "warden plate": [
+                            1,
+                            1
+                        ]
+                    },
+                    "once": true
+                },
+                "lose": {
+                    "text": "The vault's keepers attack!",
+                    "combat": true
+                }
             }
         }
     },
     "ItemData": {
         "coins": {
             "Name": "coins",
-            "Price": 1
+            "Price": 1,
+            "Type": "Item"
         },
         "coal": {
             "Name": "coal",
-            "Price": 2
+            "Price": 2,
+            "Type": "Item"
+        },
+        "stone": {
+            "Name": "stone",
+            "Price": 2,
+            "Type": "Item"
+        },
+        "copper": {
+            "Name": "copper",
+            "Price": 3,
+            "Type": "Item"
         },
         "iron": {
             "Name": "iron",
-            "Price": 4
+            "Price": 4,
+            "Type": "Item"
         },
         "silver": {
             "Name": "silver",
-            "Price": 6
+            "Price": 6,
+            "Type": "Item"
         },
         "gold": {
             "Name": "gold",
-            "Price": 10
+            "Price": 10,
+            "Type": "Item"
         },
         "diamond": {
             "Name": "diamond",
-            "Price": 20
+            "Price": 20,
+            "Type": "Item"
         },
         "wood": {
             "Name": "wood",
-            "Price": 2
+            "Price": 2,
+            "Type": "Item"
         },
         "berries": {
             "Name": "berries",
-            "Price": 2
+            "Price": 2,
+            "Type": "Item"
         },
         "fruit": {
             "Name": "fruit",
-            "Price": 3
+            "Price": 3,
+            "Type": "Item"
         },
         "mysterious potion": {
             "Name": "mysterious potion",
-            "Price": 10
+            "Price": 10,
+            "Type": "Item"
         },
         "mysterious blade": {
             "Name": "mysterious blade",
-            "Price": 100
+            "Price": 100,
+            "Type": "Item"
         },
         "leather": {
             "Name": "leather",
-            "Price": 3
+            "Price": 3,
+            "Type": "Item"
         },
         "health potion": {
             "Name": "health potion",
-            "Price": 15
+            "Price": 15,
+            "Type": "Item"
         },
         "stamina potion": {
             "Name": "stamina potion",
-            "Price": 15
+            "Price": 15,
+            "Type": "Item"
         },
         "strength potion": {
             "Name": "strength potion",
-            "Price": 25
+            "Price": 25,
+            "Type": "Item"
         },
         "defence potion": {
             "Name": "defence potion",
-            "Price": 25
+            "Price": 25,
+            "Type": "Item"
         },
-        "dagger": {
-            "Name": "dagger",
-            "Price": 8,
+        "test sword": {
+            "Name": "test sword",
+            "Price": 1,
             "Type": "Weapon",
-            "DamageIncrease": 1.5,
+            "DamageScaling": {
+                "Strength": 1,
+                "Intelligence": 2,
+                "Dexterity": 3
+            }
+        },
+        "wood sword": {
+            "Name": "wood sword",
+            "Price": 7,
+            "Type": "Weapon",
+            "DamageScaling": {
+                "Strength": 1.2,
+                "Intelligence": 1,
+                "Dexterity": 1.08
+            },
+            "Recipe": {
+                "wood": 3
+            }
+        },
+        "stone sword": {
+            "Name": "stone sword",
+            "Price": 7,
+            "Type": "Weapon",
+            "DamageScaling": {
+                "Strength": 1.45,
+                "Intelligence": 1,
+                "Dexterity": 1.18
+            },
+            "Recipe": {
+                "wood": 1,
+                "stone": 2
+            }
+        },
+        "copper sword": {
+            "Name": "copper sword",
+            "Price": 9,
+            "Type": "Weapon",
+            "DamageScaling": {
+                "Strength": 1.75,
+                "Intelligence": 1,
+                "Dexterity": 1.3
+            },
+            "Recipe": {
+                "wood": 1,
+                "copper": 2
+            }
+        },
+        "iron sword": {
+            "Name": "iron sword",
+            "Price": 12,
+            "Type": "Weapon",
+            "DamageScaling": {
+                "Strength": 2.1,
+                "Intelligence": 1,
+                "Dexterity": 1.44
+            },
+            "Recipe": {
+                "wood": 1,
+                "iron": 2
+            }
+        },
+        "gold sword": {
+            "Name": "gold sword",
+            "Price": 26,
+            "Type": "Weapon",
+            "DamageScaling": {
+                "Strength": 2.55,
+                "Intelligence": 1,
+                "Dexterity": 1.62
+            },
+            "Recipe": {
+                "wood": 1,
+                "gold": 2
+            }
+        },
+        "diamond sword": {
+            "Name": "diamond sword",
+            "Price": 50,
+            "Type": "Weapon",
+            "DamageScaling": {
+                "Strength": 3.1,
+                "Intelligence": 1,
+                "Dexterity": 1.84
+            },
+            "Recipe": {
+                "wood": 1,
+                "diamond": 2
+            }
+        },
+        "wood dagger": {
+            "Name": "wood dagger",
+            "Price": 4,
+            "Type": "Weapon",
+            "DamageScaling": {
+                "Strength": 1.08,
+                "Intelligence": 1,
+                "Dexterity": 1.2
+            },
+            "Recipe": {
+                "wood": 2
+            }
+        },
+        "stone dagger": {
+            "Name": "stone dagger",
+            "Price": 4,
+            "Type": "Weapon",
+            "DamageScaling": {
+                "Strength": 1.18,
+                "Intelligence": 1,
+                "Dexterity": 1.45
+            },
+            "Recipe": {
+                "wood": 1,
+                "stone": 1
+            }
+        },
+        "copper dagger": {
+            "Name": "copper dagger",
+            "Price": 6,
+            "Type": "Weapon",
+            "DamageScaling": {
+                "Strength": 1.3,
+                "Intelligence": 1,
+                "Dexterity": 1.75
+            },
+            "Recipe": {
+                "wood": 1,
+                "copper": 1
+            }
+        },
+        "iron dagger": {
+            "Name": "iron dagger",
+            "Price": 7,
+            "Type": "Weapon",
+            "DamageScaling": {
+                "Strength": 1.44,
+                "Intelligence": 1,
+                "Dexterity": 2.1
+            },
             "Recipe": {
                 "wood": 1,
                 "iron": 1
             }
         },
-        "sword": {
-            "Name": "sword",
-            "Price": 5,
+        "gold dagger": {
+            "Name": "gold dagger",
+            "Price": 14,
             "Type": "Weapon",
-            "DamageIncrease": 2,
+            "DamageScaling": {
+                "Strength": 1.62,
+                "Intelligence": 1,
+                "Dexterity": 2.55
+            },
             "Recipe": {
                 "wood": 1,
+                "gold": 1
+            }
+        },
+        "diamond dagger": {
+            "Name": "diamond dagger",
+            "Price": 26,
+            "Type": "Weapon",
+            "DamageScaling": {
+                "Strength": 1.84,
+                "Intelligence": 1,
+                "Dexterity": 3.1
+            },
+            "Recipe": {
+                "wood": 1,
+                "diamond": 1
+            }
+        },
+        "wood axe": {
+            "Name": "wood axe",
+            "Price": 12,
+            "Type": "Weapon",
+            "DamageScaling": {
+                "Strength": 1.23,
+                "Intelligence": 1,
+                "Dexterity": 1
+            },
+            "Recipe": {
+                "wood": 5
+            }
+        },
+        "stone axe": {
+            "Name": "stone axe",
+            "Price": 12,
+            "Type": "Weapon",
+            "DamageScaling": {
+                "Strength": 1.52,
+                "Intelligence": 1,
+                "Dexterity": 1
+            },
+            "Recipe": {
+                "wood": 2,
+                "stone": 3
+            }
+        },
+        "copper axe": {
+            "Name": "copper axe",
+            "Price": 15,
+            "Type": "Weapon",
+            "DamageScaling": {
+                "Strength": 1.86,
+                "Intelligence": 1,
+                "Dexterity": 1
+            },
+            "Recipe": {
+                "wood": 2,
+                "copper": 3
+            }
+        },
+        "iron axe": {
+            "Name": "iron axe",
+            "Price": 19,
+            "Type": "Weapon",
+            "DamageScaling": {
+                "Strength": 2.26,
+                "Intelligence": 1,
+                "Dexterity": 1
+            },
+            "Recipe": {
+                "wood": 2,
+                "iron": 3
+            }
+        },
+        "gold axe": {
+            "Name": "gold axe",
+            "Price": 40,
+            "Type": "Weapon",
+            "DamageScaling": {
+                "Strength": 2.78,
+                "Intelligence": 1,
+                "Dexterity": 1
+            },
+            "Recipe": {
+                "wood": 2,
+                "gold": 3
+            }
+        },
+        "diamond axe": {
+            "Name": "diamond axe",
+            "Price": 76,
+            "Type": "Weapon",
+            "DamageScaling": {
+                "Strength": 3.42,
+                "Intelligence": 1,
+                "Dexterity": 1
+            },
+            "Recipe": {
+                "wood": 2,
+                "diamond": 3
+            }
+        },
+        "wood bow": {
+            "Name": "wood bow",
+            "Price": 9,
+            "Type": "Weapon",
+            "DamageScaling": {
+                "Strength": 1,
+                "Intelligence": 1,
+                "Dexterity": 1.23
+            },
+            "Recipe": {
+                "wood": 4
+            }
+        },
+        "stone bow": {
+            "Name": "stone bow",
+            "Price": 9,
+            "Type": "Weapon",
+            "DamageScaling": {
+                "Strength": 1,
+                "Intelligence": 1,
+                "Dexterity": 1.52
+            },
+            "Recipe": {
+                "wood": 3,
+                "stone": 1
+            }
+        },
+        "copper bow": {
+            "Name": "copper bow",
+            "Price": 10,
+            "Type": "Weapon",
+            "DamageScaling": {
+                "Strength": 1,
+                "Intelligence": 1,
+                "Dexterity": 1.86
+            },
+            "Recipe": {
+                "wood": 3,
+                "copper": 1
+            }
+        },
+        "iron bow": {
+            "Name": "iron bow",
+            "Price": 12,
+            "Type": "Weapon",
+            "DamageScaling": {
+                "Strength": 1,
+                "Intelligence": 1,
+                "Dexterity": 2.26
+            },
+            "Recipe": {
+                "wood": 3,
+                "iron": 1
+            }
+        },
+        "gold bow": {
+            "Name": "gold bow",
+            "Price": 19,
+            "Type": "Weapon",
+            "DamageScaling": {
+                "Strength": 1,
+                "Intelligence": 1,
+                "Dexterity": 2.78
+            },
+            "Recipe": {
+                "wood": 3,
+                "gold": 1
+            }
+        },
+        "diamond bow": {
+            "Name": "diamond bow",
+            "Price": 31,
+            "Type": "Weapon",
+            "DamageScaling": {
+                "Strength": 1,
+                "Intelligence": 1,
+                "Dexterity": 3.42
+            },
+            "Recipe": {
+                "wood": 3,
+                "diamond": 1
+            }
+        },
+        "wood staff": {
+            "Name": "wood staff",
+            "Price": 9,
+            "Type": "Weapon",
+            "DamageScaling": {
+                "Strength": 1,
+                "Intelligence": 1.23,
+                "Dexterity": 1
+            },
+            "Recipe": {
+                "wood": 4
+            }
+        },
+        "stone staff": {
+            "Name": "stone staff",
+            "Price": 9,
+            "Type": "Weapon",
+            "DamageScaling": {
+                "Strength": 1,
+                "Intelligence": 1.52,
+                "Dexterity": 1
+            },
+            "Recipe": {
+                "wood": 2,
+                "stone": 2
+            }
+        },
+        "copper staff": {
+            "Name": "copper staff",
+            "Price": 12,
+            "Type": "Weapon",
+            "DamageScaling": {
+                "Strength": 1,
+                "Intelligence": 1.86,
+                "Dexterity": 1
+            },
+            "Recipe": {
+                "wood": 2,
+                "copper": 2
+            }
+        },
+        "iron staff": {
+            "Name": "iron staff",
+            "Price": 14,
+            "Type": "Weapon",
+            "DamageScaling": {
+                "Strength": 1,
+                "Intelligence": 2.26,
+                "Dexterity": 1
+            },
+            "Recipe": {
+                "wood": 2,
                 "iron": 2
+            }
+        },
+        "gold staff": {
+            "Name": "gold staff",
+            "Price": 28,
+            "Type": "Weapon",
+            "DamageScaling": {
+                "Strength": 1,
+                "Intelligence": 2.78,
+                "Dexterity": 1
+            },
+            "Recipe": {
+                "wood": 2,
+                "gold": 2
+            }
+        },
+        "diamond staff": {
+            "Name": "diamond staff",
+            "Price": 52,
+            "Type": "Weapon",
+            "DamageScaling": {
+                "Strength": 1,
+                "Intelligence": 3.42,
+                "Dexterity": 1
+            },
+            "Recipe": {
+                "wood": 2,
+                "diamond": 2
             }
         },
         "enchanted blade": {
             "Name": "enchanted blade",
             "Price": 100,
             "Type": "Weapon",
-            "DamageIncrease": 2.5,
+            "DamageScaling": {
+                "Strength": 2.2,
+                "Intelligence": 2.6,
+                "Dexterity": 1.4
+            },
             "Recipe": {
                 "iron": 4,
                 "mysterious potion": 1
@@ -208,73 +1002,164 @@
         },
         "battle axe": {
             "Name": "battle axe",
-            "Price": 150,
+            "Price": 160,
             "Type": "Weapon",
-            "DamageIncrease": 3,
+            "DamageScaling": {
+                "Strength": 3,
+                "Intelligence": 1,
+                "Dexterity": 1
+            },
             "Recipe": {
                 "wood": 2,
                 "iron": 6,
-                "coal": 2
+                "coal": 2,
+                "silver": 4,
+                "gold": 2
             }
         },
         "reaper scythe": {
             "Name": "reaper scythe",
-            "Price": 300,
+            "Price": 260,
             "Type": "Weapon",
-            "DamageIncrease": 3.5,
+            "DamageScaling": {
+                "Strength": 2.8,
+                "Intelligence": 3,
+                "Dexterity": 2
+            },
             "Recipe": {
                 "iron": 6,
-                "silver": 2,
-                "mysterious potion": 1
+                "silver": 6,
+                "gold": 4,
+                "mysterious potion": 2
             }
         },
         "mystic staff": {
             "Name": "mystic staff",
-            "Price": 400,
+            "Price": 280,
             "Type": "Weapon",
-            "DamageIncrease": 4.5,
+            "DamageScaling": {
+                "Strength": 1,
+                "Intelligence": 3.2,
+                "Dexterity": 1
+            },
             "Recipe": {
                 "wood": 3,
-                "gold": 2,
+                "gold": 8,
+                "diamond": 3,
                 "mysterious potion": 2
             }
         },
         "linked sword": {
             "Name": "linked sword",
-            "Price": 500,
+            "Price": 350,
             "Type": "Weapon",
-            "DamageIncrease": 5,
+            "DamageScaling": {
+                "Strength": 3.3,
+                "Intelligence": 2.2,
+                "Dexterity": 2.6
+            },
             "Recipe": {
                 "iron": 8,
-                "gold": 3,
-                "diamond": 1
+                "gold": 6,
+                "diamond": 5
+            }
+        },
+        "venom fang": {
+            "Name": "venom fang",
+            "Price": 150,
+            "Type": "Weapon",
+            "DamageScaling": {
+                "Strength": 1.8,
+                "Intelligence": 1,
+                "Dexterity": 2.9
+            }
+        },
+        "sunforged greatsword": {
+            "Name": "sunforged greatsword",
+            "Price": 350,
+            "Type": "Weapon",
+            "DamageScaling": {
+                "Strength": 4,
+                "Intelligence": 1.5,
+                "Dexterity": 1.5
+            }
+        },
+        "stormcaller staff": {
+            "Name": "stormcaller staff",
+            "Price": 350,
+            "Type": "Weapon",
+            "DamageScaling": {
+                "Strength": 1,
+                "Intelligence": 4,
+                "Dexterity": 1
+            }
+        },
+        "whisperwind bow": {
+            "Name": "whisperwind bow",
+            "Price": 350,
+            "Type": "Weapon",
+            "DamageScaling": {
+                "Strength": 1.5,
+                "Intelligence": 1.5,
+                "Dexterity": 4
             }
         },
         "leather armour": {
             "Name": "leather armour",
-            "Price": 15,
+            "Price": 14,
             "Type": "Armour",
-            "DamageNegation": 1,
+            "DamageNegation": 1.15,
             "Recipe": {
                 "leather": 4
             }
         },
+        "copper armour": {
+            "Name": "copper armour",
+            "Price": 28,
+            "Type": "Armour",
+            "DamageNegation": 1.3,
+            "Recipe": {
+                "copper": 6,
+                "leather": 2
+            }
+        },
         "chestplate": {
             "Name": "chestplate",
-            "Price": 30,
+            "Price": 32,
             "Type": "Armour",
-            "DamageNegation": 2,
+            "DamageNegation": 1.45,
             "Recipe": {
-                "iron": 4
+                "iron": 6,
+                "leather": 2
             }
         },
         "iron armour": {
             "Name": "iron armour",
-            "Price": 100,
+            "Price": 45,
             "Type": "Armour",
-            "DamageNegation": 2.5,
+            "DamageNegation": 1.65,
             "Recipe": {
                 "iron": 8,
+                "leather": 2
+            }
+        },
+        "gold armour": {
+            "Name": "gold armour",
+            "Price": 103,
+            "Type": "Armour",
+            "DamageNegation": 2,
+            "Recipe": {
+                "gold": 8,
+                "leather": 2
+            }
+        },
+        "diamond armour": {
+            "Name": "diamond armour",
+            "Price": 151,
+            "Type": "Armour",
+            "DamageNegation": 2.4,
+            "Recipe": {
+                "diamond": 6,
                 "leather": 2
             }
         },
@@ -282,44 +1167,200 @@
             "Name": "void chestplate",
             "Price": 250,
             "Type": "Armour",
-            "DamageNegation": 3,
+            "DamageNegation": 2.6,
             "Recipe": {
-                "gold": 4,
-                "diamond": 1
+                "gold": 6,
+                "diamond": 4
             }
         },
         "dragon scale armour": {
             "Name": "dragon scale armour",
-            "Price": 400,
+            "Price": 350,
             "Type": "Armour",
-            "DamageNegation": 4,
+            "DamageNegation": 2.9,
             "Recipe": {
-                "diamond": 3,
-                "gold": 5,
+                "diamond": 6,
+                "gold": 8,
                 "leather": 4
             }
+        },
+        "fairy cloak": {
+            "Name": "fairy cloak",
+            "Price": 80,
+            "Type": "Armour",
+            "DamageNegation": 1.7
+        },
+        "crystal armour": {
+            "Name": "crystal armour",
+            "Price": 200,
+            "Type": "Armour",
+            "DamageNegation": 2.5
+        },
+        "warden plate": {
+            "Name": "warden plate",
+            "Price": 400,
+            "Type": "Armour",
+            "DamageNegation": 3.2
+        },
+        "wood pickaxe": {
+            "Name": "wood pickaxe",
+            "Price": 12,
+            "Type": "Tool",
+            "MineSpeedIncrease": 1.1,
+            "Recipe": {
+                "wood": 5
+            }
+        },
+        "stone pickaxe": {
+            "Name": "stone pickaxe",
+            "Price": 12,
+            "Type": "Tool",
+            "MineSpeedIncrease": 1.25,
+            "Recipe": {
+                "wood": 2,
+                "stone": 3
+            }
+        },
+        "copper pickaxe": {
+            "Name": "copper pickaxe",
+            "Price": 15,
+            "Type": "Tool",
+            "MineSpeedIncrease": 1.4,
+            "Recipe": {
+                "wood": 2,
+                "copper": 3
+            }
+        },
+        "iron pickaxe": {
+            "Name": "iron pickaxe",
+            "Price": 19,
+            "Type": "Tool",
+            "MineSpeedIncrease": 1.6,
+            "Recipe": {
+                "wood": 2,
+                "iron": 3
+            }
+        },
+        "gold pickaxe": {
+            "Name": "gold pickaxe",
+            "Price": 40,
+            "Type": "Tool",
+            "MineSpeedIncrease": 1.85,
+            "Recipe": {
+                "wood": 2,
+                "gold": 3
+            }
+        },
+        "diamond pickaxe": {
+            "Name": "diamond pickaxe",
+            "Price": 76,
+            "Type": "Tool",
+            "MineSpeedIncrease": 2.1,
+            "Recipe": {
+                "wood": 2,
+                "diamond": 3
+            }
+        },
+        "wood sickle": {
+            "Name": "wood sickle",
+            "Price": 9,
+            "Type": "Tool",
+            "GatherSpeedIncrease": 1.1,
+            "Recipe": {
+                "wood": 4
+            }
+        },
+        "stone sickle": {
+            "Name": "stone sickle",
+            "Price": 9,
+            "Type": "Tool",
+            "GatherSpeedIncrease": 1.25,
+            "Recipe": {
+                "wood": 2,
+                "stone": 2
+            }
+        },
+        "copper sickle": {
+            "Name": "copper sickle",
+            "Price": 12,
+            "Type": "Tool",
+            "GatherSpeedIncrease": 1.4,
+            "Recipe": {
+                "wood": 2,
+                "copper": 2
+            }
+        },
+        "iron sickle": {
+            "Name": "iron sickle",
+            "Price": 14,
+            "Type": "Tool",
+            "GatherSpeedIncrease": 1.6,
+            "Recipe": {
+                "wood": 2,
+                "iron": 2
+            }
+        },
+        "gold sickle": {
+            "Name": "gold sickle",
+            "Price": 28,
+            "Type": "Tool",
+            "GatherSpeedIncrease": 1.85,
+            "Recipe": {
+                "wood": 2,
+                "gold": 2
+            }
+        },
+        "diamond sickle": {
+            "Name": "diamond sickle",
+            "Price": 52,
+            "Type": "Tool",
+            "GatherSpeedIncrease": 2.1,
+            "Recipe": {
+                "wood": 2,
+                "diamond": 2
+            }
+        },
+        "ancient pickaxe": {
+            "Name": "ancient pickaxe",
+            "Price": 200,
+            "Type": "Tool",
+            "MineSpeedIncrease": 2.5
+        },
+        "druid sickle": {
+            "Name": "druid sickle",
+            "Price": 90,
+            "Type": "Tool",
+            "GatherSpeedIncrease": 1.8
         }
     },
     "LootData": {
         "Mine": {
+            "stone": {
+                "Spawn Chance": 90,
+                "Max Spawn Amount": 5
+            },
             "coal": {
-                "Spawn Chance": 100,
+                "Spawn Chance": 70,
+                "Max Spawn Amount": 4
+            },
+            "copper": {
+                "Spawn Chance": 60,
                 "Max Spawn Amount": 4
             },
             "iron": {
-                "Spawn Chance": 50,
+                "Spawn Chance": 45,
                 "Max Spawn Amount": 4
             },
             "silver": {
-                "Spawn Chance": 33,
-                "Max Spawn Amount": 3
-            },
-            "gold": {
                 "Spawn Chance": 25,
                 "Max Spawn Amount": 3
             },
+            "gold": {
+                "Spawn Chance": 18,
+                "Max Spawn Amount": 3
+            },
             "diamond": {
-                "Spawn Chance": 5,
+                "Spawn Chance": 7,
                 "Max Spawn Amount": 2
             },
             "health potion": {
@@ -391,26 +1432,75 @@
         "stamina potion",
         "strength potion",
         "defence potion",
-        "dagger",
-        "sword",
+        "wood",
+        "stone",
+        "copper",
+        "coal",
+        "iron",
+        "leather",
+        "wood sword",
+        "stone sword",
+        "copper sword",
+        "iron sword",
+        "gold sword",
+        "diamond sword",
+        "wood dagger",
+        "stone dagger",
+        "copper dagger",
+        "iron dagger",
+        "gold dagger",
+        "diamond dagger",
+        "wood axe",
+        "stone axe",
+        "copper axe",
+        "iron axe",
+        "gold axe",
+        "diamond axe",
+        "wood bow",
+        "stone bow",
+        "copper bow",
+        "iron bow",
+        "gold bow",
+        "diamond bow",
+        "wood staff",
+        "stone staff",
+        "copper staff",
+        "iron staff",
+        "gold staff",
+        "diamond staff",
         "enchanted blade",
         "battle axe",
         "reaper scythe",
         "mystic staff",
         "linked sword",
         "leather armour",
+        "copper armour",
         "chestplate",
         "iron armour",
+        "gold armour",
+        "diamond armour",
         "void chestplate",
-        "dragon scale armour"
+        "dragon scale armour",
+        "wood pickaxe",
+        "stone pickaxe",
+        "copper pickaxe",
+        "iron pickaxe",
+        "gold pickaxe",
+        "diamond pickaxe",
+        "wood sickle",
+        "stone sickle",
+        "copper sickle",
+        "iron sickle",
+        "gold sickle",
+        "diamond sickle"
     ],
     "ClassData": {
         "barbarian": {
             "Health": 140,
             "Stamina": 120,
-            "Strength": 18,
-            "Dexterity": 12,
-            "Intelligence": 6,
+            "Strength": 20,
+            "Dexterity": 13,
+            "Intelligence": 7,
             "Skills": {
                 "Attacks": [
                     "melee"
@@ -426,9 +1516,9 @@
         "bard": {
             "Health": 100,
             "Stamina": 100,
-            "Strength": 8,
+            "Strength": 9,
             "Dexterity": 14,
-            "Intelligence": 16,
+            "Intelligence": 17,
             "Skills": {
                 "Attacks": [
                     "ranged",
@@ -445,9 +1535,9 @@
         "cleric": {
             "Health": 110,
             "Stamina": 110,
-            "Strength": 12,
+            "Strength": 13,
             "Dexterity": 10,
-            "Intelligence": 16,
+            "Intelligence": 17,
             "Skills": {
                 "Attacks": [
                     "melee",
@@ -464,9 +1554,9 @@
         "druid": {
             "Health": 100,
             "Stamina": 110,
-            "Strength": 8,
+            "Strength": 9,
             "Dexterity": 12,
-            "Intelligence": 18,
+            "Intelligence": 19,
             "Skills": {
                 "Attacks": [
                     "spell"
@@ -503,8 +1593,8 @@
         "monk": {
             "Health": 110,
             "Stamina": 140,
-            "Strength": 14,
-            "Dexterity": 18,
+            "Strength": 13,
+            "Dexterity": 17,
             "Intelligence": 10,
             "Skills": {
                 "Attacks": [
@@ -541,9 +1631,9 @@
         "ranger": {
             "Health": 110,
             "Stamina": 120,
-            "Strength": 14,
+            "Strength": 13,
             "Dexterity": 18,
-            "Intelligence": 10,
+            "Intelligence": 9,
             "Skills": {
                 "Attacks": [
                     "melee",
@@ -560,9 +1650,9 @@
         "rogue": {
             "Health": 100,
             "Stamina": 120,
-            "Strength": 8,
+            "Strength": 9,
             "Dexterity": 18,
-            "Intelligence": 14,
+            "Intelligence": 13,
             "Skills": {
                 "Attacks": [
                     "melee",
@@ -577,11 +1667,11 @@
             }
         },
         "sorcerer": {
-            "Health": 90,
+            "Health": 100,
             "Stamina": 100,
-            "Strength": 6,
+            "Strength": 8,
             "Dexterity": 12,
-            "Intelligence": 18,
+            "Intelligence": 20,
             "Skills": {
                 "Attacks": [
                     "spell"
@@ -597,9 +1687,9 @@
         "warlock": {
             "Health": 100,
             "Stamina": 110,
-            "Strength": 6,
+            "Strength": 9,
             "Dexterity": 12,
-            "Intelligence": 18,
+            "Intelligence": 19,
             "Skills": {
                 "Attacks": [
                     "spell"
@@ -613,11 +1703,11 @@
             }
         },
         "wizard": {
-            "Health": 90,
+            "Health": 100,
             "Stamina": 100,
-            "Strength": 6,
-            "Dexterity": 10,
-            "Intelligence": 18,
+            "Strength": 8,
+            "Dexterity": 11,
+            "Intelligence": 21,
             "Skills": {
                 "Attacks": [
                     "spell"
@@ -663,7 +1753,7 @@
                 },
                 "bandit": {
                     "Health": 40,
-                    "Damage": 15,
+                    "Damage": 13,
                     "Experience": 20,
                     "Effect": {
                         "Type": "Bleed",
@@ -672,7 +1762,7 @@
                 },
                 "orc": {
                     "Health": 80,
-                    "Damage": 20,
+                    "Damage": 16,
                     "Experience": 50,
                     "Effect": {
                         "Type": "Bleed",
@@ -718,8 +1808,8 @@
             },
             "Bosses": {
                 "minotaur": {
-                    "Health": 100,
-                    "Damage": 40,
+                    "Health": 140,
+                    "Damage": 22,
                     "Experience": 100,
                     "Effect": {
                         "Type": "Bleed",
@@ -727,8 +1817,8 @@
                     }
                 },
                 "orc warlord": {
-                    "Health": 150,
-                    "Damage": 45,
+                    "Health": 170,
+                    "Damage": 24,
                     "Experience": 150,
                     "Effect": {
                         "Type": "Burn",
@@ -736,8 +1826,8 @@
                     }
                 },
                 "bandit chief": {
-                    "Health": 130,
-                    "Damage": 42,
+                    "Health": 150,
+                    "Damage": 22,
                     "Experience": 130,
                     "Effect": {
                         "Type": "Bleed",
@@ -745,8 +1835,8 @@
                     }
                 },
                 "giant spider": {
-                    "Health": 140,
-                    "Damage": 40,
+                    "Health": 160,
+                    "Damage": 20,
                     "Experience": 140,
                     "Effect": {
                         "Type": "Poison",
@@ -814,8 +1904,8 @@
             },
             "Bosses": {
                 "cave troll": {
-                    "Health": 350,
-                    "Damage": 75,
+                    "Health": 320,
+                    "Damage": 42,
                     "Experience": 350,
                     "Effect": {
                         "Type": "Poison",
@@ -823,8 +1913,8 @@
                     }
                 },
                 "golem king": {
-                    "Health": 400,
-                    "Damage": 65,
+                    "Health": 340,
+                    "Damage": 38,
                     "Experience": 400,
                     "Effect": {
                         "Type": "Burn",
@@ -832,8 +1922,8 @@
                     }
                 },
                 "crystal guardian": {
-                    "Health": 450,
-                    "Damage": 60,
+                    "Health": 360,
+                    "Damage": 36,
                     "Experience": 450,
                     "Effect": {
                         "Type": "Frostbite",
@@ -841,8 +1931,8 @@
                     }
                 },
                 "lich": {
-                    "Health": 280,
-                    "Damage": 55,
+                    "Health": 270,
+                    "Damage": 34,
                     "Experience": 280,
                     "Effect": {
                         "Type": "Curse",
@@ -854,8 +1944,8 @@
         "Sift": {
             "Monsters": {
                 "castle guard": {
-                    "Health": 100,
-                    "Damage": 30,
+                    "Health": 160,
+                    "Damage": 36,
                     "Experience": 60,
                     "Effect": {
                         "Type": "Bleed",
@@ -863,8 +1953,8 @@
                     }
                 },
                 "royal archer": {
-                    "Health": 130,
-                    "Damage": 35,
+                    "Health": 150,
+                    "Damage": 42,
                     "Experience": 55,
                     "Effect": {
                         "Type": "Poison",
@@ -873,7 +1963,7 @@
                 },
                 "court mage": {
                     "Health": 140,
-                    "Damage": 40,
+                    "Damage": 46,
                     "Experience": 60,
                     "Effect": {
                         "Type": "Burn",
@@ -881,8 +1971,8 @@
                     }
                 },
                 "royal knight": {
-                    "Health": 180,
-                    "Damage": 38,
+                    "Health": 220,
+                    "Damage": 40,
                     "Experience": 65,
                     "Effect": {
                         "Type": "Bleed",
@@ -892,8 +1982,8 @@
             },
             "Bosses": {
                 "mini warden": {
-                    "Health": 150,
-                    "Damage": 35,
+                    "Health": 420,
+                    "Damage": 50,
                     "Experience": 120,
                     "Effect": {
                         "Type": "Curse",
@@ -901,8 +1991,8 @@
                     }
                 },
                 "king": {
-                    "Health": 300,
-                    "Damage": 70,
+                    "Health": 550,
+                    "Damage": 60,
                     "Experience": 300,
                     "Effect": {
                         "Type": "Curse",
@@ -910,8 +2000,8 @@
                     }
                 },
                 "warden": {
-                    "Health": 320,
-                    "Damage": 65,
+                    "Health": 600,
+                    "Damage": 58,
                     "Experience": 320,
                     "Effect": {
                         "Type": "Frostbite",
@@ -919,8 +2009,8 @@
                     }
                 },
                 "arch duke": {
-                    "Health": 500,
-                    "Damage": 75,
+                    "Health": 700,
+                    "Damage": 64,
                     "Experience": 650,
                     "Effect": {
                         "Type": "Curse",
@@ -928,8 +2018,8 @@
                     }
                 },
                 "dragon": {
-                    "Health": 450,
-                    "Damage": 80,
+                    "Health": 650,
+                    "Damage": 68,
                     "Experience": 550,
                     "Effect": {
                         "Type": "Burn",
@@ -938,7 +2028,7 @@
                 },
                 "good luck🐷": {
                     "Health": 900,
-                    "Damage": 130,
+                    "Damage": 90,
                     "Experience": 1200,
                     "Effect": {
                         "Type": "Burn",
@@ -951,8 +2041,8 @@
     "EffectData": {
         "Bleed": 5,
         "Poison": 3,
-        "Fire": 8,
-        "Frost": 4,
+        "Burn": 8,
+        "Frostbite": 4,
         "Curse": 6
     },
     "NPCData": {
@@ -982,7 +2072,7 @@
                     "Description": "Collect 5 iron.",
                     "Response": "Good solid iron. Take this sword.",
                     "Reward": {
-                        "Item": "sword",
+                        "Item": "iron sword",
                         "Amount": 1
                     }
                 },
@@ -1098,7 +2188,7 @@
                     "Description": "Collect 5 leather.",
                     "Response": "Fine hides. Take this dagger.",
                     "Reward": {
-                        "Item": "dagger",
+                        "Item": "iron dagger",
                         "Amount": 1
                     }
                 },
@@ -1175,7 +2265,7 @@
                     "Response": "Very elegant. Here is your silver.",
                     "Reward": {
                         "Item": "silver",
-                        "Amount": 10
+                        "Amount": 5
                     }
                 }
             }
