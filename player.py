@@ -175,8 +175,6 @@ def character_setup() -> None:
 
         player_skills[group] = skills
 
-    log_action(f"Set up character: {player_name}")
-
     slow_print(
         f"Welcome {player_name} the {player_class}!\n"
         f"Your stats are:\n"
@@ -184,10 +182,12 @@ def character_setup() -> None:
                                  value in player_attributes.items()])}\n"
         f"Condition: {", ".join([f"{key}: {value}" for key, value in list(
             player_condition.items())[::2]])}\n"
-        f"Skills: {", ".join([skill.capitalize() for skill in player_skills])}"
+        f"Skills: {", ".join([skill.capitalize() for skill_group, skills in player_skills.items() for skill in skills])}"
     )
 
     print()
+
+    log_action(f"Set up character: {player_name}")
 
     save_to_json(save_data, "save_data.json")
 
