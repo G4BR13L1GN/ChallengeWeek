@@ -59,10 +59,8 @@ def restart_characters() -> None:
 
         vault_inventory.clear()
 
-    for char_id in range(1, 4):
-        char_name = player_data.get(f"P0{char_id}").get("PlayerProfile").get("Name").lower()
-
-        switch_character(char_name)
+    for slot_id in ("P01", "P02", "P03"):
+        save_data["PlayerData"]["SelectedSave"] = slot_id
         reset_data(save_data)
 
     switch_character("")
@@ -194,7 +192,7 @@ def character_setup() -> None:
     save_to_json(save_data, "save_data.json")
 
 
-def switch_character(char_name: str = "NONE CHOSEN") -> None:
+def switch_character(char_name: str = "NONE") -> None:
     """
     Switch to different character.
     """
@@ -215,7 +213,7 @@ def switch_character(char_name: str = "NONE CHOSEN") -> None:
 
         id_names.append((slot_id, name))
 
-    selected_name = char_name if char_name != "NONE CHOSEN" else get_valid_option(
+    selected_name = char_name if char_name != "NONE" else get_valid_option(
         tuple(name for _, name in id_names),
         "What character would you like to switch to?"
     )

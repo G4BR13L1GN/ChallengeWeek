@@ -43,19 +43,19 @@
         },
         "P02": {
             "PlayerProfile": {
-                "Name": "George",
-                "Class": "barbarian"
+                "Name": "",
+                "Class": ""
             },
             "PlayerAttributes": {
-                "Strength": 20,
-                "Dexterity": 13,
-                "Intelligence": 7
+                "Strength": 0,
+                "Dexterity": 0,
+                "Intelligence": 0
             },
             "PlayerCondition": {
-                "Health": 140,
-                "MaxHealth": 140,
-                "Stamina": 120,
-                "MaxStamina": 120
+                "Health": 0,
+                "MaxHealth": 0,
+                "Stamina": 0,
+                "MaxStamina": 0
             },
             "PlayerProgress": {
                 "Experience": 0,
@@ -74,17 +74,7 @@
                 }
             },
             "PlayerEquipment": {},
-            "PlayerSkills": {
-                "Attacks": [
-                    "melee"
-                ],
-                "Defence": [
-                    "block"
-                ],
-                "Support": [
-                    "warcry"
-                ]
-            },
+            "PlayerSkills": {},
             "PlayerOptions": {
                 "TypeWriterEffect": false
             }
@@ -108,7 +98,7 @@
             "PlayerProgress": {
                 "Experience": 0,
                 "Level": 1,
-                "MapZone": 0,
+                "MapZone": 1,
                 "MapDimension": "Overworld",
                 "DaysPassed": 0,
                 "ActiveQuests": [],
@@ -116,6 +106,7 @@
             },
             "PlayerInventory": {
                 "coins": {
+                    "Type": "Item",
                     "Amount": 0,
                     "Price": 1
                 }
