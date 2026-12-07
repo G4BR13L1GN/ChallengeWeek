@@ -98,7 +98,9 @@ class NPC:
                     quest_index = index
                     break
 
-            action, amount, value = quest_description.split(" ")
+            action, amount, *value = quest_description.split(" ")
+            value = " ".join(value)
+
             value = value.rstrip("s.")  # also s so "goblins." becomes "goblin" which can be filtered
 
             match action:

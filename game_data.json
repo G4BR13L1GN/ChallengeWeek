@@ -2046,22 +2046,6 @@
         "Curse": 6
     },
     "NPCData": {
-        "TestNPC": {
-            "Quests": {
-                "TestQuest": {
-                    "Introduction": [
-                        "HI",
-                        "hoi"
-                    ],
-                    "Description": "Kill 3 skeletons.",
-                    "Response": "yippee ty",
-                    "Reward": {
-                        "Item": "strength potion",
-                        "Amount": 1
-                    }
-                }
-            }
-        },
         "Blacksmith": {
             "Quests": {
                 "IronSupply": {
